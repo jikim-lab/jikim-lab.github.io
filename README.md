@@ -5,7 +5,9 @@ Official website of the Jae-Ick Kim Lab at UNIST.
 
 ## 다른 컴퓨터에서 이어서 작업하기
 
-GitHub Pages 배포 기준은 `main` 브랜치의 루트(`/`)다. 새 작업은 최신 `main`에서 시작한다. [PR #1](https://github.com/jikim-lab/jikim-lab.github.io/pull/1)의 메인 A안과 전체 콘텐츠, 검사 도구가 저장소에 들어 있다. 새 컴퓨터에 기존 컴퓨터의 `_site/`, `vendor/`나 로그인 정보는 복사할 필요가 없다.
+새 작업은 최신 `main`에서 시작한다. [PR #1](https://github.com/jikim-lab/jikim-lab.github.io/pull/1)의 메인 A안과 전체 콘텐츠, 검사 도구가 저장소에 들어 있다. 새 컴퓨터에 기존 컴퓨터의 `_site/`, `vendor/`나 로그인 정보는 복사할 필요가 없다.
+
+> **배포 주의** · PR #1 병합 시점에 GitHub Pages는 `design/editorial-v1`의 루트(`/`)에서 배포하고 있다. 이 브랜치에 푸시하면 공식 사이트에 바로 반영될 수 있다. 새 작업은 별도 브랜치에서 진행한다. 배포 전에는 저장소의 **Settings → Pages → Build and deployment**에서 현재 배포 브랜치를 확인한다. 배포 기준을 `main`으로 전환하려면 관리자가 **Branch**에서 `main`과 `/ (root)`를 선택하고 **Save**를 누른 뒤 배포 결과를 확인한다.
 
 ### 처음 열 때
 
