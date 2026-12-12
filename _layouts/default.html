@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} — Jae-Ick Kim Lab</title>
+<meta name="description" content="{{ site.data.lab.lab.tagline | escape }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell header">
+<a class="brand" href="{{ '/' | relative_url }}" aria-label="Jae-Ick Kim Lab home"><span>JAE-ICK KIM<span class="brand-light"> LAB</span></span><small>UNIST / Neuroscience</small></a>
+<nav aria-label="Main navigation">
+{% assign paths = '/Research/,/People/,/Publications/,/LifeintheLab/' | split: ',' %}
+{% assign labels = 'Research,People,Publications,Lab life' | split: ',' %}
+{% for p in paths %}<a href="{{ p | relative_url }}" {% if page.url == p %}aria-current="page"{% endif %}>{{ labels[forloop.index0] }}</a>{% endfor %}
+<a href="{{ '/#contact' | relative_url }}">Contact</a>
+</nav>
+</header>
+<main id="main" class="shell">{{ content }}</main>
+<footer id="contact" class="shell footer">
+<div><span class="meta">Contact / UNIST</span><h2>Get in touch.</h2></div>
+<div><strong>{{ site.data.lab.lab.name }}</strong><p>{{ site.data.lab.lab.university }}<br>{{ site.data.lab.lab.office }}</p><a href="mailto:{{ site.data.lab.lab.email }}">{{ site.data.lab.lab.email }}</a><br><a href="tel:+82522172458">{{ site.data.lab.lab.telephone }}</a></div>
+</footer>
+</body>
+</html>
