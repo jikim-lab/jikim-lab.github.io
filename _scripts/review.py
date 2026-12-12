@@ -2,10 +2,12 @@
 
 import argparse
 import json
+import re
 import shutil
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 from playwright.sync_api import expect, sync_playwright
@@ -108,31 +110,42 @@ def check_home(page, capture):
     page.evaluate("window.scrollTo(0, 0)")
 
 
-def check_interests(page, device):
+def check_research(page, device):
     viewer = page.locator(".plate-view")
-    shared_credit = page.locator(".interest-plates > .plate-credit").is_visible()
-    for i, theme in enumerate(LAB["research"]["themes"], 1):
-        section = page.locator(f"#theme-{i}")
-        expect(section.locator("h2")).to_have_text(theme["title"])
-        if not theme.get("image"):
+    research = LAB["research"]
+    assert not re.search(r"\bAI\b", page.locator("main").inner_text(), re.I)
+    sections = page.locator(".interest-grid section, .approach")
+    items = research["themes"] + research["methods"]
+    expect(sections).to_have_count(len(items))
+    for i, item in enumerate(items):
+        section = sections.nth(i)
+        expect(section.locator("h2, h3")).to_have_text(item["title"])
+        if not item.get("image"):
             continue
         image = section.locator("img")
-        expect(image).to_have_attribute("src", theme["image"])
-        prefix = "AI-generated illustration. " if theme["illustration"] else ""
-        expect(image).to_have_attribute("alt", prefix + theme["alt"])
-        assert (shared_credit or section.locator(".plate-credit").is_visible()) == theme["illustration"]
-        position = {"left": "0% 50%", "center": "50% 50%", "right": "100% 50%"}[theme.get("imagePosition", "center")]
+        assert urlsplit(image.get_attribute("src")).path == item["image"]
+        prefix = "AI-generated illustration. " if item["illustration"] else ""
+        expect(image).to_have_attribute("alt", prefix + item["alt"])
+        position = {"left": "0% 50%", "center": "50% 50%", "right": "100% 50%"}[item.get("imagePosition", "center")]
         expect(image).to_have_css("object-position", position)
-        button = section.locator("button")
+        if i >= len(research["themes"]) and not item["illustration"]:
+            expect(section.locator(".approach-original")).to_have_attribute("href", item["image"])
+            continue
+        button = section.locator(".plate-zoom")
         if device == "mobile":
             button.tap()
         else:
             button.press("Enter")
         expect(viewer).to_be_visible()
-        expect(viewer.locator("h2")).to_have_text(theme["title"])
-        expect(viewer.locator("img")).to_have_attribute("alt", prefix + theme["alt"])
-        expect(viewer.locator("img")).to_have_css("object-position", position)
-        assert viewer.locator(".plate-credit").is_visible() == theme["illustration"]
+        expect(viewer.locator("h2")).to_have_text(item["title"])
+        zoom = viewer.locator("img")
+        assert urlsplit(zoom.get_attribute("src")).path == item.get("detailImage", item["image"])
+        zoom.evaluate("img => img.decode()")
+        expect(zoom).to_have_attribute("alt", prefix + item["alt"])
+        expect(zoom).to_have_css("object-position", position)
+        assert not re.search(r"\bAI\b", viewer.inner_text(), re.I)
+        links = viewer.locator("a:visible").evaluate_all("els => els.map(e => e.href)")
+        assert set(links) == set(item.get("credit", {}).values())
         if device == "mobile":
             viewer.locator("button").tap()
         else:
@@ -246,7 +259,7 @@ def review(browser, args, device, width, height):
         if route == "/Publications/":
             check_filters(page)
         if route == "/Research/":
-            check_interests(page, device)
+            check_research(page, device)
         if route == "/LifeintheLab/":
             check_albums(page, device)
         check_header(page, route)

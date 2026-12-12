@@ -1,62 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" stroke-linecap="round" stroke-linejoin="round"><style>text{font-size:22px}@media (max-width:480px){text{font-size:26px}}</style>
 <title>Illustrative neurites and the corresponding centerlines</title>
-<defs></defs>
-<g transform="translate(52 54)" ><rect width="312" height="312" rx="1.5" y="0" fill="#F7F9FA" stroke="#CAD6DB" stroke-width="1.5"/>
-<g transform="translate(0 0)" ><path d="M110 174C110 132 80 118 87 80Q89 55 47 34" fill="none" stroke="#6E9D97" stroke-width="13" />
-<path d="M87 80C107 55 135 71 155 33M89 76C83 37 103 40 96 6M72 49Q59 51 38 47M96 116C75 96 59 111 44 86M80 106Q53 112 47 137" fill="none" stroke="#6E9D97" stroke-width="6" />
-<path d="M110 174C145 153 156 182 183 148C210 114 188 74 220 58Q241 43 249 32" fill="none" stroke="#6E9D97" stroke-width="11" />
-<path d="M197 117Q226 90 254 117T304 113M205 110Q220 93 220 84M242 109C272 100 254 72 270 54M271 125Q279 132 282 149M200 85Q186 75 184 47" fill="none" stroke="#6E9D97" stroke-width="6" />
-<path d="M110 174C100 209 142 219 116 254Q94 279 96 303" fill="none" stroke="#6E9D97" stroke-width="9" />
-<path d="M124 222Q115 241 88 240T51 254M88 240Q67 247 61 215M112 258Q120 282 143 287M52 254Q54 269 30 278" fill="none" stroke="#6E9D97" stroke-width="5" />
-<path d="M110 174C88 151 84 184 54 176Q35 169 22 203" fill="none" stroke="#6E9D97" stroke-width="9" />
-<path d="M72 176Q54 178 42 205M54 176Q49 158 27 153" fill="none" stroke="#6E9D97" stroke-width="5" />
-<path d="M225 219C197 177 156 237 110 174" fill="none" stroke="#6E9D97" stroke-width="12" />
-<path d="M225 219C251 235 234 268 264 282M237 231C272 235 266 200 294 196M243 253Q222 273 198 265M272 212Q276 192 267 170M255 273Q268 258 291 260" fill="none" stroke="#6E9D97" stroke-width="7" />
-<path d="M225 219Q196 229 172 254Q158 265 140 251M186 241Q168 264 176 289M225 219Q217 182 240 175Q256 173 255 152M225 190Q218 185 222 162" fill="none" stroke="#6E9D97" stroke-width="6" />
-<path d="M81 175Q90 177 99 150C101 139 114 160 126 163Q132 188 143 192C134 196 130 194 122 197Q109 205 98 188Z M202 208Q218 203 222 196Q240 207 242 230Q216 217 198 238Z" fill="#6E9D97" stroke="none" stroke-width="0" />
-<ellipse cx="110" cy="174" rx="19" ry="20" fill="#6E9D97" stroke="none" stroke-width="0" transform="rotate(0 110 174)"/>
-<ellipse cx="225" cy="219" rx="15" ry="13" fill="#6E9D97" stroke="none" stroke-width="0" transform="rotate(0 225 219)"/>
-<ellipse cx="109" cy="174" rx="12" ry="11" fill="#DCEAE7" stroke="#306D6B" stroke-width="1.5" transform="rotate(-18 109 174)"/>
-<ellipse cx="224" cy="218" rx="8" ry="7" fill="#DCEAE7" stroke="#306D6B" stroke-width="1.5" transform="rotate(0 224 218)"/>
-</g></g><g transform="translate(436 54)" ><rect width="312" height="312" rx="1.5" y="0" fill="#F7F9FA" stroke="#CAD6DB" stroke-width="1.5"/>
-<g transform="translate(0 0)" opacity=".18"><path d="M110 174C110 132 80 118 87 80Q89 55 47 34" fill="none" stroke="#6E9D97" stroke-width="13" />
-<path d="M87 80C107 55 135 71 155 33M89 76C83 37 103 40 96 6M72 49Q59 51 38 47M96 116C75 96 59 111 44 86M80 106Q53 112 47 137" fill="none" stroke="#6E9D97" stroke-width="6" />
-<path d="M110 174C145 153 156 182 183 148C210 114 188 74 220 58Q241 43 249 32" fill="none" stroke="#6E9D97" stroke-width="11" />
-<path d="M197 117Q226 90 254 117T304 113M205 110Q220 93 220 84M242 109C272 100 254 72 270 54M271 125Q279 132 282 149M200 85Q186 75 184 47" fill="none" stroke="#6E9D97" stroke-width="6" />
-<path d="M110 174C100 209 142 219 116 254Q94 279 96 303" fill="none" stroke="#6E9D97" stroke-width="9" />
-<path d="M124 222Q115 241 88 240T51 254M88 240Q67 247 61 215M112 258Q120 282 143 287M52 254Q54 269 30 278" fill="none" stroke="#6E9D97" stroke-width="5" />
-<path d="M110 174C88 151 84 184 54 176Q35 169 22 203" fill="none" stroke="#6E9D97" stroke-width="9" />
-<path d="M72 176Q54 178 42 205M54 176Q49 158 27 153" fill="none" stroke="#6E9D97" stroke-width="5" />
-<path d="M225 219C197 177 156 237 110 174" fill="none" stroke="#6E9D97" stroke-width="12" />
-<path d="M225 219C251 235 234 268 264 282M237 231C272 235 266 200 294 196M243 253Q222 273 198 265M272 212Q276 192 267 170M255 273Q268 258 291 260" fill="none" stroke="#6E9D97" stroke-width="7" />
-<path d="M225 219Q196 229 172 254Q158 265 140 251M186 241Q168 264 176 289M225 219Q217 182 240 175Q256 173 255 152M225 190Q218 185 222 162" fill="none" stroke="#6E9D97" stroke-width="6" />
-<path d="M81 175Q90 177 99 150C101 139 114 160 126 163Q132 188 143 192C134 196 130 194 122 197Q109 205 98 188Z M202 208Q218 203 222 196Q240 207 242 230Q216 217 198 238Z" fill="#6E9D97" stroke="none" stroke-width="0" />
-<ellipse cx="110" cy="174" rx="19" ry="20" fill="#6E9D97" stroke="none" stroke-width="0" transform="rotate(0 110 174)"/>
-<ellipse cx="225" cy="219" rx="15" ry="13" fill="#6E9D97" stroke="none" stroke-width="0" transform="rotate(0 225 219)"/>
-</g><path d="M110 174C110 132 80 118 87 80Q89 55 47 34" fill="none" stroke="#354955" stroke-width="2.2" />
-<path d="M87 80C107 55 135 71 155 33M89 76C83 37 103 40 96 6M72 49Q59 51 38 47M96 116C75 96 59 111 44 86M80 106Q53 112 47 137" fill="none" stroke="#354955" stroke-width="2.2" />
-<path d="M110 174C145 153 156 182 183 148C210 114 188 74 220 58Q241 43 249 32" fill="none" stroke="#354955" stroke-width="2.2" />
-<path d="M197 117Q226 90 254 117T304 113M205 110Q220 93 220 84M242 109C272 100 254 72 270 54M271 125Q279 132 282 149M200 85Q186 75 184 47" fill="none" stroke="#354955" stroke-width="2.2" />
-<path d="M110 174C100 209 142 219 116 254Q94 279 96 303" fill="none" stroke="#354955" stroke-width="2.2" />
-<path d="M124 222Q115 241 88 240T51 254M88 240Q67 247 61 215M112 258Q120 282 143 287M52 254Q54 269 30 278" fill="none" stroke="#354955" stroke-width="2.2" />
-<path d="M110 174C88 151 84 184 54 176Q35 169 22 203" fill="none" stroke="#354955" stroke-width="2.2" />
-<path d="M72 176Q54 178 42 205M54 176Q49 158 27 153" fill="none" stroke="#354955" stroke-width="2.2" />
-<path d="M225 219C197 177 156 237 110 174" fill="none" stroke="#354955" stroke-width="2.2" />
-<path d="M225 219C251 235 234 268 264 282M237 231C272 235 266 200 294 196M243 253Q222 273 198 265M272 212Q276 192 267 170M255 273Q268 258 291 260" fill="none" stroke="#354955" stroke-width="2.2" />
-<path d="M225 219Q196 229 172 254Q158 265 140 251M186 241Q168 264 176 289M225 219Q217 182 240 175Q256 173 255 152M225 190Q218 185 222 162" fill="none" stroke="#354955" stroke-width="2.2" />
-<ellipse cx="110" cy="174" rx="6" ry="6" fill="#B85844" stroke="#fff" stroke-width="1" transform="rotate(0 110 174)"/>
-<ellipse cx="87" cy="80" rx="4" ry="4" fill="#B85844" stroke="#fff" stroke-width="1" transform="rotate(0 87 80)"/>
-<ellipse cx="96" cy="116" rx="4" ry="4" fill="#B85844" stroke="#fff" stroke-width="1" transform="rotate(0 96 116)"/>
-<ellipse cx="197" cy="117" rx="4" ry="4" fill="#B85844" stroke="#fff" stroke-width="1" transform="rotate(0 197 117)"/>
-<ellipse cx="242" cy="109" rx="4" ry="4" fill="#B85844" stroke="#fff" stroke-width="1" transform="rotate(0 242 109)"/>
-<ellipse cx="124" cy="222" rx="4" ry="4" fill="#B85844" stroke="#fff" stroke-width="1" transform="rotate(0 124 222)"/>
-<ellipse cx="90" cy="240" rx="4" ry="4" fill="#B85844" stroke="#fff" stroke-width="1" transform="rotate(0 90 240)"/>
-<ellipse cx="54" cy="176" rx="4" ry="4" fill="#B85844" stroke="#fff" stroke-width="1" transform="rotate(0 54 176)"/>
-<ellipse cx="225" cy="219" rx="6" ry="6" fill="#B85844" stroke="#fff" stroke-width="1" transform="rotate(0 225 219)"/>
-<ellipse cx="236" cy="231" rx="4" ry="4" fill="#B85844" stroke="#fff" stroke-width="1" transform="rotate(0 236 231)"/>
-<ellipse cx="243" cy="253" rx="4" ry="4" fill="#B85844" stroke="#fff" stroke-width="1" transform="rotate(0 243 253)"/>
-<ellipse cx="272" cy="213" rx="4" ry="4" fill="#B85844" stroke="#fff" stroke-width="1" transform="rotate(0 272 213)"/>
-<ellipse cx="188" cy="239" rx="4" ry="4" fill="#B85844" stroke="#fff" stroke-width="1" transform="rotate(0 188 239)"/>
-</g><path d="M379 210H418L409 201M418 210L409 219" fill="none" stroke="#354955" stroke-width="2.65" />
-<text x="208" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#354955">Neurites</text><text x="592" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#354955">Skeleton</text>
+<g transform="translate(52 54)">
+<rect width="312" height="312" rx="1.5" fill="#f7f9fa" stroke="#cad6db" stroke-width="1.5"/>
+<g fill="#79a8a1" opacity="1"><path d="M123 167C146 123 127 94 120 85Q98 59 104 26" fill="none" stroke="#79a8a1" stroke-width="15"/>
+<path d="M120 85Q97 62 51 74" fill="none" stroke="#79a8a1" stroke-width="10"/>
+<path d="M123 167Q177 165 195 128Q213 91 278 66" fill="none" stroke="#79a8a1" stroke-width="13"/>
+<path d="M123 167C89 177 59 146 32 170" fill="none" stroke="#79a8a1" stroke-width="14"/>
+<path d="M123 167C141 213 187 196 208 238Q217 260 246 276" fill="none" stroke="#79a8a1" stroke-width="15"/>
+<path d="M208 238Q209 201 280 202" fill="none" stroke="#79a8a1" stroke-width="9"/>
+<path d="M123 167C110 219 70 222 76 277" fill="none" stroke="#79a8a1" stroke-width="12"/>
+<ellipse cx="123" cy="167" rx="29" ry="26" fill="#79a8a1" stroke="none" stroke-width="1.8"/>
+</g>
+<ellipse cx="123" cy="167" rx="16" ry="15" fill="#e7f1ef" stroke="#447e79" stroke-width="1.8"/>
+</g>
+<g transform="translate(436 54)">
+<rect width="312" height="312" rx="1.5" fill="#f7f9fa" stroke="#cad6db" stroke-width="1.5"/>
+<g fill="#79a8a1" opacity="0.19"><path d="M123 167C146 123 127 94 120 85Q98 59 104 26" fill="none" stroke="#79a8a1" stroke-width="15"/>
+<path d="M120 85Q97 62 51 74" fill="none" stroke="#79a8a1" stroke-width="10"/>
+<path d="M123 167Q177 165 195 128Q213 91 278 66" fill="none" stroke="#79a8a1" stroke-width="13"/>
+<path d="M123 167C89 177 59 146 32 170" fill="none" stroke="#79a8a1" stroke-width="14"/>
+<path d="M123 167C141 213 187 196 208 238Q217 260 246 276" fill="none" stroke="#79a8a1" stroke-width="15"/>
+<path d="M208 238Q209 201 280 202" fill="none" stroke="#79a8a1" stroke-width="9"/>
+<path d="M123 167C110 219 70 222 76 277" fill="none" stroke="#79a8a1" stroke-width="12"/>
+<ellipse cx="123" cy="167" rx="29" ry="26" fill="#79a8a1" stroke="none" stroke-width="1.8"/>
+</g>
+<path d="M123 167C146 123 127 94 120 85Q98 59 104 26" fill="none" stroke="#354955" stroke-width="2.65"/>
+<path d="M120 85Q97 62 51 74" fill="none" stroke="#354955" stroke-width="2.65"/>
+<path d="M123 167Q177 165 195 128Q213 91 278 66" fill="none" stroke="#354955" stroke-width="2.65"/>
+<path d="M123 167C89 177 59 146 32 170" fill="none" stroke="#354955" stroke-width="2.65"/>
+<path d="M123 167C141 213 187 196 208 238Q217 260 246 276" fill="none" stroke="#354955" stroke-width="2.65"/>
+<path d="M208 238Q209 201 280 202" fill="none" stroke="#354955" stroke-width="2.65"/>
+<path d="M123 167C110 219 70 222 76 277" fill="none" stroke="#354955" stroke-width="2.65"/>
+<ellipse cx="123" cy="167" rx="6" ry="6" fill="#bd6651" stroke="#fff" stroke-width="1.3"/>
+<ellipse cx="120" cy="85" rx="6" ry="6" fill="#bd6651" stroke="#fff" stroke-width="1.3"/>
+<ellipse cx="208" cy="238" rx="6" ry="6" fill="#bd6651" stroke="#fff" stroke-width="1.3"/>
+</g>
+<path d="M379 210H418L409 201M418 210L409 219" fill="none" stroke="#354955" stroke-width="2.65"/>
+<text x="208" y="402" text-anchor="middle" font-family="Arial, sans-serif" fill="#354955" font-size="22">Neurites</text>
+<text x="592" y="402" text-anchor="middle" font-family="Arial, sans-serif" fill="#354955" font-size="22">Skeleton</text>
 </svg>
