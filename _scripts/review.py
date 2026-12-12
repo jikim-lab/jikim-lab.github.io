@@ -1,0 +1,185 @@
+"""Check a running local Jekyll site and save both viewport sizes for review."""
+
+import argparse
+import json
+import shutil
+from collections import Counter
+from functools import lru_cache
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+LAB = json.loads((ROOT / "_data/lab.json").read_text(encoding="utf-8"))
+PAPERS = LAB["publications"]
+PAGES = {
+    "/": {".paper": min(3, len(PAPERS)), ".event": min(3, len(LAB["events"]))},
+    "/Research/": {"section[id^=theme-]": len(LAB["research"]["themes"]),
+                   ".approach": len(LAB["research"]["methods"])},
+    "/People/": {".pi-profile": 1, ".people:not(.alumni) .person": len(LAB["members"]),
+                 ".alumni .person": len(LAB["alumni"])},
+    "/Publications/": {".paper": len(PAPERS)},
+    "/LifeintheLab/": {".event": len(LAB["events"])},
+}
+
+
+# Optional for managed networks where only the system trusts the HTTPS proxy.
+@lru_cache(maxsize=32)
+def fetch_font(url, user_agent):
+    with urlopen(Request(url, headers={"User-Agent": user_agent}), timeout=15) as response:
+        return response.read(), response.headers["Content-Type"]
+
+
+def serve_font(route):
+    body, mime = fetch_font(route.request.url, route.request.headers["user-agent"])
+    route.fulfill(body=body, content_type=mime, headers={"Access-Control-Allow-Origin": "*"})
+
+
+def check_filters(page):
+    expect(page.locator('input[type="search"], #query')).to_have_count(0)
+    year, reset = page.locator("#year"), page.locator("#reset-filters")
+    groups = {"type": ("article", "review"), "role": ("lead", "co-author")}
+    buttons = {v: page.locator(f'button[data-filter="{k}"][data-value="{v}"]')
+               for k, values in groups.items() for v in values}
+
+    def check(selected_year="", **filters):
+        kind, role = filters.get("type"), filters.get("role")
+        expected = [f"https://doi.org/{p['doi']}" for p in PAPERS
+                    if (not selected_year or str(p["year"]) == selected_year)
+                    and (not kind or p["type"] == kind)
+                    and (not role or role == ("lead" if p["lab_leads"] else "co-author"))]
+        links = page.locator(".paper:visible a").evaluate_all("links => links.map(a => a.href)")
+        assert links == expected, f"Incorrect papers for {kind}, {role}, {selected_year}"
+        assert page.locator("#count").inner_text().split()[0] == str(len(expected)), "Incorrect count"
+        assert page.locator("#no-results").is_visible() == (not expected), "Incorrect empty state"
+        if expected:
+            first_paper = page.locator(".paper:visible").first.bounding_box()
+            toolbar = page.locator(".filters").bounding_box()
+            assert abs(first_paper["y"] - toolbar["y"] - toolbar["height"]) < 1, "Gap after filters"
+        expect(year).to_have_value(selected_year)
+        assert reset.is_visible() == bool(filters or selected_year), "Incorrect reset visibility"
+        for value, button in buttons.items():
+            expect(button).to_have_attribute("aria-pressed", str(value in filters.values()).lower())
+
+    check()
+    for key, (first, second) in groups.items():
+        for value in (first, second):
+            buttons[value].click()
+            check(**{key: value})
+        buttons[second].click()
+        check()
+    if PAPERS:
+        selected = str(PAPERS[0]["year"])
+        year.select_option(selected)
+        check(selected)
+        buttons["article"].click()
+        for role in groups["role"]:
+            buttons[role].click()
+            check(selected, type="article", role=role)
+        buttons["review"].click()
+        check(selected, type="review", role="co-author")
+        reset.click()
+        check()
+
+
+def check_home(page, capture):
+    heading = page.locator(".hero-copy h1")
+    image = page.locator(".hero-art img")
+    expect(heading).to_be_visible()
+    title = heading.bounding_box()
+    elements = [(heading, title)]
+    if image.count():
+        expect(image).to_be_in_viewport()
+        art = image.bounding_box()
+        width = page.evaluate("document.documentElement.clientWidth")
+        assert abs(art["x"]) < 1 and abs(art["width"] - width) < 1, "Hero must span the viewport"
+        assert title["y"] >= art["y"] + art["height"] - 1, "Hero title must follow the image"
+        elements.append((image, art))
+
+    page.evaluate("window.scrollTo({top: innerHeight * 0.55, behavior: 'instant'})")
+    if capture:
+        page.screenshot(path=capture)
+    offset = page.evaluate("window.scrollY")
+    assert offset > 0, "Home did not scroll"
+    for element, before in elements:
+        moved = before["y"] - element.bounding_box()["y"]
+        assert abs(moved - offset) < 1, f"{element} did not scroll with the page"
+    page.evaluate("window.scrollTo(0, 0)")
+
+
+def check_header(page, route):
+    header = page.locator(".header")
+    links = header.locator("a:visible").all()
+    hrefs = [link.get_attribute("href") for link in links]
+    assert Counter(hrefs) == Counter([*PAGES, "#contact"]), f"{route} header links: {hrefs}"
+    expect(header.locator("a.brand:visible")).to_have_attribute("href", "/")
+    expect(header.locator("a.brand:visible")).to_have_text("JAE-ICK KIM LAB")
+    expect(header.locator('a[aria-current="page"]:visible')).to_have_attribute("href", route)
+
+    rows = Counter()
+    for link, href in zip(links, hrefs):
+        box = link.bounding_box()
+        assert box and box["height"] >= 44, f"{route} small touch target: {href}"
+        if href not in ("/", "#contact"):
+            rows[round(box["y"])] += 1
+    assert 1 not in rows.values(), f"{route} isolated section link: {rows}"
+
+    target = page.url + "#contact"
+    header.locator('a[href="#contact"]:visible').click()
+    expect(page).to_have_url(target)
+    expect(page.locator("footer#contact")).to_be_in_viewport()
+
+
+def review(browser, args, device, width, height):
+    page = browser.new_page(viewport={"width": width, "height": height},
+                            is_mobile=device == "mobile", has_touch=device == "mobile")
+    if args.system_ca:
+        page.route("https://fonts.googleapis.com/**", serve_font)
+        page.route("https://fonts.gstatic.com/**", serve_font)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    for route, counts in PAGES.items():
+        response = page.goto(f"http://127.0.0.1:{args.port}{route}")
+        assert response and response.ok, f"Cannot load {route}"
+        page.evaluate("document.fonts.ready")
+        if route == "/":
+            fonts = page.evaluate("[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family)")
+            print(device, "web fonts:", sorted(set(fonts)) or "none (check fallback)")
+        for selector, expected in counts.items():
+            actual = page.locator(selector).count()
+            assert actual == expected, f"{route} {selector}: expected {expected}, found {actual}"
+        if ".paper" in counts:
+            authors = [", ".join(p["authors"]) for p in PAPERS[:counts[".paper"]]]
+            expect(page.locator(".paper .authors:visible")).to_have_text(authors, use_inner_text=True)
+        for img in page.locator("img").all():
+            if not img.evaluate("img => img.complete"):
+                img.scroll_into_view_if_needed()
+            img.evaluate("img => img.decode()")
+        page.evaluate("window.scrollTo(0, 0)")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Overflow: {route}"
+        name = route.strip("/") or "Home"
+        output = ROOT / "_screenshots" / f"{name}-{device}.png"
+        page.screenshot(path=output, full_page=args.full_page)
+        if route == "/":
+            check_home(page, None if args.full_page else output.with_name(f"Home-scroll-{device}.png"))
+        if route == "/Publications/":
+            check_filters(page)
+        check_header(page, route)
+        assert not errors, f"{route} JavaScript: {errors}"
+        print(f"OK {route} → {output.name}")
+    page.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=3000)
+    parser.add_argument("--full-page", action="store_true", help="Capture beyond the first screen")
+    parser.add_argument("--system-ca", action="store_true", help="Use Python HTTPS for Google Fonts")
+    args = parser.parse_args()
+    with sync_playwright() as pw:
+        chromium = Path(pw.chromium.executable_path)
+        browser = pw.chromium.launch(executable_path=None if chromium.exists() else shutil.which("chromium"))
+        review(browser, args, "desktop", 1440, 900)
+        review(browser, args, "mobile", 390, 844)
+        browser.close()

@@ -1,0 +1,20 @@
+services:
+  site:
+    image: ruby:3.3.8-bookworm
+    working_dir: /site
+    volumes:
+      - .:/site:ro
+      - gems:/usr/local/bundle
+    ports:
+      - "127.0.0.1:${LAB_PORT:-3000}:3000"
+    environment:
+      BUNDLE_FROZEN: "true"
+    command:
+      - sh
+      - -ec
+      - |
+        gem list -i bundler -v 2.5.22 || gem install bundler -v 2.5.22 --no-document
+        bundle _2.5.22_ check || bundle _2.5.22_ install --jobs 4
+        exec bundle _2.5.22_ exec jekyll serve --host 0.0.0.0 --port 3000 --destination /tmp/site --force_polling
+volumes:
+  gems:

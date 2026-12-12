@@ -1,0 +1,33 @@
+---
+layout: default
+title: Research
+---
+{% assign research = site.data.lab.research %}
+<div class="interests">
+  <h1>Our interests</h1>
+  <p class="overview">{{ research.overview | escape }}</p>
+  <div class="interest-grid">
+    {% for theme in research.themes %}
+      <section id="theme-{{ forloop.index }}">
+        <h2>{{ theme.title | escape }}</h2>
+        <p>{{ theme.description | escape }}</p>
+      </section>
+    {% endfor %}
+  </div>
+</div>
+
+<section class="approaches">
+  <h2>Our approach</h2>
+  <div class="approach-grid">
+    {% for method in research.methods %}
+      <article class="approach">
+        <div class="approach-image">
+          <img src="{{ method.image | relative_url }}" width="832" height="468" loading="lazy"
+               alt="{% if method.illustration %}AI-generated illustration. {% endif %}{{ method.alt | escape }}">
+          {% if method.illustration %}<span class="image-note">AI illustration</span>{% endif %}
+        </div>
+        <h3>{{ method.title | escape }}</h3>
+      </article>
+    {% endfor %}
+  </div>
+</section>

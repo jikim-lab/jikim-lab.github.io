@@ -1,0 +1,48 @@
+---
+layout: default
+title: People
+---
+{% assign lab = site.data.lab %}
+{% assign placeholder = site.static_files | where: 'path', '/assets/profile-placeholder.webp' | first %}
+<h1 class="visually-hidden">People</h1>
+<section class="section investigator">
+  <div class="section-head">
+    <h2>{{ lab.pi.name | escape }}</h2>
+    <p>Principal investigator</p>
+  </div>
+  <div class="section-body pi-profile">
+    {% include portrait.html person=lab.pi placeholder=placeholder %}
+    <div>
+      <p>{{ lab.pi.role | escape }}</p>
+      <a href="mailto:{{ lab.lab.email }}">{{ lab.lab.email }}</a>
+      <ul class="method-list">
+        {% for c in lab.pi.career %}<li>{{ c | escape }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-head"><h2>Current members</h2></div>
+  <div class="section-body people">
+    {% for p in lab.members %}
+      <article class="person">
+        {% include portrait.html person=p placeholder=placeholder %}
+        <h3>{{ p.name | escape }}</h3>
+        <p class="meta">{{ p.role | escape }}</p>
+        <ul>{% for i in p.interests %}<li>{{ i | escape }}</li>{% endfor %}</ul>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+<section class="section">
+  <div class="section-head"><h2>Alumni</h2></div>
+  <div class="section-body people alumni">
+    {% for p in lab.alumni %}
+      <article class="person">
+        {% include portrait.html person=p placeholder=placeholder %}
+        <h3>{{ p.name | escape }}</h3>
+        <p>{{ p.degree | escape }} · {{ p.affiliation | escape }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>

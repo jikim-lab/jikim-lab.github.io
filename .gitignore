@@ -1,0 +1,11 @@
+.bundle/
+vendor/bundle/
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.DS_Store
+.venv/
+__pycache__/
+_screenshots/
+.env

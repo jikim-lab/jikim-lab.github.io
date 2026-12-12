@@ -1,0 +1,11 @@
+<article class="paper" data-year="{{ p.year }}" data-type="{{ p.type }}" data-role="{% if p.lab_leads.size > 0 %}lead{% else %}co-author{% endif %}">
+  <div class="paper-meta"><span>{{ p.year }}</span> <span>{{ p.journal | escape }}</span></div>
+  <div class="paper-body">
+    {% if page.url == '/' %}<h3>{% else %}<h2>{% endif %}
+      <a href="https://doi.org/{{ p.doi | escape }}">{{ p.title | escape }}&nbsp;{% include arrow.html %}</a>
+    {% if page.url == '/' %}</h3>{% else %}</h2>{% endif %}
+    <p class="authors">
+      {% for author in p.authors %}<span>{{ author | escape }}{% unless forloop.last %},{% endunless %}</span> {% endfor %}
+    </p>
+  </div>
+</article>

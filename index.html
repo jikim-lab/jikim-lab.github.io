@@ -1,0 +1,59 @@
+---
+layout: default
+title: Home
+---
+{% assign lab = site.data.lab.lab %}
+{% assign hero = site.static_files | where: 'path', lab.heroImage | first %}
+<section class="hero">
+  {% if hero %}
+    <figure class="hero-art">
+      <img src="{{ lab.heroImage | relative_url | escape }}" width="2172" height="724" fetchpriority="high"
+           alt="{% if lab.heroIllustration %}AI-generated illustration. {% endif %}{{ lab.heroAlt | escape }}">
+      {% if lab.heroIllustration %}<figcaption>AI illustration</figcaption>{% endif %}
+    </figure>
+  {% endif %}
+  <div class="hero-copy shell">
+    <h1>How does the brain <em>modulate itself?</em></h1>
+    <p>{{ lab.tagline | escape }}</p>
+    <a class="action" href="{{ '/Research/' | relative_url }}">Explore our research {% include arrow.html %}</a>
+  </div>
+</section>
+
+<section class="section shell">
+  <div class="section-head"><h2>From synapses<br>to behavior.</h2></div>
+  <div class="section-body">
+    <p class="lead">{{ site.data.lab.research.overview | escape }}</p>
+    <div class="themes">
+      {% for theme in site.data.lab.research.themes %}
+        <a href="{{ '/Research/' | relative_url }}#theme-{{ forloop.index }}">
+          <h3>{{ theme.title | escape }}</h3>{% include arrow.html %}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section shell">
+  <div class="section-head">
+    <h2>Publications</h2>
+    <a class="action" href="{{ '/Publications/' | relative_url }}">All publications {% include arrow.html %}</a>
+  </div>
+  <div class="section-body">
+    {% for p in site.data.lab.publications limit:3 %}{% include paper.html %}{% endfor %}
+  </div>
+</section>
+
+<section class="section shell">
+  <div class="section-head">
+    <h2>Lab life</h2>
+    <a class="action" href="{{ '/LifeintheLab/' | relative_url }}">Explore lab life {% include arrow.html %}</a>
+  </div>
+  <div class="section-body">
+    {% for event in site.data.lab.events limit:3 %}
+      <article class="event">
+        <span class="meta">{{ event.date | escape }}</span>
+        <h3>{{ event.title | escape }}</h3>
+      </article>
+    {% endfor %}
+  </div>
+</section>

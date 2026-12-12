@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} — Jae-Ick Kim Lab</title>
+<meta name="description" content="{{ site.data.lab.lab.tagline | escape }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell header">
+  {% capture contact %}
+    Contact
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M8 1.5v12m-5.5-5.5L8 13.5 13.5 8" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+  {% endcapture %}
+  <nav aria-label="Main navigation">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Jae-Ick Kim Lab home"{% if page.url == '/' %} aria-current="page"{% endif %}>
+      <span>JAE-ICK KIM<span class="brand-light"> LAB</span></span>
+    </a>
+    {% comment %}Show just one Contact link, in the tab order of the visible layout.{% endcomment %}
+    <a class="contact-link contact-compact" href="#contact">{{ contact }}</a>
+    <div class="section-links">
+      {% assign paths = '/Research/,/People/,/Publications/,/LifeintheLab/' | split: ',' %}
+      {% assign labels = 'Research,People,Publications,Lab life' | split: ',' %}
+      {% for path in paths %}
+        <a href="{{ path | relative_url }}"{% if page.url == path %} aria-current="page"{% endif %}>{{ labels[forloop.index0] }}</a>
+      {% endfor %}
+      <a class="contact-link contact-wide" href="#contact">{{ contact }}</a>
+    </div>
+  </nav>
+</header>
+<main id="main"{% unless page.url == '/' %} class="shell"{% endunless %} tabindex="-1">{{ content }}</main>
+{% assign lab = site.data.lab.lab %}
+<footer id="contact" class="footer" tabindex="-1">
+  <div class="shell contact-content">
+    <h2>Contact</h2>
+    <address>
+      <strong>{{ lab.name | escape }}</strong>
+      <span>{{ lab.university | escape }}</span>
+      <span>{{ lab.office | escape }}</span>
+    </address>
+    <div class="contact-details">
+      <a href="mailto:{{ lab.email | escape }}">{{ lab.email | escape }} {% include arrow.html %}</a>
+      <a href="tel:{{ lab.telephone | remove: ' ' | remove: '-' }}">{{ lab.telephone | escape }}</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

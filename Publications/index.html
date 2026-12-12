@@ -1,0 +1,36 @@
+---
+layout: default
+title: Publications
+---
+<h1 class="visually-hidden">Publications</h1>
+{% assign papers = site.data.lab.publications %}
+<div class="filters" hidden>
+  <label class="year-filter">
+    <span class="visually-hidden">Publication year</span>
+    <select id="year">
+      <option value="">All years</option>
+      {% assign years = papers | map: 'year' | uniq | sort | reverse %}
+      {% for y in years %}<option value="{{ y }}">{{ y }}</option>{% endfor %}
+    </select>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+      <path d="m2 5 6 6 6-6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+    </svg>
+  </label>
+  <div class="filter-pair" role="group" aria-label="Publication type">
+    <button type="button" data-filter="type" data-value="article" aria-pressed="false">Research article</button>
+    <button type="button" data-filter="type" data-value="review" aria-pressed="false">Review</button>
+  </div>
+  <div class="filter-pair" role="group" aria-label="Lab authorship">
+    <button type="button" data-filter="role" data-value="lead" aria-pressed="false">Lead author</button>
+    <button type="button" data-filter="role" data-value="co-author" aria-pressed="false">Co-author</button>
+  </div>
+  <div class="filter-summary">
+    <button type="button" id="reset-filters" hidden>Reset</button>
+    <span id="count" role="status">{{ papers.size }} publications</span>
+  </div>
+</div>
+<p id="no-results" hidden>No publications match these filters. Try another year or reset the filters.</p>
+<div class="paper-archive">
+  {% for p in papers %}{% include paper.html %}{% endfor %}
+</div>
+<script src="{{ '/assets/publications.js' | relative_url }}" defer></script>

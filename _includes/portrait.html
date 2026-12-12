@@ -1,0 +1,11 @@
+{% assign photo = include.person.image | default: '' %}
+{% if photo != '' %}
+  <img class="portrait" src="{{ photo | relative_url }}" alt="{{ include.person.name | escape }}" width="640" height="800" loading="lazy">
+{% elsif include.placeholder %}
+  <figure class="portrait-preview">
+    <img class="portrait" src="{{ '/assets/profile-placeholder.webp' | relative_url }}" alt="AI-generated temporary portrait, not the actual person" width="640" height="800" loading="lazy">
+    <figcaption class="preview-note image-note">AI placeholder</figcaption>
+  </figure>
+{% else %}
+  <div class="portrait portrait-empty" aria-hidden="true"></div>
+{% endif %}

@@ -1,0 +1,114 @@
+# Run after "bundle exec jekyll build". All checks are local.
+require "json"
+require "nokogiri"
+require "uri"
+
+Dir.chdir(File.expand_path("..", __dir__))
+lab = JSON.parse(File.read("_data/lab.json"))
+errors = []
+pages = Dir.glob("_site/**/*.html").to_h do |file|
+  [file.delete_prefix("_site"), Nokogiri::HTML5(File.read(file, encoding: "UTF-8"))]
+end
+abort "Build the site first (bundle exec jekyll build)." unless pages.key?("/index.html")
+
+pages.each do |path, doc|
+  doc.css("a[href], link[href], img[src], script[src]").each do |node|
+    ref = node["href"] || node["src"]
+    url = URI.join("http://localhost#{path}", URI::DEFAULT_PARSER.escape(ref, /[^[:ascii:]]| /))
+    next unless url.host == "localhost"
+
+    target = URI::DEFAULT_PARSER.unescape(url.path)
+    target += "index.html" if target.end_with?("/")
+    if !File.file?("_site#{target}")
+      errors << "#{path} → missing file #{ref}"
+    elsif url.fragment && pages.key?(target)
+      id = URI::DEFAULT_PARSER.unescape(url.fragment)
+      errors << "#{path} → missing anchor #{ref}" unless pages[target].at_xpath("//*[@id=$id]", nil, id: id)
+    end
+  end
+  errors << "#{path} → missing image alt" if doc.at_css("img:not([alt])")
+end
+
+papers = lab.fetch("publications")
+dois = papers.map { |p| p.fetch("doi").to_s }
+papers.each_with_index do |paper, i|
+  errors << "Check publications[#{i}].doi" unless dois[i].match?(%r{\A10\.\d{4,9}/\S+\z})
+  errors << "Check publications[#{i}].type" unless %w[article review].include?(paper["type"])
+  authors = paper["authors"]
+  if !authors.is_a?(Array) || authors.empty? ||
+     authors.any? { |a| !a.is_a?(String) || a.strip.empty? || a.match?(/\bet al\b/i) }
+    errors << "Check publications[#{i}].authors"
+    next
+  end
+  leads = paper["lab_leads"]
+  errors << "Check publications[#{i}].lab_leads" unless leads.is_a?(Array) && (leads - authors).empty?
+end
+dois.map(&:downcase).tally.each do |doi, count|
+  errors << "Repeated DOI: #{doi}" if count > 1
+end
+{"/Publications/index.html" => papers, "/index.html" => papers.first(3)}.each do |path, expected|
+  rows = pages.fetch(path).css(".paper")
+  errors << "#{path} → check publication count" unless rows.size == expected.size
+  expected.each_with_index do |paper, i|
+    row = rows[i]
+    next unless row
+    doi = paper["doi"]
+    errors << "#{path} → check DOI #{doi}" unless row.at_css("a")&.[]("href") == "https://doi.org/#{doi}"
+    names = row.at_css(".authors")&.text&.split&.join(" ")
+    errors << "#{path} → check authors for #{doi}" unless names == Array(paper["authors"]).join(", ")
+  end
+end
+
+methods = lab.fetch("research").fetch("methods")
+approaches = pages.fetch("/Research/index.html").css(".approach")
+errors << "Check research method count" unless approaches.size == methods.size
+methods.each_with_index do |method, i|
+  item = approaches[i]
+  next unless item
+  img = item.at_css("img")
+  alt = method["alt"].to_s
+  notice = item.at_css(".image-note")&.text.to_s.match?(/\bAI\b/i)
+  ai_alt = img&.[]("alt").to_s.match?(/AI-generated/i)
+  unless notice == method["illustration"] && ai_alt == method["illustration"]
+    errors << "Check research.methods[#{i}] AI notice"
+  end
+  unless item.at_css("h3")&.text&.strip == method["title"] && img && img["src"] == method["image"] &&
+         !alt.strip.empty? && img["alt"].to_s.include?(alt)
+    errors << "Check research.methods[#{i}] title, image and alt text"
+  end
+end
+
+people = [lab.fetch("pi"), *lab.fetch("members"), *lab.fetch("alumni")]
+profiles = pages.fetch("/People/index.html")
+portraits = profiles.css(".portrait")
+placeholders = profiles.css('img[src="/assets/profile-placeholder.webp"]')
+errors << "Check portrait count" unless portraits.size == people.size
+placeholders.each do |img|
+  note = img.next_element
+  errors << "Check the AI portrait notice" unless note&.classes&.include?("preview-note") && note.text.match?(/\bAI\b/i)
+  errors << "Check the AI portrait alt text" unless img["alt"].to_s.match?(/AI-generated/i)
+end
+people.each_with_index do |person, i|
+  next if person["image"].to_s.empty?
+  errors << "Check portrait for #{person['name']}" unless portraits[i]&.[]("src") == person["image"]
+end
+
+settings = lab.fetch("lab")
+hero = pages.fetch("/index.html").at_css(".hero-art")
+if settings["heroImage"].to_s.empty?
+  errors << "Unexpected home image" if hero
+else
+  img = hero&.at_css("img")
+  alt = settings["heroAlt"].to_s.strip
+  ai = settings["heroIllustration"]
+  unless img && img["src"] == settings["heroImage"] && !alt.empty? && img["alt"].to_s.include?(alt)
+    errors << "Check lab.heroImage and lab.heroAlt"
+  end
+  notice = hero&.at_css("figcaption")&.text.to_s.match?(/\bAI\b/i)
+  unless notice == ai && img&.[]("alt").to_s.match?(/AI-generated/i) == ai
+    errors << "Check lab.heroIllustration and the home image AI notice"
+  end
+end
+
+abort errors.uniq.join("\n") unless errors.empty?
+puts "OK · #{pages.size} pages · #{dois.size} DOI links · #{people.size} profiles"
