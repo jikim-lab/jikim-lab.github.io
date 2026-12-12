@@ -5,7 +5,6 @@ title: Lab life
 {% assign events = site.data.lab.events %}
 <header class="life-intro">
   <h1>Beyond the bench.</h1>
-  <p>Conferences, milestones and life together.</p>
 </header>
 <nav class="life-years" aria-label="Jump to a year" id="years">
   {% assign previous = '' %}
@@ -21,10 +20,10 @@ title: Lab life
     {% assign year = event.date | slice: 0, 4 | default: 'Undated' %}
     <article class="event"{% if year != previous %} id="year-{{ year | downcase }}"{% endif %}>
       <header>
+        <h2>{{ event.title | escape }}</h2>
         <div class="meta">
           {% if event.date.size == 7 %}{{ event.date | append: '-01' | date: '%B %Y' }}{% else %}{{ event.date | default: 'Undated' | escape }}{% endif %}
         </div>
-        <h2>{{ event.title | escape }}</h2>
       </header>
       {% if event.images.size > 0 %}
         <div class="photos">
