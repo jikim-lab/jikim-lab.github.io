@@ -1,0 +1,8 @@
+---
+layout: default
+title: People
+---
+<div class="page-intro"><span class="meta">People</span><h1>Meet the lab.</h1></div>
+<section class="section"><div class="section-head"><span class="meta">Principal investigator</span><h2>{{ site.data.lab.pi.name }}</h2></div><div class="section-body">{% if site.data.lab.pi.image != '' %}<img class="portrait" src="{{ site.data.lab.pi.image | relative_url }}" alt="{{ site.data.lab.pi.name }}">{% endif %}<p>{{ site.data.lab.pi.role }}</p><a href="mailto:{{ site.data.lab.lab.email }}">{{ site.data.lab.lab.email }}</a><ul class="method-list">{% for c in site.data.lab.pi.career %}<li>{{ c }}</li>{% endfor %}</ul></div></section>
+<section class="section"><div class="section-head"><span class="meta">Current members</span><h2>Our team.</h2></div><div class="section-body people">{% for p in site.data.lab.members %}<article class="person">{% if p.image != '' %}<img class="portrait" src="{{ p.image | relative_url }}" alt="{{ p.name }}">{% endif %}<h3>{{ p.name }}</h3><p class="meta">{{ p.role }}</p><ul>{% for i in p.interests %}<li>{{ i }}</li>{% endfor %}</ul></article>{% endfor %}</div></section>
+<section class="section"><div class="section-head"><span class="meta">Alumni</span><h2>Former members.</h2></div><div class="section-body">{% for p in site.data.lab.alumni %}<article class="event"><h3>{{ p.name }} <span class="meta">{{ p.degree }}</span></h3><p>{{ p.affiliation }}</p></article>{% endfor %}</div></section>
