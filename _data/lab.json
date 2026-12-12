@@ -93,7 +93,7 @@
   "pi": {
     "name": "Jae-Ick Kim",
     "role": "Professor · Department of Biological Sciences, UNIST",
-    "image": "",
+    "image": "/assets/people/jae-ick-kim.jpg",
     "career": [
       "2026–present · Professor, UNIST",
       "2021–2026 · Associate Professor, UNIST",
@@ -112,7 +112,7 @@
         "Raphe neurotransmitter co-transmission",
         "Molecular mechanisms of Alzheimer’s disease"
       ],
-      "image": ""
+      "image": "/assets/people/ha-eun-lee.jpg"
     },
     {
       "name": "Jieun Lee",
@@ -121,7 +121,7 @@
         "Microglial dopamine signaling",
         "Molecular machinery of dopamine synapses"
       ],
-      "image": ""
+      "image": "/assets/people/jieun-lee.jpg"
     },
     {
       "name": "Yeon Joo Kim",
@@ -131,7 +131,7 @@
         "Dopamine–microglia interactions",
         "Norepinephrine system"
       ],
-      "image": ""
+      "image": "/assets/people/yeon-joo-kim.jpg"
     },
     {
       "name": "Eun Jeong Cho",
@@ -140,7 +140,7 @@
         "ER–endolysosome interactions in Alzheimer’s disease",
         "Next-generation neural probes"
       ],
-      "image": ""
+      "image": "/assets/people/eun-jeong-cho.jpg"
     },
     {
       "name": "Minseok Jeong",
@@ -149,7 +149,7 @@
         "Neurotransmitter co-transmission and cognition",
         "Cortical dopamine signaling"
       ],
-      "image": ""
+      "image": "/assets/people/minseok-jeong.jpg"
     },
     {
       "name": "Yemin Kim",
@@ -158,7 +158,7 @@
         "Dopamine–microglia interactions",
         "Brain–metabolism interactions"
       ],
-      "image": ""
+      "image": "/assets/people/yemin-kim.jpg"
     },
     {
       "name": "Inho Baek",
@@ -166,7 +166,7 @@
       "interests": [
         "Cortical dopamine signaling"
       ],
-      "image": ""
+      "image": "/assets/people/inho-baek.jpg"
     }
   ],
   "alumni": [
@@ -174,43 +174,43 @@
       "name": "Jiwon Park",
       "degree": "MS",
       "affiliation": "Graduate school, Korea University",
-      "image": ""
+      "image": "/assets/people/jiwon-park.jpg"
     },
     {
       "name": "Soyeon Lee",
       "degree": "PhD",
       "affiliation": "Samsung Biologics",
-      "image": ""
+      "image": "/assets/people/soyeon-lee.jpg"
     },
     {
       "name": "Hye Yun Kim",
       "degree": "PhD",
       "affiliation": "iN Therapeutics (Daewoong Pharmaceutical)",
-      "image": ""
+      "image": "/assets/people/hye-yun-kim.jpg"
     },
     {
       "name": "Byeong Eun Lee",
       "degree": "PhD",
       "affiliation": "ABL Bio",
-      "image": ""
+      "image": "/assets/people/byeong-eun-lee.jpg"
     },
     {
       "name": "Jae Wook Jeong",
       "degree": "MS",
       "affiliation": "Korea Conformity Laboratories (KCL)",
-      "image": ""
+      "image": "/assets/people/jae-wook-jeong.jpg"
     },
     {
       "name": "Youngeun Lee",
       "degree": "PhD",
       "affiliation": "MIT · Postdoctoral researcher",
-      "image": ""
+      "image": "/assets/people/youngeun-lee.jpg"
     },
     {
       "name": "Hyun-Jin Kim",
       "degree": "PhD",
       "affiliation": "University of Colorado · Postdoctoral researcher",
-      "image": ""
+      "image": "/assets/people/hyun-jin-kim.jpg"
     }
   ],
   "publications": [
