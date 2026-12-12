@@ -1,6 +1,7 @@
 ---
 layout: default
 title: People
+asset_version: people-1
 ---
 {% assign lab = site.data.lab %}
 {% assign placeholder = site.static_files | where: 'path', '/assets/profile-placeholder.webp' | first %}
@@ -10,16 +11,24 @@ title: People
     <h2>{{ lab.pi.name | escape }}</h2>
     <p>Principal investigator</p>
   </div>
-  <div class="section-body pi-profile">
-    {% include portrait.html person=lab.pi placeholder=placeholder %}
-    <div>
-      <p>{{ lab.pi.role | escape }}</p>
-      <a href="mailto:{{ lab.lab.email }}">{{ lab.lab.email }}</a>
-      <ul class="method-list">
-        {% for c in lab.pi.career %}<li>{{ c | escape }}</li>{% endfor %}
-      </ul>
-    </div>
+  {% include portrait.html person=lab.pi placeholder=placeholder %}
+  <div class="pi-profile">
+    <p>{{ lab.pi.role | escape }}</p>
+    <a href="mailto:{{ lab.lab.email | escape }}">{{ lab.lab.email | escape }}</a>
   </div>
+  <ul class="pi-career">
+    {% for entry in lab.pi.career %}
+      {% assign parts = entry | split: ' · ' %}
+      <li>
+        {% if parts.size > 1 %}
+          <span class="years">{{ parts.first | escape }}</span>
+          <span>{{ parts | slice: 1, parts.size | join: ' · ' | escape }}</span>
+        {% else %}
+          <span>{{ entry | escape }}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
 </section>
 <section class="section">
   <div class="section-head"><h2>Current members</h2></div>
