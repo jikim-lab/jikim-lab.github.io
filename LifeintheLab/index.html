@@ -2,7 +2,56 @@
 layout: default
 title: Lab life
 ---
-<div class="page-intro"><h1>Beyond the bench.</h1><p>Conferences, milestones and life together.</p></div>
-{% assign preview_image = site.static_files | where: 'path', '/assets/lab-meeting.webp' | first %}{% if preview_image %}<figure class="section-image"><img src="{{ '/assets/lab-meeting.webp' | relative_url }}" alt="Illustrative group of researchers" loading="lazy"><figcaption>AI-generated illustration — not actual lab members.</figcaption></figure>{% endif %}
+{% assign events = site.data.lab.events %}
+<header class="life-intro">
+  <h1>Beyond the bench.</h1>
+  <p>Conferences, milestones and life together.</p>
+</header>
+<nav class="life-years" aria-label="Jump to a year" id="years">
+  {% assign previous = '' %}
+  {% for event in events %}
+    {% assign year = event.date | slice: 0, 4 | default: 'Undated' %}
+    {% if year != previous %}<a href="#year-{{ year | downcase }}">{{ year }}</a>{% endif %}
+    {% assign previous = year %}
+  {% endfor %}
+</nav>
+<div class="life-albums">
+  {% assign previous = '' %}
+  {% for event in events %}
+    {% assign year = event.date | slice: 0, 4 | default: 'Undated' %}
+    <article class="event"{% if year != previous %} id="year-{{ year | downcase }}"{% endif %}>
+      <header>
+        <div class="meta">
+          {% if event.date.size == 7 %}{{ event.date | append: '-01' | date: '%B %Y' }}{% else %}{{ event.date | default: 'Undated' | escape }}{% endif %}
+        </div>
+        <h2>{{ event.title | escape }}</h2>
+      </header>
+      {% if event.images.size > 0 %}
+        <div class="photos">
+          {% for image in event.images %}
+            <a href="{{ image.src | relative_url | escape }}" style="--ratio: {{ image.width | times: 1.0 | divided_by: image.height | round: 5 }}">
+              <img src="{{ image.src | relative_url | escape }}" alt="{{ image.alt | escape }}"
+                   width="{{ image.width }}" height="{{ image.height }}" loading="lazy" decoding="async">
+            </a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </article>
+    {% assign previous = year %}
+  {% endfor %}
+</div>
+<a class="action life-back" href="#years">Back to years ↑</a>
 
-{% for e in site.data.lab.events %}<article class="event"><span class="meta">{{ e.date }}</span><h3>{{ e.title }}</h3>{% if e.images.size > 0 %}<div class="photos">{% for im in e.images %}<img src="{{ im | relative_url }}" alt="{{ e.title | escape }}" loading="lazy">{% endfor %}</div>{% endif %}</article>{% endfor %}
+<dialog class="album-view" aria-labelledby="album-title">
+  <form method="dialog">
+    <h2 id="album-title"></h2>
+    <button>Close ×</button>
+  </form>
+  <div class="album-image"></div>
+  <div class="album-controls">
+    <button type="button" data-step="-1">← Previous</button>
+    <span aria-live="polite"></span>
+    <button type="button" data-step="1">Next →</button>
+  </div>
+</dialog>
+<script src="{{ '/assets/lab-life.js' | relative_url }}" defer></script>

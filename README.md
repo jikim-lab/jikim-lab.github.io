@@ -100,7 +100,7 @@ python3 _scripts/review.py
 | 연구 | `research.overview`, `research.themes`, `research.methods` | 홈의 주제 링크와 Research의 번호 앵커는 배열 순서로 연결된다. |
 | 연구책임자·구성원·졸업생 | `pi`, `members`, `alumni` | 이름, 경력·관심사 또는 학위·소속을 확인한다. 인물별 사진은 `image`에서 지정한다. |
 | 논문 | `publications` | 연도는 숫자, DOI는 `10.`으로 시작하는 식별자로 쓴다. 홈에는 배열 앞 3편이 표시된다. |
-| 행사 | `events` | 홈에는 배열 앞 3건이 표시된다. 날짜는 확인한 정밀도 그대로 두고 사진은 `images` 배열에 넣는다. |
+| 행사 | `events` | 홈에는 앞 3건이 표시된다. 날짜는 확인한 정밀도 그대로 두고 연도별로 최신순으로 묶는다. 날짜가 없는 행사는 `date`를 빈 문자열로 두고 맨 뒤에 넣으면 **Undated**로 표시된다. |
 
 ### 논문 추가
 
@@ -114,5 +114,5 @@ python3 _scripts/review.py
 - 인물 사진은 `assets/people/`에 저장하고 `pi`, `members`, `alumni`의 해당 인물 `image`에 경로를 넣는다. 기존 홈페이지에서 가져온 사진은 색상과 해상도를 유지하고 촬영·편집 메타데이터를 제거했다. 화면에서는 4:5로 표시한다. 빈 값이면 공통 AI 초상과 임시 이미지 안내가 나온다. 교체 후에는 이름과 사진, 잘림, AI 안내가 사라졌는지 확인한다.
 - Research의 연구 방법마다 `research.methods`에 `title`, `image`, `alt`, `illustration`을 둔다. 현재 여덟 장은 AI 시안이다. 승인된 사진으로 교체할 때 이미지 경로와 대체 텍스트를 바꾸고 `illustration`을 `false`로 설정한다. 화면에는 16:9로 잘려 나온다.
 - 홈 파노라마는 `lab.heroImage`에 경로를, `lab.heroAlt`에 대체 텍스트를 넣는다. 현재 AI 시안은 `lab.heroIllustration`이 `true`다. 승인된 실제 사진으로 교체하면 `false`로 바꾸고 모바일의 잘림을 확인한다. 초점 위치는 `assets/site.css`의 `.hero-art img`에서 조정한다. 경로가 비어 있으면 이미지 없이 질문부터 표시한다.
-- Lab life의 대표 이미지는 해당 페이지에서 `lab-meeting.webp`와 AI 캡션을 직접 지정한다. 실제 사진으로 교체할 때 경로, 캡션과 대체 텍스트를 함께 수정한다.
+- Lab life의 행사 삽화를 [기존 홈페이지의 행사 사진](https://jikimlab.imweb.me/LifeintheLab)으로 교체했다. 사진은 촬영 정보와 위치 정보를 제거하고 원래 해상도의 WebP로 변환해 `assets/lab-life/`에 저장했다. 각 행사의 `images` 배열에 표시 순서대로 경로(`src`), 픽셀 크기(`width`, `height`), 영문 설명(`alt`)을 넣는다. 사진이 없으면 빈 배열로 둔다. 공개 전에는 사진 속 명찰과 개인정보, 행사 제목과 사진 순서, 모바일 확대 화면을 확인한다.
 - 레이아웃과 탐색은 `_layouts/default.html`, 반복되는 논문·인물 표시는 `_includes/`, 스타일은 `assets/site.css`에서 관리한다. `_scripts/`, `_docs/`, `_screenshots/`는 배포 페이지에 포함되지 않는다.

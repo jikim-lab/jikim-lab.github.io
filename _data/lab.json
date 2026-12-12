@@ -860,257 +860,1244 @@
     {
       "date": "2026-09",
       "title": "KSBNS annual meeting · Daejeon",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2026-09-ksbns-annual-meeting/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "The group poses beneath the K-Brain 2026 entrance banner in Daejeon."
+        },
+        {
+          "src": "/assets/lab-life/2026-09-ksbns-annual-meeting/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Five attendees raise their glasses around a blue banquet table."
+        },
+        {
+          "src": "/assets/lab-life/2026-09-ksbns-annual-meeting/03.webp",
+          "width": 1280,
+          "height": 1707,
+          "alt": "Visitors examine figures on a research poster in the exhibition hall."
+        },
+        {
+          "src": "/assets/lab-life/2026-09-ksbns-annual-meeting/04.webp",
+          "width": 1280,
+          "height": 1707,
+          "alt": "A presenter discusses a poster with a small group of visitors."
+        }
+      ]
     },
     {
       "date": "2026-08",
       "title": "Lab happy hour",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2026-08-lab-happy-hour/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Lab members sit around a circular table set with small plates."
+        },
+        {
+          "src": "/assets/lab-life/2026-08-lab-happy-hour/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A second view of the dinner table with two people making peace signs."
+        }
+      ]
     },
     {
       "date": "2026-06",
       "title": "Ha-Eun Lee’s PhD defense",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2026-06-ha-eun-lees-phd-defense/01.webp",
+          "width": 1280,
+          "height": 1707,
+          "alt": "Lab members gather around a cake between two rows of lab benches."
+        },
+        {
+          "src": "/assets/lab-life/2026-06-ha-eun-lees-phd-defense/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A closer group portrait with the cake in front of the lab shelves."
+        }
+      ]
     },
     {
       "date": "2026-04",
       "title": "Farewell lunch for Hyun-Jin",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2026-04-farewell-lunch-for-hyun-jin/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "The group takes a selfie outside a restaurant beside flowering shrubs."
+        },
+        {
+          "src": "/assets/lab-life/2026-04-farewell-lunch-for-hyun-jin/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Lab members stop for a photograph on a tree-lined path."
+        }
+      ]
     },
     {
       "date": "2026-02",
       "title": "Farewell lunch for Young-Eun",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2026-02-farewell-lunch-for-young-eun/01.webp",
+          "width": 1280,
+          "height": 959,
+          "alt": "The group stands in a courtyard in front of a wooden building."
+        },
+        {
+          "src": "/assets/lab-life/2026-02-farewell-lunch-for-young-eun/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A group selfie around a long café table with drinks and pastries."
+        }
+      ]
     },
     {
       "date": "2026-02",
       "title": "Graduation celebration · Young-Eun and Inho",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2026-02-graduation-celebration/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Graduates and lab members pose with flowers beside the campus pond."
+        },
+        {
+          "src": "/assets/lab-life/2026-02-graduation-celebration/02.webp",
+          "width": 1280,
+          "height": 1707,
+          "alt": "A graduate in red robes holds an open diploma and bouquet."
+        }
+      ]
     },
     {
       "date": "2025-12",
       "title": "Young-Eun’s PhD defense",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2025-12-young-euns-phd-defense/01.webp",
+          "width": 1280,
+          "height": 1707,
+          "alt": "Lab members gather around a pink cake and flowers in the lab."
+        },
+        {
+          "src": "/assets/lab-life/2025-12-young-euns-phd-defense/02.webp",
+          "width": 1280,
+          "height": 1707,
+          "alt": "A researcher poses beside a decorated cake holding a pink bouquet."
+        }
+      ]
     },
     {
       "date": "2025-08",
       "title": "KSBNS annual meeting · Incheon",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2025-08-ksbns-annual-meeting/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "The group stands below the K-Brain 2025 meeting sign in Incheon."
+        },
+        {
+          "src": "/assets/lab-life/2025-08-ksbns-annual-meeting/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A presenter stands in front of a scientific poster at board P314."
+        }
+      ]
     },
     {
       "date": "2025-02",
       "title": "Graduation celebration · Byeong Eun and Jae Wook",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2025-02-graduation-celebration/01.webp",
+          "width": 956,
+          "height": 956,
+          "alt": "Two graduates in red gowns stand with the group at the UNIST sign."
+        },
+        {
+          "src": "/assets/lab-life/2025-02-graduation-celebration/02.webp",
+          "width": 1280,
+          "height": 1707,
+          "alt": "Two graduates pose beside the UNIST lettering with a cap in midair."
+        },
+        {
+          "src": "/assets/lab-life/2025-02-graduation-celebration/03.webp",
+          "width": 1280,
+          "height": 1280,
+          "alt": "A graduate and companion pose on a campus footbridge with flowers."
+        }
+      ]
     },
     {
       "date": "2025-02",
       "title": "UNIST Best Research Award · Byeong Eun Lee",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2025-02-unist-best-research-award/01.webp",
+          "width": 1280,
+          "height": 853,
+          "alt": "A graduate receives a certificate onstage beneath a large video screen."
+        },
+        {
+          "src": "/assets/lab-life/2025-02-unist-best-research-award/02.webp",
+          "width": 1280,
+          "height": 853,
+          "alt": "Four graduates hold open certificates on the commencement stage."
+        }
+      ]
     },
     {
       "date": "2025-01",
       "title": "KSBNS synapse symposium",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2025-01-ksbns-synapse-symposium/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Symposium attendees fill several rows beneath a banner in the lecture hall."
+        },
+        {
+          "src": "/assets/lab-life/2025-01-ksbns-synapse-symposium/02.webp",
+          "width": 1280,
+          "height": 961,
+          "alt": "A speaker presents a slide at a lectern in the auditorium."
+        },
+        {
+          "src": "/assets/lab-life/2025-01-ksbns-synapse-symposium/03.webp",
+          "width": 1280,
+          "height": 961,
+          "alt": "Four people sit around a tabletop grill beside a sunny window."
+        },
+        {
+          "src": "/assets/lab-life/2025-01-ksbns-synapse-symposium/04.webp",
+          "width": 1280,
+          "height": 961,
+          "alt": "A café selfie with four lab members, drinks and dessert."
+        }
+      ]
     },
     {
       "date": "2024-12",
       "title": "Year-end gathering",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2024-12-year-end-gathering/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A group selfie in front of a brightly lit storefront."
+        },
+        {
+          "src": "/assets/lab-life/2024-12-year-end-gathering/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Lab members pose on a terrace overlooking the city lights at night."
+        }
+      ]
     },
     {
       "date": "2024-10",
       "title": "KSBNS annual meeting · Gyeongju",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2024-10-ksbns-annual-meeting/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Conference attendees stand beneath the KSBNS 2024 entrance banner."
+        },
+        {
+          "src": "/assets/lab-life/2024-10-ksbns-annual-meeting/02.webp",
+          "width": 1280,
+          "height": 1707,
+          "alt": "A speaker at the KSBNS lectern stands beside a projected slide."
+        },
+        {
+          "src": "/assets/lab-life/2024-10-ksbns-annual-meeting/03.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Two attendees pose against a blue KSBNS 2024 backdrop."
+        }
+      ]
     },
     {
       "date": "2024-10",
       "title": "San-Da-Hwa",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2024-10-san-da-hwa/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Lab members pose beside stacks of firewood outside a green-roofed building."
+        },
+        {
+          "src": "/assets/lab-life/2024-10-san-da-hwa/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A wider group selfie with the woodpile and trees in the background."
+        }
+      ]
     },
     {
       "date": "2024-08",
       "title": "Farewell dinner for Jae Wook",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2024-08-farewell-dinner-for-jae-wook/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A close group selfie in a courtyard at dusk."
+        },
+        {
+          "src": "/assets/lab-life/2024-08-farewell-dinner-for-jae-wook/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "The group poses on a stone path in front of a tiled roof."
+        }
+      ]
     },
     {
       "date": "2024-06",
       "title": "Byeong Eun’s PhD defense",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2024-06-byeong-euns-phd-defense/01.webp",
+          "width": 1280,
+          "height": 1707,
+          "alt": "The group gathers around a cake between rows of lab shelves."
+        },
+        {
+          "src": "/assets/lab-life/2024-06-byeong-euns-phd-defense/02.webp",
+          "width": 1280,
+          "height": 1707,
+          "alt": "A researcher holds a cake decorated with a cartoon figure."
+        }
+      ]
     },
     {
       "date": "2024-05",
       "title": "KSBMB international conference · Busan",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2024-05-ksbmb-international-conference/01.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "Four conference attendees hold colorful prints in front of the conference sign."
+        }
+      ]
     },
     {
       "date": "2024-05",
       "title": "Jae Wook’s master’s defense",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2024-05-jae-wooks-masters-defense/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Lab members pose with a decorated cake and make heart shapes."
+        },
+        {
+          "src": "/assets/lab-life/2024-05-jae-wooks-masters-defense/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A second group selfie with the cake and hands raised in celebration."
+        }
+      ]
     },
     {
       "date": "2024-05",
       "title": "Teachers’ Day",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2024-05-teachers-day/01.webp",
+          "width": 1280,
+          "height": 1707,
+          "alt": "A man holds a small cake in an office lined with books."
+        },
+        {
+          "src": "/assets/lab-life/2024-05-teachers-day/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Lab members gather around the cake and flowers in the office."
+        }
+      ]
     },
     {
       "date": "2024-02",
       "title": "Hello Pop Art · Hyundai Arts Center",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2024-02-hello-pop-art/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "The group stands before a colorful wall of artists’ names at the exhibition."
+        },
+        {
+          "src": "/assets/lab-life/2024-02-hello-pop-art/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A selfie along a café table lined with drinks and plates."
+        }
+      ]
     },
     {
       "date": "2024-02",
       "title": "Graduation celebration · Hye Yun, Hyun-Jin and Yemin",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2024-02-graduation-celebration/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Three graduates in red gowns pose with lab members between the benches."
+        },
+        {
+          "src": "/assets/lab-life/2024-02-graduation-celebration/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Graduates and friends gather outdoors beside the campus pond."
+        },
+        {
+          "src": "/assets/lab-life/2024-02-graduation-celebration/03.webp",
+          "width": 1920,
+          "height": 1440,
+          "alt": "The group stands behind the UNIST sign under a blue sky."
+        }
+      ]
     },
     {
       "date": "2024-01",
       "title": "Farewell lunch for Hye Yun",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2024-01-farewell-lunch-for-hye-yun/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Ten people pose on a garden path beside a traditional tiled roof."
+        },
+        {
+          "src": "/assets/lab-life/2024-01-farewell-lunch-for-hye-yun/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "The group leans into a selfie beneath bare branches in the courtyard."
+        },
+        {
+          "src": "/assets/lab-life/2024-01-farewell-lunch-for-hye-yun/03.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "People sit along a long wooden table in a bright café."
+        }
+      ]
     },
     {
       "date": "2024-01",
       "title": "KSBNS synapse symposium",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2024-01-ksbns-synapse-symposium/01.webp",
+          "width": 1280,
+          "height": 721,
+          "alt": "Symposium participants fill the front of a lecture hall beneath a projection screen."
+        },
+        {
+          "src": "/assets/lab-life/2024-01-ksbns-synapse-symposium/02.webp",
+          "width": 1280,
+          "height": 1053,
+          "alt": "Four people sit around a sunlit table with drinks and a tray of food."
+        },
+        {
+          "src": "/assets/lab-life/2024-01-ksbns-synapse-symposium/03.webp",
+          "width": 1000,
+          "height": 1334,
+          "alt": "A speaker looks down at the lectern as the audience faces the stage."
+        },
+        {
+          "src": "/assets/lab-life/2024-01-ksbns-synapse-symposium/04.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A presenter in a long beige skirt gestures toward a poster by the windows."
+        },
+        {
+          "src": "/assets/lab-life/2024-01-ksbns-synapse-symposium/05.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A presenter in green plaid points out graphs on a wide research poster."
+        },
+        {
+          "src": "/assets/lab-life/2024-01-ksbns-synapse-symposium/06.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A presenter in blue gestures toward a poster about dopamine release."
+        }
+      ]
     },
     {
       "date": "2023-12",
       "title": "Young Bio Research Award · Hyun-Jin",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2023-12-young-bio-research-award/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Six people raise their fists beneath the Young BIO Research Award slide."
+        },
+        {
+          "src": "/assets/lab-life/2023-12-young-bio-research-award/02.webp",
+          "width": 480,
+          "height": 640,
+          "alt": "Two people hold an open certificate together in front of the award screen."
+        }
+      ]
     },
     {
       "date": "2023-12",
       "title": "Year-end gathering",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2023-12-year-end-gathering/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Diners lean in for a selfie around a long table of shared dishes."
+        },
+        {
+          "src": "/assets/lab-life/2023-12-year-end-gathering/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "The group makes finger hearts on a wooden deck overlooking the sea."
+        },
+        {
+          "src": "/assets/lab-life/2023-12-year-end-gathering/03.webp",
+          "width": 1280,
+          "height": 1280,
+          "alt": "One person turns toward the camera while three others look out to sea."
+        },
+        {
+          "src": "/assets/lab-life/2023-12-year-end-gathering/04.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Three people in puffer jackets face the sea beneath a wide blue sky."
+        }
+      ]
     },
     {
       "date": "2023-12",
       "title": "Hye Yun’s PhD defense",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2023-12-hye-yuns-phd-defense/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "The group huddles together between two rows of laboratory benches."
+        },
+        {
+          "src": "/assets/lab-life/2023-12-hye-yuns-phd-defense/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "One person holds a decorated cake as others pose along the lab aisle."
+        }
+      ]
     },
     {
       "date": "2023-12",
       "title": "Hyun-Jin’s PhD defense",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2023-12-hyun-jins-phd-defense/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A seated person holds a round cake surrounded by others at the lab benches."
+        },
+        {
+          "src": "/assets/lab-life/2023-12-hyun-jins-phd-defense/02.webp",
+          "width": 1280,
+          "height": 1402,
+          "alt": "A handwritten Korean message and smiley face top a black-and-white group photo."
+        }
+      ]
     },
     {
       "date": "2023-11",
       "title": "Lab retreat",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2023-11-lab-retreat/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "The group poses around a wooden table under woven pendant lights."
+        },
+        {
+          "src": "/assets/lab-life/2023-11-lab-retreat/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "An outdoor fire lights up the faces gathered around it at night."
+        },
+        {
+          "src": "/assets/lab-life/2023-11-lab-retreat/03.webp",
+          "width": 1920,
+          "height": 1440,
+          "alt": "The group gathers outside a white building with a broad glass entrance."
+        }
+      ]
     },
     {
       "date": "2023-11",
       "title": "KSMCB international conference · Jeju",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2023-11-ksmcb-international-conference/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Four attendees hold bags and a red sign at a conference backdrop."
+        },
+        {
+          "src": "/assets/lab-life/2023-11-ksmcb-international-conference/02.webp",
+          "width": 1080,
+          "height": 1392,
+          "alt": "A presenter in a striped shirt gestures toward figures on a research poster."
+        },
+        {
+          "src": "/assets/lab-life/2023-11-ksmcb-international-conference/03.webp",
+          "width": 816,
+          "height": 1331,
+          "alt": "A presenter in a light jacket points out a panel near the poster’s lower edge."
+        },
+        {
+          "src": "/assets/lab-life/2023-11-ksmcb-international-conference/04.webp",
+          "width": 882,
+          "height": 1089,
+          "alt": "A presenter wearing a conference badge stands below a poster filled with charts."
+        }
+      ]
     },
     {
       "date": "2023-10",
       "title": "Nong-Do",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2023-10-nong-do/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Two rows of people pose by a low stone wall overlooking the mountains."
+        },
+        {
+          "src": "/assets/lab-life/2023-10-nong-do/02.webp",
+          "width": 1280,
+          "height": 1155,
+          "alt": "Several people make finger hearts in front of a sunlit mountain valley."
+        }
+      ]
     },
     {
       "date": "2023-09",
       "title": "KSBNS annual meeting · Busan",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2023-09-ksbns-annual-meeting/01.webp",
+          "width": 1081,
+          "height": 1081,
+          "alt": "Conference attendees gather around a person holding a dark blue folder at a floral backdrop."
+        },
+        {
+          "src": "/assets/lab-life/2023-09-ksbns-annual-meeting/02.webp",
+          "width": 768,
+          "height": 1085,
+          "alt": "A group poses behind drawings of hearts and gifts in a pink exhibition space."
+        },
+        {
+          "src": "/assets/lab-life/2023-09-ksbns-annual-meeting/03.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "Visitors line an aisle of research posters as a presenter gestures toward one display."
+        },
+        {
+          "src": "/assets/lab-life/2023-09-ksbns-annual-meeting/04.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "Two attendees stand side by side studying figures on a conference poster."
+        },
+        {
+          "src": "/assets/lab-life/2023-09-ksbns-annual-meeting/05.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A presenter holding a tablet faces a visitor beside a research poster."
+        }
+      ]
     },
     {
       "date": "2023-05",
       "title": "Teachers’ Day",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2023-05-teachers-day/01.webp",
+          "width": 1920,
+          "height": 1314,
+          "alt": "Eight people pose between lab benches, several flashing peace signs."
+        }
+      ]
     },
     {
       "date": "2023-04",
       "title": "KSBMB meeting",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2023-04-ksbmb-meeting/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Two attendees in white shirts hold up their badges beside research posters."
+        },
+        {
+          "src": "/assets/lab-life/2023-04-ksbmb-meeting/02.webp",
+          "width": 1280,
+          "height": 961,
+          "alt": "People applaud onstage beneath a large conference award announcement."
+        },
+        {
+          "src": "/assets/lab-life/2023-04-ksbmb-meeting/03.webp",
+          "width": 1280,
+          "height": 961,
+          "alt": "A person seated at a restaurant table holds up an open award certificate."
+        }
+      ]
     },
     {
       "date": "2023-03",
       "title": "Spring outing and billiards",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2023-03-spring-outing-and-billiards/01.webp",
+          "width": 1920,
+          "height": 1056,
+          "alt": "Under blooming cherry trees, a group makes hearts behind a person wearing a tiara."
+        },
+        {
+          "src": "/assets/lab-life/2023-03-spring-outing-and-billiards/02.webp",
+          "width": 1280,
+          "height": 591,
+          "alt": "Tall orange flames rise from a tabletop grill surrounded by small dishes."
+        },
+        {
+          "src": "/assets/lab-life/2023-03-spring-outing-and-billiards/03.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Diners turn toward the camera around small round tables in a restaurant."
+        }
+      ]
     },
     {
       "date": "2023-02",
       "title": "Kun-Hee Lee collection · Ulsan Art Museum",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2023-02-kun-hee-lee-collection/01.webp",
+          "width": 640,
+          "height": 941,
+          "alt": "A group wearing face masks poses outside the museum’s glass entrance."
+        },
+        {
+          "src": "/assets/lab-life/2023-02-kun-hee-lee-collection/02.webp",
+          "width": 640,
+          "height": 854,
+          "alt": "Visitors appear in silhouette against a huge blue image of a faceted gem."
+        },
+        {
+          "src": "/assets/lab-life/2023-02-kun-hee-lee-collection/03.webp",
+          "width": 640,
+          "height": 854,
+          "alt": "A vertical digital display shows visitors raising their arms against a black background."
+        },
+        {
+          "src": "/assets/lab-life/2023-02-kun-hee-lee-collection/04.webp",
+          "width": 640,
+          "height": 854,
+          "alt": "One visitor leans into the foreground while another examines framed artwork on the wall."
+        }
+      ]
     },
     {
       "date": "2023-02",
       "title": "Graduation celebration · Jae Wook and Minseok",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2023-02-graduation-celebration/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Two graduates in red gowns stand among a group on a wooden bridge."
+        },
+        {
+          "src": "/assets/lab-life/2023-02-graduation-celebration/02.webp",
+          "width": 1280,
+          "height": 903,
+          "alt": "Two graduates laugh and hold bouquets in front of a commencement sign."
+        },
+        {
+          "src": "/assets/lab-life/2023-02-graduation-celebration/03.webp",
+          "width": 1280,
+          "height": 1918,
+          "alt": "A graduate carrying flowers raises one hand on the red carpet."
+        },
+        {
+          "src": "/assets/lab-life/2023-02-graduation-celebration/04.webp",
+          "width": 1280,
+          "height": 2274,
+          "alt": "Two graduates pose with bouquets beneath the 2023 UNIST commencement banner."
+        }
+      ]
     },
     {
       "date": "2023-01",
       "title": "KSBNS synapse symposium",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2023-01-ksbns-synapse-symposium/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A speaker stands at a lectern beside a projected slide of graphs and images."
+        },
+        {
+          "src": "/assets/lab-life/2023-01-ksbns-synapse-symposium/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Four people sit around a glass coffee table in a sunlit lounge."
+        }
+      ]
     },
     {
       "date": "2022-12",
       "title": "Movie and sushi outing",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2022-12-movie-and-sushi-outing/01.webp",
+          "width": 1280,
+          "height": 1707,
+          "alt": "A group takes a selfie on an escalator beside a brick wall."
+        },
+        {
+          "src": "/assets/lab-life/2022-12-movie-and-sushi-outing/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Moviegoers wearing masks and 3D glasses flash peace signs in a dim hallway."
+        },
+        {
+          "src": "/assets/lab-life/2022-12-movie-and-sushi-outing/03.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A group gathers for a selfie outside a building with a glowing crown sign."
+        }
+      ]
     },
     {
       "date": "2022-11",
       "title": "Society for Neuroscience meeting · San Diego",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2022-11-society-for-neuroscience-meeting/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Five people pose beneath a welcome sign above glass entrance doors."
+        },
+        {
+          "src": "/assets/lab-life/2022-11-society-for-neuroscience-meeting/02.webp",
+          "width": 1280,
+          "height": 720,
+          "alt": "Five people pose with a badge and peace signs against a Neuroscience 2022 backdrop."
+        },
+        {
+          "src": "/assets/lab-life/2022-11-society-for-neuroscience-meeting/03.webp",
+          "width": 1280,
+          "height": 961,
+          "alt": "A presenter spreads both hands in front of a scientific poster."
+        },
+        {
+          "src": "/assets/lab-life/2022-11-society-for-neuroscience-meeting/04.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "An attendee in a gray jacket stands beside a poster in the exhibition hall."
+        },
+        {
+          "src": "/assets/lab-life/2022-11-society-for-neuroscience-meeting/05.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A presenter in a light coat gestures toward the lower panels of a poster."
+        },
+        {
+          "src": "/assets/lab-life/2022-11-society-for-neuroscience-meeting/06.webp",
+          "width": 1280,
+          "height": 1706,
+          "alt": "A smiling presenter holds one palm beneath a poster filled with graphs."
+        },
+        {
+          "src": "/assets/lab-life/2022-11-society-for-neuroscience-meeting/07.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Five diners gather around plates of food and glasses of orange drinks."
+        },
+        {
+          "src": "/assets/lab-life/2022-11-society-for-neuroscience-meeting/08.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Five people pose beside a Christmas tree strung with lights at night."
+        }
+      ]
     },
     {
       "date": "2022-09",
       "title": "KSND annual conference",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2022-09-ksnd-annual-conference/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A group displays a poster award certificate in front of the conference program."
+        },
+        {
+          "src": "/assets/lab-life/2022-09-ksnd-annual-conference/02.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "Two people hold an open certificate onstage as an audience looks on."
+        }
+      ]
     },
     {
       "date": "2022-09",
       "title": "Nong-Do",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2022-09-nong-do/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A group poses beside a tiled stone wall overlooking a mountain valley."
+        },
+        {
+          "src": "/assets/lab-life/2022-09-nong-do/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A portrait appears in the clouds above a group posing against the mountains."
+        }
+      ]
     },
     {
       "date": "2022-05",
       "title": "KSBNS annual meeting · Incheon",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2022-05-ksbns-annual-meeting/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Masked visitors gather around a smiling robot in a wide hallway."
+        },
+        {
+          "src": "/assets/lab-life/2022-05-ksbns-annual-meeting/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Attendees take a selfie beneath a banner reading “Inspiring the Future through Neuroscience.”"
+        },
+        {
+          "src": "/assets/lab-life/2022-05-ksbns-annual-meeting/03.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Three people lean together for a close-up selfie in front of research posters."
+        }
+      ]
     },
     {
       "date": "2022-05",
       "title": "Teachers’ Day",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2022-05-teachers-day/01.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A photograph tops a white cake decorated with pink and red flowers."
+        },
+        {
+          "src": "/assets/lab-life/2022-05-teachers-day/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A group gathers between laboratory benches around a cake and pink gift bags."
+        },
+        {
+          "src": "/assets/lab-life/2022-05-teachers-day/03.webp",
+          "width": 813,
+          "height": 1159,
+          "alt": "A portrait shows a man wearing pink flowers with faded copies on either side."
+        }
+      ]
     },
     {
       "date": "2022-04",
       "title": "Gyeongju amusement park",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2022-04-gyeongju-amusement-park/01.webp",
+          "width": 953,
+          "height": 1440,
+          "alt": "Visitors pose beneath a large amusement park sign at the entrance."
+        },
+        {
+          "src": "/assets/lab-life/2022-04-gyeongju-amusement-park/02.webp",
+          "width": 1280,
+          "height": 1280,
+          "alt": "Two people wear plush rabbit and panda headbands in a four-person selfie."
+        },
+        {
+          "src": "/assets/lab-life/2022-04-gyeongju-amusement-park/03.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "Visitors in novelty headbands pose with amusement rides towering behind them."
+        },
+        {
+          "src": "/assets/lab-life/2022-04-gyeongju-amusement-park/04.webp",
+          "width": 1280,
+          "height": 963,
+          "alt": "Four people lean across a wooden table for a selfie, two flashing peace signs."
+        },
+        {
+          "src": "/assets/lab-life/2022-04-gyeongju-amusement-park/05.webp",
+          "width": 1080,
+          "height": 928,
+          "alt": "A person stands in front of an illuminated bull sculpture at night."
+        },
+        {
+          "src": "/assets/lab-life/2022-04-gyeongju-amusement-park/06.webp",
+          "width": 722,
+          "height": 753,
+          "alt": "Riders tilt high against a blue sky in a green airplane-shaped ride."
+        },
+        {
+          "src": "/assets/lab-life/2022-04-gyeongju-amusement-park/07.webp",
+          "width": 1019,
+          "height": 927,
+          "alt": "Two riders sit under black safety restraints in a green airplane car."
+        },
+        {
+          "src": "/assets/lab-life/2022-04-gyeongju-amusement-park/08.webp",
+          "width": 824,
+          "height": 1028,
+          "alt": "Two passengers tilt sideways in a red airplane car with white wings."
+        }
+      ]
     },
     {
       "date": "2022-04",
       "title": "Cherry blossom outing",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2022-04-cherry-blossom-outing/01.webp",
+          "width": 1280,
+          "height": 854,
+          "alt": "A group stands beneath cherry blossoms on a path beside the water."
+        },
+        {
+          "src": "/assets/lab-life/2022-04-cherry-blossom-outing/02.webp",
+          "width": 1280,
+          "height": 854,
+          "alt": "Seven people pose on a lawn framed by flowering trees and a glass building."
+        }
+      ]
     },
     {
       "date": "2022-02",
       "title": "Soyeon’s commencement",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2022-02-soyeons-commencement/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A graduate in red holds a pink bouquet as others gather around outdoors."
+        },
+        {
+          "src": "/assets/lab-life/2022-02-soyeons-commencement/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A graduate wearing a cap and gown sits with a bouquet between laboratory benches."
+        },
+        {
+          "src": "/assets/lab-life/2022-02-soyeons-commencement/03.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A masked group crowds into a laboratory selfie, several holding up peace signs."
+        }
+      ]
     },
     {
       "date": "2021-12",
       "title": "Soyeon’s PhD defense",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2021-12-soyeons-phd-defense/01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A group poses with a white cake in the aisle between laboratory benches."
+        },
+        {
+          "src": "/assets/lab-life/2021-12-soyeons-phd-defense/02.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Diners sit around a long table of shared dishes beneath a wooden ceiling."
+        }
+      ]
     },
     {
       "date": "2021-11",
       "title": "Tongdosa and Jasujeong cave theme park",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2021-11-tongdosa-and-jasujeong-cave-theme-park/01.webp",
+          "width": 1280,
+          "height": 854,
+          "alt": "Visitors gather outside an arched entrance marked with Korean lettering."
+        },
+        {
+          "src": "/assets/lab-life/2021-11-tongdosa-and-jasujeong-cave-theme-park/02.webp",
+          "width": 1280,
+          "height": 1280,
+          "alt": "People on both sides of a long table lean toward the camera."
+        },
+        {
+          "src": "/assets/lab-life/2021-11-tongdosa-and-jasujeong-cave-theme-park/03.webp",
+          "width": 1280,
+          "height": 1114,
+          "alt": "A group stands in a sunny courtyard beside a traditional wooden building."
+        },
+        {
+          "src": "/assets/lab-life/2021-11-tongdosa-and-jasujeong-cave-theme-park/04.webp",
+          "width": 1280,
+          "height": 854,
+          "alt": "Visitors pose in two rows in front of a painted wooden gate."
+        },
+        {
+          "src": "/assets/lab-life/2021-11-tongdosa-and-jasujeong-cave-theme-park/05.webp",
+          "width": 1280,
+          "height": 854,
+          "alt": "Passengers wave from a boat inside a cave lit in blue and amber."
+        }
+      ]
     },
     {
       "date": "2020",
       "title": "Spring cherry blossoms",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2020-spring-cherry-blossoms/01.webp",
+          "width": 1280,
+          "height": 961,
+          "alt": "Seven people lean into an outdoor selfie beneath cherry blossoms beside a shade canopy."
+        },
+        {
+          "src": "/assets/lab-life/2020-spring-cherry-blossoms/02.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Several people flash peace signs in a sunny selfie framed by flowering branches."
+        },
+        {
+          "src": "/assets/lab-life/2020-spring-cherry-blossoms/03.webp",
+          "width": 726,
+          "height": 566,
+          "alt": "Seven people pose on a lawn between blooming trees and a white canopy."
+        }
+      ]
     },
     {
       "date": "2019–2020",
       "title": "Nong-Do",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2019-2020-nong-do/01.webp",
+          "width": 1000,
+          "height": 1334,
+          "alt": "A small group stands on a sunny terrace overlooking water and mountains."
+        },
+        {
+          "src": "/assets/lab-life/2019-2020-nong-do/02.webp",
+          "width": 1280,
+          "height": 961,
+          "alt": "Six people pose beside a red-leaved tree with mountains in the distance."
+        }
+      ]
     },
     {
       "date": "2019",
       "title": "IBRO meeting · Daegu",
-      "images": []
+      "images": [
+        {
+          "src": "/assets/lab-life/2019-ibro-meeting/01.webp",
+          "width": 960,
+          "height": 960,
+          "alt": "Four attendees take a close-up selfie against a blue IBRO conference banner."
+        },
+        {
+          "src": "/assets/lab-life/2019-ibro-meeting/02.webp",
+          "width": 960,
+          "height": 960,
+          "alt": "Four people stand beneath a large banner for the IBRO World Congress of Neuroscience."
+        }
+      ]
+    },
+    {
+      "date": "",
+      "title": "Outings in Ulsan and Busan",
+      "images": [
+        {
+          "src": "/assets/lab-life/undated-outings-in-ulsan-and-busan/01.webp",
+          "width": 810,
+          "height": 1440,
+          "alt": "A small group stands under a leafy tree beside a white wall."
+        },
+        {
+          "src": "/assets/lab-life/undated-outings-in-ulsan-and-busan/02.webp",
+          "width": 1280,
+          "height": 961,
+          "alt": "People in winter coats gather at a railing overlooking the open sea."
+        },
+        {
+          "src": "/assets/lab-life/undated-outings-in-ulsan-and-busan/03.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Four diners lean toward the camera around a wooden table set with bread."
+        },
+        {
+          "src": "/assets/lab-life/undated-outings-in-ulsan-and-busan/04.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A group takes a selfie around a table beside tall, sunlit windows."
+        },
+        {
+          "src": "/assets/lab-life/undated-outings-in-ulsan-and-busan/05.webp",
+          "width": 1280,
+          "height": 961,
+          "alt": "People pose on a wooden deck overlooking blue water and a rocky coastline."
+        }
+      ]
+    },
+    {
+      "date": "",
+      "title": "Happy Teachers’ Day!",
+      "images": [
+        {
+          "src": "/assets/lab-life/undated-happy-teachers-day/01.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "A group poses with a cake, oversized paper flowers and a portrait cutout."
+        },
+        {
+          "src": "/assets/lab-life/undated-happy-teachers-day/02.webp",
+          "width": 978,
+          "height": 558,
+          "alt": "A collage shows a flower-framed portrait, a cake with lit candles and a close-up."
+        },
+        {
+          "src": "/assets/lab-life/undated-happy-teachers-day/03.webp",
+          "width": 1280,
+          "height": 961,
+          "alt": "A man holds a cushion printed with a portrait and red carnations during a selfie."
+        }
+      ]
     }
   ]
 }
