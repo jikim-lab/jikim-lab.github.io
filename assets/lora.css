@@ -1,0 +1,20 @@
+/* People and Lab life use Lora for headings within the page, including album titles. */
+@font-face {
+  font-family: Lora;
+  src: url("fonts/lora/latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+main { --serif: Lora, Newsreader, Georgia, serif; }
+
+/* Keep the section titles within the narrower column beside the portraits. */
+@media (min-width: 901px) {
+  .section-head h2 { font-size: min(3.9vw, 3.5rem); }
+}
+
+@media (max-width: 30rem) {
+  .section-head h2 { font-size: clamp(2.125rem, 10.75vw, 2.375rem); }
+  .life-intro h1 { font-size: clamp(2.125rem, 10.9vw, 2.75rem); }
+  .life-albums h2 { font-size: 1.75rem; line-height: 1.16; }
+}

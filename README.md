@@ -88,7 +88,7 @@ python3 _scripts/review.py
 
 - 다섯 페이지에서 콘텐츠 수와 이미지 로드, 가로 넘침, 스크립트 오류를 검사한다. 메뉴와 현재 페이지 표시, 터치 영역, Contact의 도착 위치를 확인한다. 논문 연도·유형·저자 역할 필터를 조합해 결과의 DOI와 순서, 결과가 없을 때의 안내와 초기화 후 건수도 확인한다.
 - 데스크톱 1440×900과 모바일 390×844의 첫 화면 10장과 홈에서 화면 높이의 55%만큼 내린 화면 2장을 `_screenshots/`에 저장한다. 이미지와 제목이 함께 이동하는지도 확인한다. 전체 길이는 `--full-page`, 다른 포트는 `--port 4000`처럼 지정한다. 같은 파일명을 덮어쓰므로 전후 비교 시 이전 결과를 별도로 보관한다.
-- 출력에서 Newsreader와 Geist 로드를 확인한다. Chromium이 네트워크의 인증서를 인식하지 못할 때는 `--system-ca`로 Google Fonts만 Python의 시스템 인증서를 사용해 가져올 수 있다. 실제 브라우저에서도 화면과 조작을 확인한다.
+- 출력에서 Newsreader와 Geist 로드를 확인한다. People과 Lab life의 본문 영역 제목과 이름에는 [Lora](assets/lora.css)를 사용한다. 두 페이지에서만 [Google Fonts의 Lora 가변 글꼴](https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7Iw.woff2)을 사이트에서 직접 제공하며 [라이선스](assets/fonts/lora/OFL.txt)를 함께 보관한다. Chromium이 네트워크의 인증서를 인식하지 못할 때는 `--system-ca`로 Google Fonts만 Python의 시스템 인증서를 사용해 가져올 수 있다. 실제 브라우저에서도 화면과 조작을 확인한다.
 
 ## 콘텐츠 관리
 

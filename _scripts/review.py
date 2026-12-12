@@ -217,6 +217,12 @@ def review(browser, args, device, width, height):
         response = page.goto(f"http://127.0.0.1:{args.port}{route}")
         assert response and response.ok, f"Cannot load {route}"
         page.evaluate("document.fonts.ready")
+        uses_lora = route in ("/People/", "/LifeintheLab/")
+        loaded = page.evaluate("[...document.fonts].some(f => f.family === 'Lora' && f.status === 'loaded')")
+        assert loaded == uses_lora, f"{route} unexpected Lora loading state"
+        headings = page.locator("main :is(h1, h2, h3)")
+        families = headings.evaluate_all("els => els.map(e => getComputedStyle(e).fontFamily.split(',')[0])")
+        assert set(families) == ({"Lora"} if uses_lora else {"Newsreader"}), f"{route} heading fonts: {set(families)}"
         if route == "/":
             fonts = page.evaluate("[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family)")
             print(device, "web fonts:", sorted(set(fonts)) or "none (check fallback)")
