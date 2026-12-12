@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450"
+     fill="none" stroke="#354955" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+  <title>In vivo fiber photometry</title>
+  <desc>An optical fiber above the mouse’s head and an illustrative fluorescence trace over time.</desc>
+  <style>
+    text { font: 22px Arial, sans-serif; }
+    @media (max-width: 480px) { text { font-size: 26px; } }
+  </style>
+
+  <!-- Mouse in profile -->
+  <g fill="#DDE5E9" stroke="#627C8A">
+    <path d="M147 301C117 300 104 346 62 347C40 347 36 327 53 318C65 312 82 313 95 305"
+          fill="none" stroke="#859BA8" stroke-width="4.2"/>
+    <path d="M266 245C262 220 277 200 290 211C301 221 292 240 282 247" fill="#BCCED6"/>
+    <path d="M132 298C132 248 169 215 219 218C255 220 268 238 293 235C326 231 343 252 361 269
+             C372 279 391 282 392 289C394 297 373 306 349 309C321 312 310 320 297 327
+             C300 337 309 346 318 348C327 351 332 354 332 360H301C290 360 278 348 264 337
+             C239 342 214 343 196 338Q205 349 223 350Q236 352 237 360H188C173 360 168 350 163 341
+             C143 333 132 319 132 298Z"/>
+    <path d="M266 260C249 248 244 222 258 212C276 200 299 225 288 247" fill="#CBDCE2"/>
+    <circle cx="339" cy="272" r="4.6" fill="#243743" stroke="none"/>
+  </g>
+
+  <!-- Optical fiber and ferrule -->
+  <path d="M90 86C131 175 222 91 283 132Q311 150 311 188" stroke="#446B6A" stroke-width="11"/>
+  <path d="M90 86C131 175 222 91 283 132Q311 150 311 188" stroke="#A4C9C2" stroke-width="7"/>
+  <rect x="303" y="177" width="16" height="23" fill="#859BA8"/>
+  <rect x="299" y="192" width="24" height="34" rx="2" fill="#DDE5E9"/>
+  <path d="M305 195V222" stroke="white" stroke-width="3"/>
+  <path d="M300 207H322" stroke="#859BA8" stroke-width="1.4"/>
+  <path d="M305 226H317V234H305Z" fill="#548984"/>
+  <path d="M298 235H324" stroke-width="3"/>
+  <path d="M311 238V257" stroke="#548984" stroke-width="5"/>
+  <circle cx="311" cy="263" r="7" fill="#B85844" stroke="white" stroke-width="2"/>
+  <path d="M203 80V127" stroke-width="1.4"/>
+  <circle cx="203" cy="127" r="2.8" fill="#354955" stroke="none"/>
+
+  <!-- Schematic signal, without measured values -->
+  <path d="M455 144V333H754M451 152L455 143L459 152M746 329L755 333L746 337"/>
+  <path d="M468 285Q476 281 483 285T496 282C504 281 504 220 512 215
+           C522 209 524 274 545 280Q554 285 564 281C573 277 577 289 585 278
+           C593 269 592 165 605 158C617 152 615 241 638 260
+           C649 271 648 232 658 228C671 225 667 277 692 282
+           C701 286 706 278 713 283S723 281 730 284Q737 287 743 282"
+        stroke="#447E79" stroke-width="4"/>
+  <g fill="#354955" stroke="none" text-anchor="middle">
+    <text x="203" y="64">Optical fiber</text>
+    <text x="604" y="64">Fluorescence</text>
+    <text x="455" y="124">ΔF/F</text>
+    <text x="604" y="377">Time</text>
+  </g>
+</svg>

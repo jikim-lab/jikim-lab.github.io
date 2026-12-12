@@ -69,9 +69,9 @@
         "illustration": true
       },
       {
-        "title": "In vivo and in vitro two-photon microscopy",
-        "image": "/assets/research/two-photon.svg",
-        "alt": "The objective focuses light onto one cell within a translucent tissue section.",
+        "title": "In vivo fiber photometry",
+        "image": "/assets/research/fiber-photometry.svg",
+        "alt": "An optical fiber collects fluorescence from a mouse’s brain. A schematic trace shows the relative change in fluorescence (ΔF/F) over time.",
         "illustration": true,
         "width": 800,
         "height": 450
