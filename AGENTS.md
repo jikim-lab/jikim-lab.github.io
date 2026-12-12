@@ -5,7 +5,8 @@
 ## 작업 시작과 반영
 
 - 먼저 `git status -sb`, 현재 커밋과 원격 브랜치, 관련 데이터·템플릿·CSS를 확인한다. 기존 작업을 보존한다.
-- 현재 디자인 검토는 `design/editorial-v1`에서 [Draft PR #1](https://github.com/jikim-lab/jikim-lab.github.io/pull/1)을 이어간다. 새 PR을 중복 생성하지 않는다.
+- 새 작업은 최신 `origin/main`에서 작업 브랜치를 만든다. 진행 중인 작업은 해당 원격 브랜치와 열린 PR을 먼저 확인해 이어간다. [첫 디자인 PR #1](https://github.com/jikim-lab/jikim-lab.github.io/pull/1)은 초기 디자인 기록이다.
+- 컴퓨터를 바꿀 때는 [인수인계 절차](README.md#다른-컴퓨터에서-이어서-작업하기)를 따른다. 브랜치, 원격 반영 여부, 검증 결과와 남은 사항을 명확히 남긴다.
 - 사용자 승인 없이 `main`에 병합하거나 직접 푸시하지 않는다. 초안 검토 중에는 배포 설정을 바꾸거나 공개하지 않는다.
 
 ## 디자인 우선순위

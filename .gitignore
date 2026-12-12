@@ -8,3 +8,4 @@ _site/
 .venv/
 __pycache__/
 _screenshots/
+.env
