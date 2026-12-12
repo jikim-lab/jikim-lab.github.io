@@ -114,6 +114,11 @@ def check_research(page, device):
     viewer = page.locator(".plate-view")
     research = LAB["research"]
     assert not re.search(r"\bAI\b", page.locator("main").inner_text(), re.I)
+    expect(page.locator(".interests .plate-credit, .plate-view .plate-credit")).to_have_count(0)
+    credits = page.locator("#our-approach + .plate-credit a:visible")
+    links = credits.evaluate_all("els => els.map(e => e.href)")
+    expected = [url for theme in research["themes"] for url in theme.get("credit", {}).values()]
+    assert Counter(links) == Counter(expected), "Check Research source links below Our approach"
     sections = page.locator(".interest-grid section, .approach")
     items = research["themes"] + research["methods"]
     expect(sections).to_have_count(len(items))
@@ -159,8 +164,7 @@ def check_research(page, device):
         expect(zoom).to_have_attribute("alt", prefix + item["alt"])
         expect(zoom).to_have_css("object-position", position)
         assert not re.search(r"\bAI\b", viewer.inner_text(), re.I)
-        links = viewer.locator("a:visible").evaluate_all("els => els.map(e => e.href)")
-        assert set(links) == set(item.get("credit", {}).values())
+        expect(viewer.locator("a:visible")).to_have_count(0)
         if device == "mobile":
             viewer.locator("button").tap()
         else:

@@ -12,7 +12,6 @@ if (typeof viewer.showModal === "function") {
       enlarged.src = image.dataset.detail || image.src.replace(/#thumbnail$/, "");
       viewer.classList.toggle("brain", hasDetail);
       viewer.querySelector(".brain-note").hidden = !hasDetail;
-      viewer.querySelector(".brain-sources").hidden = !hasDetail;
       viewer.classList.toggle("wide", section.classList.contains("approach"));
       viewer.querySelector(".plate").replaceChildren(enlarged);
       viewer.showModal();
