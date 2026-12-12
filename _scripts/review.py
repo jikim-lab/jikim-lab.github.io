@@ -117,6 +117,14 @@ def check_research(page, device):
     sections = page.locator(".interest-grid section, .approach")
     items = research["themes"] + research["methods"]
     expect(sections).to_have_count(len(items))
+    approach = page.locator("#our-approach")
+    approach.evaluate("section => section.scrollIntoView()")
+    columns = 2 if device == "mobile" else 4
+    positions = approach.locator(".approach").evaluate_all("cards => cards.map(c => c.offsetLeft)")
+    assert len(set(positions)) == min(columns, len(research["methods"])), f"Unexpected columns on {device}"
+    if len(research["methods"]) == 8:
+        for title in approach.locator("h2, h3").all():
+            expect(title).to_be_in_viewport(ratio=1)
     for i, item in enumerate(items):
         section = sections.nth(i)
         expect(section.locator("h2, h3")).to_have_text(item["title"])
