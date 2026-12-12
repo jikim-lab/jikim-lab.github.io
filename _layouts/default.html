@@ -33,7 +33,7 @@
     </div>
   </nav>
 </header>
-<main id="main" class="shell" tabindex="-1">{{ content }}</main>
+<main id="main"{% unless page.url == '/' %} class="shell"{% endunless %} tabindex="-1">{{ content }}</main>
 {% assign lab = site.data.lab.lab %}
 <footer id="contact" class="footer" tabindex="-1">
   <div class="shell contact-content">

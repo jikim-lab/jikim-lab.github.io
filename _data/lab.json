@@ -7,7 +7,9 @@
     "email": "jikim220@unist.ac.kr",
     "telephone": "+82 52-217-2458",
     "office": "Building 110, Room 601-5 · UNIST · Ulsan, Republic of Korea",
-    "heroImage": ""
+    "heroImage": "/assets/hero-panorama.webp",
+    "heroAlt": "Fine ivory branches of interconnected neurons against a black background.",
+    "heroIllustration": true
   },
   "research": {
     "overview": "We investigate how diffuse neuromodulatory systems and their synapses shape neural circuit function and behavior, and how dysfunction contributes to neurodegenerative disease. We aim to connect molecular and synaptic mechanisms with circuit-level and behavioral outcomes.",

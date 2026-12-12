@@ -92,9 +92,22 @@ people.each_with_index do |person, i|
   next if person["image"].to_s.empty?
   errors << "Check portrait for #{person['name']}" unless portraits[i]&.[]("src") == person["image"]
 end
-hero = lab.fetch("lab")["heroImage"]
-if !hero.to_s.empty? && pages["/index.html"].at_css(".hero-art img")&.[]("src") != hero
-  errors << "lab.heroImage is not displayed. Check the preview image in index.html."
+
+settings = lab.fetch("lab")
+hero = pages.fetch("/index.html").at_css(".hero-art")
+if settings["heroImage"].to_s.empty?
+  errors << "Unexpected home image" if hero
+else
+  img = hero&.at_css("img")
+  alt = settings["heroAlt"].to_s.strip
+  ai = settings["heroIllustration"]
+  unless img && img["src"] == settings["heroImage"] && !alt.empty? && img["alt"].to_s.include?(alt)
+    errors << "Check lab.heroImage and lab.heroAlt"
+  end
+  notice = hero&.at_css("figcaption")&.text.to_s.match?(/\bAI\b/i)
+  unless notice == ai && img&.[]("alt").to_s.match?(/AI-generated/i) == ai
+    errors << "Check lab.heroIllustration and the home image AI notice"
+  end
 end
 
 abort errors.uniq.join("\n") unless errors.empty?

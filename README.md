@@ -1,7 +1,7 @@
 # jikim-lab.github.io
 Official website of the Jae-Ick Kim Lab at UNIST.
 
-[공식 주소](https://jikim-lab.github.io/) · [기존 홈페이지](https://jikimlab.imweb.me/) · [Draft PR #1](https://github.com/jikim-lab/jikim-lab.github.io/pull/1) · [작업 원칙](AGENTS.md) · [첫 디자인 평가](_docs/design-review.md) · [헤더 변경 전후](_docs/navigation/README.md) · [Research·People·Publications·Contact 화면](_docs/editorial/README.md)
+[공식 주소](https://jikim-lab.github.io/) · [기존 홈페이지](https://jikimlab.imweb.me/) · [Draft PR #1](https://github.com/jikim-lab/jikim-lab.github.io/pull/1) · [작업 원칙](AGENTS.md) · [첫 디자인 평가](_docs/design-review.md) · [메인 파노라마](_docs/panorama/README.md) · [헤더 변경 전후](_docs/navigation/README.md) · [Research·People·Publications·Contact 화면](_docs/editorial/README.md)
 
 ## 로컬 개발
 
@@ -40,7 +40,7 @@ python3 _scripts/review.py
 ```
 
 - 다섯 페이지에서 콘텐츠 수와 이미지 로드, 가로 넘침, 스크립트 오류를 검사한다. 메뉴와 현재 페이지 표시, 터치 영역, Contact의 도착 위치를 확인한다. 논문 연도·유형·저자 역할 필터를 조합해 결과의 DOI와 순서, 결과가 없을 때의 안내와 초기화 후 건수도 확인한다.
-- 데스크톱 1440×900과 모바일 390×844의 첫 화면 10장을 `_screenshots/`에 저장한다. 전체 길이는 `--full-page`, 다른 포트는 `--port 4000`처럼 지정한다. 같은 파일명을 덮어쓰므로 전후 비교 시 이전 결과를 별도로 보관한다.
+- 데스크톱 1440×900과 모바일 390×844의 첫 화면 10장과 홈에서 화면 높이의 55%만큼 내린 화면 2장을 `_screenshots/`에 저장한다. 이미지와 제목이 함께 이동하는지도 확인한다. 전체 길이는 `--full-page`, 다른 포트는 `--port 4000`처럼 지정한다. 같은 파일명을 덮어쓰므로 전후 비교 시 이전 결과를 별도로 보관한다.
 - 출력에서 Newsreader와 Geist 로드를 확인한다. Chromium이 네트워크의 인증서를 인식하지 못할 때는 `--system-ca`로 Google Fonts만 Python의 시스템 인증서를 사용해 가져올 수 있다. 실제 브라우저에서도 화면과 조작을 확인한다.
 
 ## 콘텐츠 관리
@@ -65,5 +65,6 @@ python3 _scripts/review.py
 
 - 인물별 `image`에는 승인받은 사진의 경로를 넣는다. 4:5 비율을 확인한다. 빈 값이면 현재는 공통 AI 초상이 나온다. 공개 전 실제 사진 또는 인물로 오인할 수 없는 대체 표시가 필요하다.
 - Research의 연구 방법마다 `research.methods`에 `title`, `image`, `alt`, `illustration`을 둔다. 현재 여덟 장은 AI 시안이다. 승인된 사진으로 교체할 때 이미지 경로와 대체 텍스트를 바꾸고 `illustration`을 `false`로 설정한다. 화면에는 16:9로 잘려 나온다.
-- 홈은 `assets/hero-neural.webp`가 있으면 `lab.heroImage`보다 우선한다. Lab life의 대표 이미지는 해당 페이지에서 `lab-meeting.webp`와 AI 캡션을 직접 지정한다. 실제 이미지로 전환할 때 경로의 우선순위와 캡션, 대체 텍스트를 함께 수정한다.
+- 홈 파노라마는 `lab.heroImage`에 경로를, `lab.heroAlt`에 대체 텍스트를 넣는다. 현재 AI 시안은 `lab.heroIllustration`이 `true`다. 승인된 실제 사진으로 교체하면 `false`로 바꾸고 모바일의 잘림을 확인한다. 초점 위치는 `assets/site.css`의 `.hero-art img`에서 조정한다. 경로가 비어 있으면 이미지 없이 질문부터 표시한다.
+- Lab life의 대표 이미지는 해당 페이지에서 `lab-meeting.webp`와 AI 캡션을 직접 지정한다. 실제 사진으로 교체할 때 경로, 캡션과 대체 텍스트를 함께 수정한다.
 - 레이아웃과 탐색은 `_layouts/default.html`, 반복되는 논문·인물 표시는 `_includes/`, 스타일은 `assets/site.css`에서 관리한다. `_scripts/`, `_docs/`, `_screenshots/`는 배포 페이지에 포함되지 않는다.

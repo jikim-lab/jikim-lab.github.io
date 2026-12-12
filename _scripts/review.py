@@ -83,6 +83,31 @@ def check_filters(page):
         check()
 
 
+def check_home(page, capture):
+    heading = page.locator(".hero-copy h1")
+    image = page.locator(".hero-art img")
+    expect(heading).to_be_visible()
+    title = heading.bounding_box()
+    elements = [(heading, title)]
+    if image.count():
+        expect(image).to_be_in_viewport()
+        art = image.bounding_box()
+        width = page.evaluate("document.documentElement.clientWidth")
+        assert abs(art["x"]) < 1 and abs(art["width"] - width) < 1, "Hero must span the viewport"
+        assert title["y"] >= art["y"] + art["height"] - 1, "Hero title must follow the image"
+        elements.append((image, art))
+
+    page.evaluate("window.scrollTo({top: innerHeight * 0.55, behavior: 'instant'})")
+    if capture:
+        page.screenshot(path=capture)
+    offset = page.evaluate("window.scrollY")
+    assert offset > 0, "Home did not scroll"
+    for element, before in elements:
+        moved = before["y"] - element.bounding_box()["y"]
+        assert abs(moved - offset) < 1, f"{element} did not scroll with the page"
+    page.evaluate("window.scrollTo(0, 0)")
+
+
 def check_header(page, route):
     header = page.locator(".header")
     links = header.locator("a:visible").all()
@@ -136,6 +161,8 @@ def review(browser, args, device, width, height):
         name = route.strip("/") or "Home"
         output = ROOT / "_screenshots" / f"{name}-{device}.png"
         page.screenshot(path=output, full_page=args.full_page)
+        if route == "/":
+            check_home(page, None if args.full_page else output.with_name(f"Home-scroll-{device}.png"))
         if route == "/Publications/":
             check_filters(page)
         check_header(page, route)
