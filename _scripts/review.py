@@ -108,6 +108,39 @@ def check_home(page, capture):
     page.evaluate("window.scrollTo(0, 0)")
 
 
+def check_interests(page, device):
+    viewer = page.locator(".plate-view")
+    shared_credit = page.locator(".interest-plates > .plate-credit").is_visible()
+    for i, theme in enumerate(LAB["research"]["themes"], 1):
+        section = page.locator(f"#theme-{i}")
+        expect(section.locator("h2")).to_have_text(theme["title"])
+        if not theme.get("image"):
+            continue
+        image = section.locator("img")
+        expect(image).to_have_attribute("src", theme["image"])
+        prefix = "AI-generated illustration. " if theme["illustration"] else ""
+        expect(image).to_have_attribute("alt", prefix + theme["alt"])
+        assert (shared_credit or section.locator(".plate-credit").is_visible()) == theme["illustration"]
+        position = {"left": "0% 50%", "center": "50% 50%", "right": "100% 50%"}[theme.get("imagePosition", "center")]
+        expect(image).to_have_css("object-position", position)
+        button = section.locator("button")
+        if device == "mobile":
+            button.tap()
+        else:
+            button.press("Enter")
+        expect(viewer).to_be_visible()
+        expect(viewer.locator("h2")).to_have_text(theme["title"])
+        expect(viewer.locator("img")).to_have_attribute("alt", prefix + theme["alt"])
+        expect(viewer.locator("img")).to_have_css("object-position", position)
+        assert viewer.locator(".plate-credit").is_visible() == theme["illustration"]
+        if device == "mobile":
+            viewer.locator("button").tap()
+        else:
+            page.keyboard.press("Escape")
+        expect(viewer).to_be_hidden()
+        expect(button).to_be_focused()
+
+
 def check_header(page, route):
     header = page.locator(".header")
     links = header.locator("a:visible").all()
@@ -165,6 +198,8 @@ def review(browser, args, device, width, height):
             check_home(page, None if args.full_page else output.with_name(f"Home-scroll-{device}.png"))
         if route == "/Publications/":
             check_filters(page)
+        if route == "/Research/":
+            check_interests(page, device)
         check_header(page, route)
         assert not errors, f"{route} JavaScript: {errors}"
         print(f"OK {route} → {output.name}")
