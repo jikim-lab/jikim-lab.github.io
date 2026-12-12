@@ -6,15 +6,50 @@ title: Research
 <div class="interests">
   <h1>Our interests</h1>
   <p class="overview">{{ research.overview | escape }}</p>
-  <div class="interest-grid">
+  <div class="interest-plates">
+    {% assign paths = site.static_files | map: 'path' %}
+    {% assign illustrations = 0 %}
     {% for theme in research.themes %}
-      <section id="theme-{{ forloop.index }}">
-        <h2>{{ theme.title | escape }}</h2>
-        <p>{{ theme.description | escape }}</p>
-      </section>
+      {% if theme.illustration and paths contains theme.image %}
+        {% assign illustrations = illustrations | plus: 1 %}
+      {% endif %}
     {% endfor %}
+    <div class="interest-grid">
+      {% for theme in research.themes %}
+        <section id="theme-{{ forloop.index }}">
+          {% if paths contains theme.image %}
+            <div class="plate"{% if theme.illustration %} data-illustration{% endif %}>
+              <img src="{{ theme.image | relative_url | escape }}" width="724" height="724"
+                   style="object-position: {{ theme.imagePosition | default: 'center' | escape }}"
+                   alt="{% if theme.illustration %}AI-generated illustration. {% endif %}{{ theme.alt | escape }}">
+              <button type="button" aria-haspopup="dialog" aria-label="Enlarge image for {{ theme.title | escape }}" hidden>
+                <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="10" cy="10" r="6.75"/><path d="M15 15l6 6M6.5 10h7M10 6.5v7"/>
+                </svg>
+              </button>
+            </div>
+          {% endif %}
+          <h2>{{ theme.title | escape }}</h2>
+          <p>{{ theme.description | escape }}</p>
+          {% if theme.illustration and paths contains theme.image and illustrations != research.themes.size %}
+            <div class="plate-credit">AI illustration</div>
+          {% endif %}
+        </section>
+      {% endfor %}
+    </div>
+    {% if illustrations > 0 and illustrations == research.themes.size %}<div class="plate-credit">AI illustrations</div>{% endif %}
   </div>
 </div>
+
+<dialog class="plate-view" aria-labelledby="plate-title">
+  <form method="dialog">
+    <h2 id="plate-title"></h2>
+    <button autofocus>Close <span aria-hidden="true">×</span></button>
+  </form>
+  <div class="plate"></div>
+  <div class="plate-credit">AI illustration</div>
+</dialog>
+<script src="{{ '/assets/interests.js' | relative_url }}" defer></script>
 
 <section class="approaches">
   <h2>Our approach</h2>

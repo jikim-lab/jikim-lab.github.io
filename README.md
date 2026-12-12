@@ -7,7 +7,7 @@ Official website of the Jae-Ick Kim Lab at UNIST.
 
 새 작업은 최신 `main`에서 시작한다. [PR #1](https://github.com/jikim-lab/jikim-lab.github.io/pull/1)의 메인 A안과 전체 콘텐츠, 검사 도구가 저장소에 들어 있다. 새 컴퓨터에 기존 컴퓨터의 `_site/`, `vendor/`나 로그인 정보는 복사할 필요가 없다.
 
-> **배포 주의** · PR #1 병합 시점에 GitHub Pages는 `design/editorial-v1`의 루트(`/`)에서 배포하고 있다. 이 브랜치에 푸시하면 공식 사이트에 바로 반영될 수 있다. 새 작업은 별도 브랜치에서 진행한다. 배포 전에는 저장소의 **Settings → Pages → Build and deployment**에서 현재 배포 브랜치를 확인한다. 배포 기준을 `main`으로 전환하려면 관리자가 **Branch**에서 `main`과 `/ (root)`를 선택하고 **Save**를 누른 뒤 배포 결과를 확인한다.
+> **배포 주의** · GitHub Pages는 현재 `main`의 루트(`/`)에서 배포한다. `main`에 병합하면 공식 사이트에 반영되므로 새 작업은 별도 브랜치에서 진행한다. 배포 전에는 저장소의 **Settings → Pages → Build and deployment**에서 현재 배포 브랜치를 확인한다.
 
 ### 처음 열 때
 
@@ -45,7 +45,7 @@ GitHub에 푸시하려면 해당 컴퓨터에서 쓰기 권한이 있는 계정�
 
 ### 현재 상태와 남은 검토
 
-- 홈에는 [뉴런 파노라마 A안](_docs/panorama/README.md)을 적용했다. [Research 세밀화](_docs/visual-direction/concepts.md)는 제안으로만 남아 있다.
+- 홈에는 [뉴런 파노라마 A안](_docs/panorama/README.md)을 적용했다. Research에는 [원형 세밀화 B안](_docs/research/README.md)을 적용했다. 그림을 선택하면 크게 볼 수 있다.
 - 실제 사진은 승인된 자료로 교체한다. 지금 쓰는 인물 초상과 연구·행사 삽화는 AI 임시 이미지다. [이미지 관리](#이미지-관리)를 참고한다.
 - [논문별 근거](_docs/editorial/authorship.md)에 †로 표시한 세 편은 출판사 원문의 저자 기여 주석을 추가로 확인해야 한다.
 
@@ -110,6 +110,7 @@ python3 _scripts/review.py
 
 ## 이미지 관리
 
+- Research 주제별 삽화는 `research.themes`의 `image`, `imagePosition`, `alt`, `illustration`에서 관리한다. 현재 세밀화는 정사각형 세 점을 가로로 이은 한 파일이다. 왼쪽·가운데·오른쪽 그림을 각각 `left`, `center`, `right`로 지정했다. 개별 이미지로 바꾸면 `imagePosition`을 생략할 수 있다. 실제 사진은 대체 텍스트를 수정하고 `illustration`을 `false`로 바꾼 뒤 목록과 확대창을 모두 확인한다.
 - 인물별 `image`에는 승인받은 사진의 경로를 넣는다. 4:5 비율을 확인한다. 빈 값이면 공통 AI 초상과 임시 이미지 안내가 나온다. 사진을 교체한 뒤 해당 인물의 AI 안내가 사라지는지 확인한다.
 - Research의 연구 방법마다 `research.methods`에 `title`, `image`, `alt`, `illustration`을 둔다. 현재 여덟 장은 AI 시안이다. 승인된 사진으로 교체할 때 이미지 경로와 대체 텍스트를 바꾸고 `illustration`을 `false`로 설정한다. 화면에는 16:9로 잘려 나온다.
 - 홈 파노라마는 `lab.heroImage`에 경로를, `lab.heroAlt`에 대체 텍스트를 넣는다. 현재 AI 시안은 `lab.heroIllustration`이 `true`다. 승인된 실제 사진으로 교체하면 `false`로 바꾸고 모바일의 잘림을 확인한다. 초점 위치는 `assets/site.css`의 `.hero-art img`에서 조정한다. 경로가 비어 있으면 이미지 없이 질문부터 표시한다.

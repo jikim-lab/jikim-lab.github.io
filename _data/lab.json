@@ -16,14 +16,26 @@
     "themes": [
       {
         "title": "Neuromodulatory systems",
+        "image": "/assets/interests/ink.webp",
+        "imagePosition": "left",
+        "alt": "Vesicles in a nerve terminal and tiny dots crossing the synaptic gap.",
+        "illustration": true,
         "description": "Mechanisms of dopamine, serotonin and norepinephrine signaling, with an emphasis on synaptic transmission and circuit function."
       },
       {
         "title": "Neural circuits and behavior",
+        "image": "/assets/interests/ink.webp",
+        "imagePosition": "center",
+        "alt": "Six neurons with fine branches interwoven across a circular field.",
+        "illustration": true,
         "description": "Basal ganglia microcircuits, motor circuits, and the relationship between neuromodulation and behavior."
       },
       {
         "title": "Neurodegenerative disease",
+        "image": "/assets/interests/ink.webp",
+        "imagePosition": "right",
+        "alt": "A large neuron beside a smaller cell, its outer branches dissolving into dots.",
+        "illustration": true,
         "description": "Cellular and molecular processes in Alzheimer’s and Parkinson’s diseases, including glial function and aging."
       }
     ],
