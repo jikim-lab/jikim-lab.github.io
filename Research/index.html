@@ -3,11 +3,11 @@ layout: default
 title: Research
 ---
 {% assign research = site.data.lab.research %}
+{% assign paths = site.static_files | map: 'path' %}
 <div class="interests">
   <h1>Our interests</h1>
   <p class="overview">{{ research.overview | escape }}</p>
   <div class="interest-plates">
-    {% assign paths = site.static_files | map: 'path' %}
     {% assign illustrations = 0 %}
     {% for theme in research.themes %}
       {% if theme.illustration and paths contains theme.image %}
@@ -56,11 +56,19 @@ title: Research
   <div class="approach-grid">
     {% for method in research.methods %}
       <article class="approach">
-        <div class="approach-image">
-          <img src="{{ method.image | relative_url }}" width="832" height="468" loading="lazy"
-               alt="{% if method.illustration %}AI-generated illustration. {% endif %}{{ method.alt | escape }}">
-          {% if method.illustration %}<span class="image-note">AI illustration</span>{% endif %}
-        </div>
+        {% if paths contains method.image %}
+          <div class="approach-image">
+            <img src="{{ method.image | relative_url | escape }}" width="{{ method.width | default: 832 }}"
+                 height="{{ method.height | default: 468 }}" loading="lazy"{% unless method.illustration %} class="method-photo"{% endunless %}
+                 alt="{% if method.illustration %}AI-generated illustration. {% endif %}{{ method.alt | escape }}">
+            {% if method.illustration %}
+              <span class="image-note">AI illustration</span>
+            {% else %}
+              <a class="approach-original" href="{{ method.image | relative_url | escape }}" target="_blank" rel="noopener"
+                 aria-label="Open full-size image for {{ method.title | escape }} in a new tab">{% include arrow.html %}</a>
+            {% endif %}
+          </div>
+        {% endif %}
         <h3>{{ method.title | escape }}</h3>
       </article>
     {% endfor %}

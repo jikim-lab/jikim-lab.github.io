@@ -7,9 +7,9 @@
     "email": "jikim220@unist.ac.kr",
     "telephone": "+82 52-217-2458",
     "office": "Building 110, Room 601-5 · UNIST · Ulsan, Republic of Korea",
-    "heroImage": "/assets/hero-panorama.webp",
-    "heroAlt": "Fine ivory branches of interconnected neurons against a black background.",
-    "heroIllustration": true
+    "heroImage": "/assets/hero-branches.jpg",
+    "heroAlt": "Fine green branches cross a black field, with clusters of bright white and red points.",
+    "heroIllustration": false
   },
   "research": {
     "overview": "We investigate how diffuse neuromodulatory systems and their synapses shape neural circuit function and behavior, and how dysfunction contributes to neurodegenerative disease. We aim to connect molecular and synaptic mechanisms with circuit-level and behavioral outcomes.",
@@ -54,9 +54,11 @@
       },
       {
         "title": "Super-resolution and confocal imaging",
-        "image": "/assets/approaches/confocal.webp",
-        "alt": "Close-up of microscope objective lenses",
-        "illustration": true
+        "image": "/assets/approaches/confocal.png",
+        "width": 1000,
+        "height": 1000,
+        "alt": "Red and magenta branches surrounded by small green clusters. The scale bar at lower left represents 8 μm.",
+        "illustration": false
       },
       {
         "title": "In vivo and in vitro two-photon microscopy",
@@ -72,9 +74,11 @@
       },
       {
         "title": "Viral tracing",
-        "image": "/assets/approaches/tracing.webp",
-        "alt": "A sculpted network of branching connections",
-        "illustration": true
+        "image": "/assets/approaches/tracing.jpg",
+        "width": 512,
+        "height": 512,
+        "alt": "Three bright green shapes with fine extensions stand out against a band of red fluorescence.",
+        "illustration": false
       },
       {
         "title": "Mouse genetics and behavioral assays",

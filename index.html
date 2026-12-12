@@ -7,7 +7,7 @@ title: Home
 <section class="hero">
   {% if hero %}
     <figure class="hero-art">
-      <img src="{{ lab.heroImage | relative_url | escape }}" width="2172" height="724" fetchpriority="high"
+      <img src="{{ lab.heroImage | relative_url | escape }}" width="2048" height="2048" fetchpriority="high"
            alt="{% if lab.heroIllustration %}AI-generated illustration. {% endif %}{{ lab.heroAlt | escape }}">
       {% if lab.heroIllustration %}<figcaption>AI illustration</figcaption>{% endif %}
     </figure>

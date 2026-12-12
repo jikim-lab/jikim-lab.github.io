@@ -160,7 +160,7 @@ main { flex: 1; overflow-wrap: anywhere; }
   width: 100%;
   height: clamp(330px, min(38vw, 62svh), 760px);
   object-fit: cover;
-  object-position: 41% 57%;
+  object-position: 50% 40%;
 }
 .hero-art figcaption {
   position: absolute;
@@ -352,6 +352,21 @@ html:has(.plate-view[open]) { overflow: hidden; }
   aspect-ratio: 16/9;
   object-fit: cover;
 }
+.approach-image .method-photo {
+  object-fit: contain;
+  background: #000;
+}
+.approach-original {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 12px;
+  color: #fff;
+  cursor: zoom-in;
+}
+.approach-original:focus-visible { outline-color: var(--ink); }
 .image-note {
   position: absolute;
   bottom: 0;

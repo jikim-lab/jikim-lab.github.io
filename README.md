@@ -45,8 +45,8 @@ GitHub에 푸시하려면 해당 컴퓨터에서 쓰기 권한이 있는 계정�
 
 ### 현재 상태와 남은 검토
 
-- 홈에는 [뉴런 파노라마 A안](_docs/panorama/README.md)을 적용했다. Research에는 [원형 세밀화 B안](_docs/research/README.md)을 적용했다. 그림을 선택하면 크게 볼 수 있다.
-- People의 연구책임자, 구성원, 졸업생 사진은 [기존 홈페이지의 People 페이지](https://jikimlab.imweb.me/People)에서 가져왔다. 연구·행사 삽화는 AI 임시 이미지다. [이미지 관리](#이미지-관리)를 참고한다.
+- 홈과 Research의 두 연구 방법에는 [기존 홈페이지](https://jikimlab.imweb.me/)의 Our Project 이미지를 사용한다. Research의 세 주제는 [원형 세밀화 B안](_docs/research/README.md)을 유지한다.
+- People의 연구책임자, 구성원, 졸업생 사진은 [기존 홈페이지의 People 페이지](https://jikimlab.imweb.me/People)에서 가져왔다. [이미지 관리](#이미지-관리)를 참고한다.
 - [논문별 저자 역할과 근거](_docs/editorial/authorship.md)에 연구실에서 확인한 저자 역할과 출판사 원문을 직접 대조한 범위를 기록했다.
 
 ## Ruby로 직접 실행하기
@@ -112,7 +112,7 @@ python3 _scripts/review.py
 
 - Research 주제별 삽화는 `research.themes`의 `image`, `imagePosition`, `alt`, `illustration`에서 관리한다. 현재 세밀화는 정사각형 세 점을 가로로 이은 한 파일이다. 왼쪽·가운데·오른쪽 그림을 각각 `left`, `center`, `right`로 지정했다. 개별 이미지로 바꾸면 `imagePosition`을 생략할 수 있다. 실제 사진은 대체 텍스트를 수정하고 `illustration`을 `false`로 바꾼 뒤 목록과 확대창을 모두 확인한다.
 - 인물 사진은 `assets/people/`에 저장하고 `pi`, `members`, `alumni`의 해당 인물 `image`에 경로를 넣는다. 기존 홈페이지에서 가져온 사진은 색상과 해상도를 유지하고 촬영·편집 메타데이터를 제거했다. 화면에서는 4:5로 표시한다. 빈 값이면 공통 AI 초상과 임시 이미지 안내가 나온다. 교체 후에는 이름과 사진, 잘림, AI 안내가 사라졌는지 확인한다.
-- Research의 연구 방법마다 `research.methods`에 `title`, `image`, `alt`, `illustration`을 둔다. 현재 여덟 장은 AI 시안이다. 승인된 사진으로 교체할 때 이미지 경로와 대체 텍스트를 바꾸고 `illustration`을 `false`로 설정한다. 화면에는 16:9로 잘려 나온다.
-- 홈 파노라마는 `lab.heroImage`에 경로를, `lab.heroAlt`에 대체 텍스트를 넣는다. 현재 AI 시안은 `lab.heroIllustration`이 `true`다. 승인된 실제 사진으로 교체하면 `false`로 바꾸고 모바일의 잘림을 확인한다. 초점 위치는 `assets/site.css`의 `.hero-art img`에서 조정한다. 경로가 비어 있으면 이미지 없이 질문부터 표시한다.
+- Research의 Super-resolution and confocal imaging에는 Our Project [02번](https://cdn.imweb.me/upload/S20210916db508cab1b177/5a6b1ad4ca940.png), Viral tracing에는 [06번](https://cdn.imweb.me/upload/S20210916db508cab1b177/a5754e948a9ce.jpg)을 사용한다. 나머지 여섯 장은 AI 시안이다. 실제 사진은 `research.methods`에서 `image`, `width`, `height`, `alt`를 지정하고 `illustration`을 `false`로 설정한다. 16:9 영역 안에서 눈금까지 온전히 보이며 선택하면 새 탭에서 사진을 열 수 있다.
+- 홈에는 Our Project [10번](https://cdn.imweb.me/upload/S20210916db508cab1b177/8b89a3e439f59.jpg)을 사용한다. `lab.heroImage`에 경로를, `lab.heroAlt`에 대체 텍스트를 넣고 실제 사진은 `lab.heroIllustration`을 `false`로 설정한다. 초점 위치는 `assets/site.css`의 `.hero-art img`에서 조정한다. 경로가 비어 있으면 이미지 없이 질문부터 표시한다.
 - Lab life의 행사 삽화를 [기존 홈페이지의 행사 사진](https://jikimlab.imweb.me/LifeintheLab)으로 교체했다. 사진은 촬영 정보와 위치 정보를 제거하고 원래 해상도의 WebP로 변환해 `assets/lab-life/`에 저장했다. 각 행사의 `images` 배열에 표시 순서대로 경로(`src`), 픽셀 크기(`width`, `height`), 영문 설명(`alt`)을 넣는다. 사진이 없으면 빈 배열로 둔다. 공개 전에는 사진 속 명찰과 개인정보, 행사 제목과 사진 순서, 모바일 확대 화면을 확인한다.
 - 레이아웃과 탐색은 `_layouts/default.html`, 반복되는 논문·인물 표시는 `_includes/`, 스타일은 `assets/site.css`에서 관리한다. `_scripts/`, `_docs/`, `_screenshots/`는 배포 페이지에 포함되지 않는다.
