@@ -7,6 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+{% if page.url == '/People/' or page.url == '/LifeintheLab/' %}
+<link rel="preload" href="{{ '/assets/fonts/lora/latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/lora.css' | relative_url }}">
+{% endif %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
