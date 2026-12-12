@@ -46,7 +46,7 @@ GitHub에 푸시하려면 해당 컴퓨터에서 쓰기 권한이 있는 계정�
 ### 현재 상태와 남은 검토
 
 - 홈에는 [뉴런 파노라마 A안](_docs/panorama/README.md)을 적용했다. Research에는 [원형 세밀화 B안](_docs/research/README.md)을 적용했다. 그림을 선택하면 크게 볼 수 있다.
-- 실제 사진은 승인된 자료로 교체한다. 지금 쓰는 인물 초상과 연구·행사 삽화는 AI 임시 이미지다. [이미지 관리](#이미지-관리)를 참고한다.
+- People의 연구책임자, 구성원, 졸업생 사진은 [기존 홈페이지의 People 페이지](https://jikimlab.imweb.me/People)에서 가져왔다. 연구·행사 삽화는 AI 임시 이미지다. [이미지 관리](#이미지-관리)를 참고한다.
 - [논문별 근거](_docs/editorial/authorship.md)에 †로 표시한 세 편은 출판사 원문의 저자 기여 주석을 추가로 확인해야 한다.
 
 ## Ruby로 직접 실행하기
@@ -111,7 +111,7 @@ python3 _scripts/review.py
 ## 이미지 관리
 
 - Research 주제별 삽화는 `research.themes`의 `image`, `imagePosition`, `alt`, `illustration`에서 관리한다. 현재 세밀화는 정사각형 세 점을 가로로 이은 한 파일이다. 왼쪽·가운데·오른쪽 그림을 각각 `left`, `center`, `right`로 지정했다. 개별 이미지로 바꾸면 `imagePosition`을 생략할 수 있다. 실제 사진은 대체 텍스트를 수정하고 `illustration`을 `false`로 바꾼 뒤 목록과 확대창을 모두 확인한다.
-- 인물별 `image`에는 승인받은 사진의 경로를 넣는다. 4:5 비율을 확인한다. 빈 값이면 공통 AI 초상과 임시 이미지 안내가 나온다. 사진을 교체한 뒤 해당 인물의 AI 안내가 사라지는지 확인한다.
+- 인물 사진은 `assets/people/`에 저장하고 `pi`, `members`, `alumni`의 해당 인물 `image`에 경로를 넣는다. 기존 홈페이지에서 가져온 사진은 색상과 해상도를 유지하고 촬영·편집 메타데이터를 제거했다. 화면에서는 4:5로 표시한다. 빈 값이면 공통 AI 초상과 임시 이미지 안내가 나온다. 교체 후에는 이름과 사진, 잘림, AI 안내가 사라졌는지 확인한다.
 - Research의 연구 방법마다 `research.methods`에 `title`, `image`, `alt`, `illustration`을 둔다. 현재 여덟 장은 AI 시안이다. 승인된 사진으로 교체할 때 이미지 경로와 대체 텍스트를 바꾸고 `illustration`을 `false`로 설정한다. 화면에는 16:9로 잘려 나온다.
 - 홈 파노라마는 `lab.heroImage`에 경로를, `lab.heroAlt`에 대체 텍스트를 넣는다. 현재 AI 시안은 `lab.heroIllustration`이 `true`다. 승인된 실제 사진으로 교체하면 `false`로 바꾸고 모바일의 잘림을 확인한다. 초점 위치는 `assets/site.css`의 `.hero-art img`에서 조정한다. 경로가 비어 있으면 이미지 없이 질문부터 표시한다.
 - Lab life의 대표 이미지는 해당 페이지에서 `lab-meeting.webp`와 AI 캡션을 직접 지정한다. 실제 사진으로 교체할 때 경로, 캡션과 대체 텍스트를 함께 수정한다.
