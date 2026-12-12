@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Research
-asset_version: research-4
+asset_version: research-5
 ---
 {% assign research = site.data.lab.research %}
 {% assign paths = site.static_files | map: 'path' %}
@@ -54,7 +54,7 @@ asset_version: research-4
 </dialog>
 <script src="{{ '/assets/interests.js' | relative_url }}?v={{ page.asset_version }}" defer></script>
 
-<section class="approaches">
+<section class="approaches" id="our-approach">
   <h2>Our approach</h2>
   <div class="approach-grid">
     {% for method in research.methods %}
