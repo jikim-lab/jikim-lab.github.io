@@ -1,0 +1,5 @@
+title: Jae-Ick Kim Lab
+url: https://jikim-lab.github.io
+baseurl: ''
+markdown: kramdown
+exclude: [README.md]
