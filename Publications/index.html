@@ -21,16 +21,14 @@ title: Publications
     <button type="button" data-filter="type" data-value="review" aria-pressed="false">Review</button>
   </div>
   <div class="filter-pair" role="group" aria-label="Lab authorship">
-    <button type="button" data-filter="role" data-value="lead" aria-pressed="false" aria-describedby="lead-definition">Lead author</button>
-    <button type="button" data-filter="role" data-value="co-author" aria-pressed="false" aria-describedby="co-definition">Co-author</button>
+    <button type="button" data-filter="role" data-value="lead" aria-pressed="false">Lead author</button>
+    <button type="button" data-filter="role" data-value="co-author" aria-pressed="false">Co-author</button>
   </div>
   <div class="filter-summary">
     <button type="button" id="reset-filters" hidden>Reset</button>
     <span id="count" role="status">{{ papers.size }} publications</span>
   </div>
 </div>
-<p class="role-definition" id="lead-definition" hidden>At least one lab member is a first, co-first or corresponding author.</p>
-<p class="role-definition" id="co-definition" hidden>Lab members contributed as co-authors. None is a first, co-first or corresponding author.</p>
 <p id="no-results" hidden>No publications match these filters. Try another year or reset the filters.</p>
 <div class="paper-archive">
   {% for p in papers %}{% include paper.html %}{% endfor %}

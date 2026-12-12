@@ -19,10 +19,6 @@ function updatePapers() {
   count.textContent = visible + (visible === 1 ? " publication" : " publications");
   reset.hidden = !year.value && !selected.length;
   document.querySelector("#no-results").hidden = visible !== 0;
-  for (const button of buttons) {
-    const definition = button.getAttribute("aria-describedby");
-    if (definition) document.getElementById(definition).hidden = !selected.includes(button);
-  }
 }
 
 for (const button of buttons) {

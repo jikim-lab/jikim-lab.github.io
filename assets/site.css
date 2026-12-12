@@ -24,9 +24,6 @@
   text-decoration: none;
 }
 .header .brand {
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
   justify-self: start;
   font-size: 1.5rem;
   font-weight: 700;
@@ -34,13 +31,6 @@
   letter-spacing: -.045em;
 }
 .brand-light { font-weight: 400; }
-.brand small {
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: 1rem;
-  font-weight: 400;
-  letter-spacing: -.01em;
-}
 .section-links {
   display: flex;
   align-items: center;
@@ -62,8 +52,8 @@
 @container masthead (max-width: 44rem) {
   .header nav {
     grid-template-columns: 1fr auto;
-    gap: 6px 12px;
-    padding: 16px 0 4px;
+    gap: 0 12px;
+    padding: 8px 0 4px;
     font-size: 1.0625rem;
   }
   .header .brand { font-size: 1.3125rem; }
@@ -353,7 +343,6 @@ main { flex: 1; overflow-wrap: anywhere; }
 .filter-summary { gap: 18px; margin-left: auto; min-height: 46px; }
 #count { font-weight: 400; color: var(--muted); }
 #reset-filters { padding: 0; text-decoration: underline; text-underline-offset: 4px; }
-.role-definition { margin: -8px 0 24px; color: var(--muted); font-size: 1rem; }
 #no-results { border-top: 1px solid var(--line); padding: 36px 0; font-size: 1.25rem; }
 .paper-archive { padding-bottom: 56px; }
 .paper {

@@ -53,8 +53,10 @@ def check_filters(page):
         assert links == expected, f"Incorrect papers for {kind}, {role}, {selected_year}"
         assert page.locator("#count").inner_text().split()[0] == str(len(expected)), "Incorrect count"
         assert page.locator("#no-results").is_visible() == (not expected), "Incorrect empty state"
-        assert page.locator("#lead-definition").is_visible() == (role == "lead")
-        assert page.locator("#co-definition").is_visible() == (role == "co-author")
+        if expected:
+            first_paper = page.locator(".paper:visible").first.bounding_box()
+            toolbar = page.locator(".filters").bounding_box()
+            assert abs(first_paper["y"] - toolbar["y"] - toolbar["height"]) < 1, "Gap after filters"
         expect(year).to_have_value(selected_year)
         assert reset.is_visible() == bool(filters or selected_year), "Incorrect reset visibility"
         for value, button in buttons.items():
@@ -87,6 +89,7 @@ def check_header(page, route):
     hrefs = [link.get_attribute("href") for link in links]
     assert Counter(hrefs) == Counter([*PAGES, "#contact"]), f"{route} header links: {hrefs}"
     expect(header.locator("a.brand:visible")).to_have_attribute("href", "/")
+    expect(header.locator("a.brand:visible")).to_have_text("JAE-ICK KIM LAB")
     expect(header.locator('a[aria-current="page"]:visible')).to_have_attribute("href", route)
 
     rows = Counter()
