@@ -93,9 +93,9 @@
         "illustration": true
       },
       {
-        "title": "Mouse genetics and behavioral assays",
+        "title": "Mouse behavioral assay",
         "image": "/assets/research/behavior.svg",
-        "alt": "A simple mouse silhouette below a DNA helix beside a square open-field arena with an illustrative path.",
+        "alt": "A mouse in profile beside a square open-field arena. A red line illustrates the mouse’s path through the arena.",
         "illustration": true,
         "width": 800,
         "height": 450

@@ -1,15 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" stroke="#354955" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><style>text{font-size:22px}@media (max-width:480px){text{font-size:26px}}</style>
- <g font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#354955" stroke="none">
-  <text x="203" y="59">Genotype</text><text x="589" y="59">Open-field arena</text>
- </g>
- <path d="M203 70v24m386-24v27" stroke-width="1.4"/>
- <g transform="translate(94 136)">
-  <path stroke="#859BA8" stroke-width="1.9" d="M7-19V19M16-15V15M25-7V7M43-8V8M52-15V15M61-19V19M70-19V19M79-15V15M88-7V7M106-8V8M115-15V15M124-19V19M133-19V19M142-15V15M151-7V7M169-8V8M178-15V15M187-19V19M196-19V19M205-15V15M214-7V7"/>
-  <path stroke="#354955" stroke-width="5.4" d="M0-20C29-20 38 20 66 20S102-20 128-20S166 20 191 20Q207 20 221 0"/>
-  <path stroke="#548984" stroke-width="5.4" d="M0 20C29 20 38-20 66-20S102 20 128 20S166-20 191-20Q207-20 221 0"/>
-  <path stroke="#354955" stroke-width="5.4" d="M85 13C93 7 100-3 107-9"/>
-  <path stroke="#B85844" stroke-width="3.1" d="M124-16V16M133-16V16M142-13V13"/>
- </g>
+ <text x="591" y="59" font-family="Arial, sans-serif" text-anchor="middle" fill="#354955" stroke="none">Open-field arena</text>
+ <path d="M591 70v27" stroke-width="1.4"/>
  <g>
   <rect x="450" y="106" width="282" height="282" rx="4" fill="#DDE5E9" stroke-width="2"/>
   <rect x="457" y="113" width="268" height="268" rx="2" fill="#FFFFFF" stroke="#859BA8" stroke-width="1.3"/>
@@ -21,7 +12,7 @@
    <path fill="#354955" stroke="none" d="M-17 0C-17-9-3-10 5-6C7-10 12-9 12-5Q19-1 19 0Q19 1 12 5C12 9 7 10 5 6C-3 10-17 9-17 0Z"/>
   </g>
  </g>
- <g fill="#DDE5E9" stroke="#627C8A" stroke-width="1.8">
+ <g transform="translate(0 -43)" fill="#DDE5E9" stroke="#627C8A" stroke-width="1.8">
   <path d="M154 304C127 305 111 341 77 341C55 341 51 324 67 317C76 312 95 311 102 306" fill="none" stroke="#859BA8" stroke-width="4.2"/>
   <path d="M300 258C304 228 322 222 331 233C340 244 328 258 324 262" fill="#BCCED6"/>
   <path d="M146 299C146 252 183 225 228 229C263 232 276 250 299 248C336 245 347 262 363 276C374 286 391 290 392 295C394 302 376 311 352 314C324 316 315 322 302 328C304 337 312 344 320 346C327 348 333 351 333 356H304C294 356 285 347 271 337C250 341 230 341 212 337Q220 346 236 347Q248 348 249 356H204C187 356 182 347 178 339C157 332 146 318 146 299Z"/>
