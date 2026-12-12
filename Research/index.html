@@ -2,6 +2,6 @@
 layout: default
 title: Research
 ---
-<div class="page-intro"><span class="meta">Research</span><h1>From synapses<br><em>to behavior.</em></h1><p class="lead">{{ site.data.lab.research.overview }}</p></div>
-{% for t in site.data.lab.research.themes %}<section class="section" id="theme-{{ forloop.index }}"><div class="section-head"><span class="meta">0{{ forloop.index }} / Research focus</span><h2>{{ t.title }}</h2></div><p class="lead section-body">{{ t.description }}</p></section>{% endfor %}
-<section class="section"><div class="section-head"><span class="meta">Methods</span><h2>Our approaches.</h2></div><ul class="method-list section-body">{% for m in site.data.lab.research.methods %}<li>{{ m }}</li>{% endfor %}</ul></section>
+<div class="page-intro"><h1>From synapses<br><em>to behavior.</em></h1><p class="lead">{{ site.data.lab.research.overview }}</p></div>
+{% for t in site.data.lab.research.themes %}<section class="section" id="theme-{{ forloop.index }}"><div class="section-head"><h2>{{ t.title }}</h2></div><p class="lead section-body">{{ t.description }}</p></section>{% endfor %}
+<section class="section"><div class="section-head"><h2>Our approaches.</h2></div><ul class="method-list section-body">{% for m in site.data.lab.research.methods %}<li>{{ m }}</li>{% endfor %}</ul></section>
