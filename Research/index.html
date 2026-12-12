@@ -3,5 +3,7 @@ layout: default
 title: Research
 ---
 <div class="page-intro"><h1>From synapses<br><em>to behavior.</em></h1><p class="lead">{{ site.data.lab.research.overview }}</p></div>
+{% assign preview_image = site.static_files | where: 'path', '/assets/lab-bench.webp' | first %}{% if preview_image %}<figure class="section-image"><img src="{{ '/assets/lab-bench.webp' | relative_url }}" alt="Illustrative laboratory workspace" loading="lazy"><figcaption>AI-generated illustration — not a photograph of our laboratory.</figcaption></figure>{% endif %}
+
 {% for t in site.data.lab.research.themes %}<section class="section" id="theme-{{ forloop.index }}"><div class="section-head"><h2>{{ t.title }}</h2></div><p class="lead section-body">{{ t.description }}</p></section>{% endfor %}
 <section class="section"><div class="section-head"><h2>Our approaches.</h2></div><ul class="method-list section-body">{% for m in site.data.lab.research.methods %}<li>{{ m }}</li>{% endfor %}</ul></section>
