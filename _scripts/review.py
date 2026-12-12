@@ -141,6 +141,47 @@ def check_interests(page, device):
         expect(button).to_be_focused()
 
 
+def check_albums(page, device):
+    events = LAB["events"]
+    years = list(dict.fromkeys(e["date"][:4] or "Undated" for e in events))
+    expect(page.locator(".life-years a")).to_have_text(years)
+    albums = page.locator(".event")
+    expect(albums.locator("h2")).to_have_text([e["title"] for e in events])
+    actual = albums.evaluate_all("""rows => rows.map(row =>
+        Array.from(row.querySelectorAll('img'), img => ({
+            src: img.getAttribute('src'), alt: img.alt,
+            width: img.naturalWidth, height: img.naturalHeight
+        })))""")
+    expected = [[{k: img[k] for k in ("src", "alt", "width", "height")}
+                 for img in e["images"]] for e in events]
+    assert actual == expected, "Check event photos, their order, alt text and dimensions"
+
+    viewer = page.locator(".album-view")
+    for multiple in (True, False):
+        index = next((i for i, e in enumerate(events)
+                      if e["images"] and (len(e["images"]) > 1) == multiple), None)
+        if index is None:
+            continue
+        event = events[index]
+        link = albums.nth(index).locator(".photos a").first
+        if device == "mobile":
+            link.tap()
+        else:
+            link.press("Enter")
+        expect(viewer).to_be_visible()
+        expect(viewer.locator("h2")).to_have_text(event["title"])
+        expect(viewer.locator("img")).to_have_attribute("src", event["images"][0]["src"])
+        assert viewer.locator(".album-controls").is_visible() == multiple
+        if multiple:
+            page.keyboard.press("ArrowLeft")
+            expect(viewer.locator("img")).to_have_attribute("src", event["images"][-1]["src"])
+            viewer.locator('[data-step="1"]').click()
+            expect(viewer.locator("img")).to_have_attribute("src", event["images"][0]["src"])
+        page.keyboard.press("Escape")
+        expect(viewer).to_be_hidden()
+        expect(link).to_be_focused()
+
+
 def check_header(page, route):
     header = page.locator(".header")
     links = header.locator("a:visible").all()
@@ -200,6 +241,8 @@ def review(browser, args, device, width, height):
             check_filters(page)
         if route == "/Research/":
             check_interests(page, device)
+        if route == "/LifeintheLab/":
+            check_albums(page, device)
         check_header(page, route)
         assert not errors, f"{route} JavaScript: {errors}"
         print(f"OK {route} → {output.name}")
