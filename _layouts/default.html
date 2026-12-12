@@ -35,9 +35,20 @@
   </nav>
 </header>
 <main id="main" class="shell" tabindex="-1">{{ content }}</main>
-<footer id="contact" class="shell footer" tabindex="-1">
-<div><h2>Contact</h2></div>
-<div><strong>{{ site.data.lab.lab.name }}</strong><p>{{ site.data.lab.lab.university }}<br>{{ site.data.lab.lab.office }}</p><a href="mailto:{{ site.data.lab.lab.email }}">{{ site.data.lab.lab.email }}</a><br><a href="tel:+82522172458">{{ site.data.lab.lab.telephone }}</a></div>
+{% assign lab = site.data.lab.lab %}
+<footer id="contact" class="footer" tabindex="-1">
+  <div class="shell contact-content">
+    <h2>Contact</h2>
+    <address>
+      <strong>{{ lab.name | escape }}</strong>
+      <span>{{ lab.university | escape }}</span>
+      <span>{{ lab.office | escape }}</span>
+    </address>
+    <div class="contact-details">
+      <a href="mailto:{{ lab.email | escape }}">{{ lab.email | escape }} {% include arrow.html %}</a>
+      <a href="tel:{{ lab.telephone | remove: ' ' | remove: '-' }}">{{ lab.telephone | escape }}</a>
+    </div>
+  </div>
 </footer>
 </body>
 </html>

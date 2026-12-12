@@ -31,25 +31,62 @@ end
 
 papers = lab.fetch("publications")
 dois = papers.map { |p| p.fetch("doi").to_s }
-dois.each_with_index do |doi, i|
-  errors << "Check publications[#{i}].doi" unless doi.match?(%r{\A10\.\d{4,9}/\S+\z})
+papers.each_with_index do |paper, i|
+  errors << "Check publications[#{i}].doi" unless dois[i].match?(%r{\A10\.\d{4,9}/\S+\z})
+  errors << "Check publications[#{i}].type" unless %w[article review].include?(paper["type"])
+  authors = paper["authors"]
+  if !authors.is_a?(Array) || authors.empty? ||
+     authors.any? { |a| !a.is_a?(String) || a.strip.empty? || a.match?(/\bet al\b/i) }
+    errors << "Check publications[#{i}].authors"
+    next
+  end
+  leads = paper["lab_leads"]
+  errors << "Check publications[#{i}].lab_leads" unless leads.is_a?(Array) && (leads - authors).empty?
 end
 dois.map(&:downcase).tally.each do |doi, count|
   errors << "Repeated DOI: #{doi}" if count > 1
 end
-links = pages.fetch("/Publications/index.html").css(".paper a").map { |a| a["href"] }
-errors << "Check the DOI links in Publications" unless links == dois.map { |doi| "https://doi.org/#{doi}" }
+{"/Publications/index.html" => papers, "/index.html" => papers.first(3)}.each do |path, expected|
+  rows = pages.fetch(path).css(".paper")
+  errors << "#{path} → check publication count" unless rows.size == expected.size
+  expected.each_with_index do |paper, i|
+    row = rows[i]
+    next unless row
+    doi = paper["doi"]
+    errors << "#{path} → check DOI #{doi}" unless row.at_css("a")&.[]("href") == "https://doi.org/#{doi}"
+    names = row.at_css(".authors")&.text&.split&.join(" ")
+    errors << "#{path} → check authors for #{doi}" unless names == Array(paper["authors"]).join(", ")
+  end
+end
+
+methods = lab.fetch("research").fetch("methods")
+approaches = pages.fetch("/Research/index.html").css(".approach")
+errors << "Check research method count" unless approaches.size == methods.size
+methods.each_with_index do |method, i|
+  item = approaches[i]
+  next unless item
+  img = item.at_css("img")
+  alt = method["alt"].to_s
+  notice = item.at_css(".image-note")&.text.to_s.match?(/\bAI\b/i)
+  ai_alt = img&.[]("alt").to_s.match?(/AI-generated/i)
+  unless notice == method["illustration"] && ai_alt == method["illustration"]
+    errors << "Check research.methods[#{i}] AI notice"
+  end
+  unless item.at_css("h3")&.text&.strip == method["title"] && img && img["src"] == method["image"] &&
+         !alt.strip.empty? && img["alt"].to_s.include?(alt)
+    errors << "Check research.methods[#{i}] title, image and alt text"
+  end
+end
 
 people = [lab.fetch("pi"), *lab.fetch("members"), *lab.fetch("alumni")]
 profiles = pages.fetch("/People/index.html")
 portraits = profiles.css(".portrait")
 placeholders = profiles.css('img[src="/assets/profile-placeholder.webp"]')
-unless placeholders.empty?
-  notice = profiles.at_css(".preview-note")&.text
-  errors << "Check the AI portrait notice" unless notice&.match?(/AI-generated/i)
-  placeholders.each do |img|
-    errors << "Check the AI portrait alt text" unless img["alt"].to_s.match?(/AI-generated/i)
-  end
+errors << "Check portrait count" unless portraits.size == people.size
+placeholders.each do |img|
+  note = img.next_element
+  errors << "Check the AI portrait notice" unless note&.classes&.include?("preview-note") && note.text.match?(/\bAI\b/i)
+  errors << "Check the AI portrait alt text" unless img["alt"].to_s.match?(/AI-generated/i)
 end
 people.each_with_index do |person, i|
   next if person["image"].to_s.empty?

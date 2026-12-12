@@ -2,7 +2,37 @@
 layout: default
 title: Publications
 ---
-<div class="page-intro"><h1>Published work.</h1><p>Research articles and reviews.</p></div>
-<div class="filters"><label>Search papers<input id="query" type="search" placeholder="Title, author, journal"></label><label>Year<select id="year"><option value="">All years</option>{% assign years = site.data.lab.publications | map: 'year' | uniq %}{% for y in years %}<option>{{ y }}</option>{% endfor %}</select></label><span id="count" role="status">{{ site.data.lab.publications.size }} publications</span></div>
-<div class="paper-archive">{% for p in site.data.lab.publications %}{% include paper.html %}{% endfor %}</div>
-<script>const q=document.getElementById('query'),y=document.getElementById('year'),ps=[...document.querySelectorAll('.paper')];function filter(){let n=0;for(const p of ps){p.hidden=!(p.textContent.toLowerCase().includes(q.value.trim().toLowerCase())&&(!y.value||p.dataset.year===y.value));if(!p.hidden)n++}document.getElementById('count').textContent=n+' publication'+(n===1?'':'s')}q.addEventListener('input',filter);y.addEventListener('change',filter);</script>
+<h1 class="visually-hidden">Publications</h1>
+{% assign papers = site.data.lab.publications %}
+<div class="filters" hidden>
+  <label class="year-filter">
+    <span class="visually-hidden">Publication year</span>
+    <select id="year">
+      <option value="">All years</option>
+      {% assign years = papers | map: 'year' | uniq | sort | reverse %}
+      {% for y in years %}<option value="{{ y }}">{{ y }}</option>{% endfor %}
+    </select>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+      <path d="m2 5 6 6 6-6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+    </svg>
+  </label>
+  <div class="filter-pair" role="group" aria-label="Publication type">
+    <button type="button" data-filter="type" data-value="article" aria-pressed="false">Research article</button>
+    <button type="button" data-filter="type" data-value="review" aria-pressed="false">Review</button>
+  </div>
+  <div class="filter-pair" role="group" aria-label="Lab authorship">
+    <button type="button" data-filter="role" data-value="lead" aria-pressed="false" aria-describedby="lead-definition">Lead author</button>
+    <button type="button" data-filter="role" data-value="co-author" aria-pressed="false" aria-describedby="co-definition">Co-author</button>
+  </div>
+  <div class="filter-summary">
+    <button type="button" id="reset-filters" hidden>Reset</button>
+    <span id="count" role="status">{{ papers.size }} publications</span>
+  </div>
+</div>
+<p class="role-definition" id="lead-definition" hidden>At least one lab member is a first, co-first or corresponding author.</p>
+<p class="role-definition" id="co-definition" hidden>Lab members contributed as co-authors. None is a first, co-first or corresponding author.</p>
+<p id="no-results" hidden>No publications match these filters. Try another year or reset the filters.</p>
+<div class="paper-archive">
+  {% for p in papers %}{% include paper.html %}{% endfor %}
+</div>
+<script src="{{ '/assets/publications.js' | relative_url }}" defer></script>

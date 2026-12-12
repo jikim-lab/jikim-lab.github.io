@@ -15,7 +15,8 @@ LAB = json.loads((ROOT / "_data/lab.json").read_text(encoding="utf-8"))
 PAPERS = LAB["publications"]
 PAGES = {
     "/": {".paper": min(3, len(PAPERS)), ".event": min(3, len(LAB["events"]))},
-    "/Research/": {"section[id^=theme-]": len(LAB["research"]["themes"])},
+    "/Research/": {"section[id^=theme-]": len(LAB["research"]["themes"]),
+                   ".approach": len(LAB["research"]["methods"])},
     "/People/": {".pi-profile": 1, ".people:not(.alumni) .person": len(LAB["members"]),
                  ".alumni .person": len(LAB["alumni"])},
     "/Publications/": {".paper": len(PAPERS)},
@@ -36,24 +37,48 @@ def serve_font(route):
 
 
 def check_filters(page):
-    def check_count(n):
-        assert page.locator(".paper:visible").count() == n, f"Expected {n} visible papers"
-        assert page.locator("#count").inner_text().split()[0] == str(n), "Incorrect count"
+    expect(page.locator('input[type="search"], #query')).to_have_count(0)
+    year, reset = page.locator("#year"), page.locator("#reset-filters")
+    groups = {"type": ("article", "review"), "role": ("lead", "co-author")}
+    buttons = {v: page.locator(f'button[data-filter="{k}"][data-value="{v}"]')
+               for k, values in groups.items() for v in values}
 
-    query, year = page.locator("#query"), page.locator("#year")
-    check_count(len(PAPERS))
+    def check(selected_year="", **filters):
+        kind, role = filters.get("type"), filters.get("role")
+        expected = [f"https://doi.org/{p['doi']}" for p in PAPERS
+                    if (not selected_year or str(p["year"]) == selected_year)
+                    and (not kind or p["type"] == kind)
+                    and (not role or role == ("lead" if p["lab_leads"] else "co-author"))]
+        links = page.locator(".paper:visible a").evaluate_all("links => links.map(a => a.href)")
+        assert links == expected, f"Incorrect papers for {kind}, {role}, {selected_year}"
+        assert page.locator("#count").inner_text().split()[0] == str(len(expected)), "Incorrect count"
+        assert page.locator("#no-results").is_visible() == (not expected), "Incorrect empty state"
+        assert page.locator("#lead-definition").is_visible() == (role == "lead")
+        assert page.locator("#co-definition").is_visible() == (role == "co-author")
+        expect(year).to_have_value(selected_year)
+        assert reset.is_visible() == bool(filters or selected_year), "Incorrect reset visibility"
+        for value, button in buttons.items():
+            expect(button).to_have_attribute("aria-pressed", str(value in filters.values()).lower())
+
+    check()
+    for key, (first, second) in groups.items():
+        for value in (first, second):
+            buttons[value].click()
+            check(**{key: value})
+        buttons[second].click()
+        check()
     if PAPERS:
-        sample = PAPERS[0]
-        year.select_option(str(sample["year"]))
-        check_count(sum(p["year"] == sample["year"] for p in PAPERS))
-        query.fill(sample["title"])
-        check_count(sum(p["year"] == sample["year"] and p["title"] == sample["title"]
-                        for p in PAPERS))
-    query.fill("___unmatched_title___")
-    check_count(0)
-    query.fill("")
-    year.select_option("")
-    check_count(len(PAPERS))
+        selected = str(PAPERS[0]["year"])
+        year.select_option(selected)
+        check(selected)
+        buttons["article"].click()
+        for role in groups["role"]:
+            buttons[role].click()
+            check(selected, type="article", role=role)
+        buttons["review"].click()
+        check(selected, type="review", role="co-author")
+        reset.click()
+        check()
 
 
 def check_header(page, route):
@@ -96,6 +121,9 @@ def review(browser, args, device, width, height):
         for selector, expected in counts.items():
             actual = page.locator(selector).count()
             assert actual == expected, f"{route} {selector}: expected {expected}, found {actual}"
+        if ".paper" in counts:
+            authors = [", ".join(p["authors"]) for p in PAPERS[:counts[".paper"]]]
+            expect(page.locator(".paper .authors:visible")).to_have_text(authors, use_inner_text=True)
         for img in page.locator("img").all():
             if not img.evaluate("img => img.complete"):
                 img.scroll_into_view_if_needed()
