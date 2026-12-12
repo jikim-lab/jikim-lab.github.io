@@ -3,11 +3,12 @@
 import argparse
 import json
 import shutil
+from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 LAB = json.loads((ROOT / "_data/lab.json").read_text(encoding="utf-8"))
@@ -55,6 +56,28 @@ def check_filters(page):
     check_count(len(PAPERS))
 
 
+def check_header(page, route):
+    header = page.locator(".header")
+    links = header.locator("a:visible").all()
+    hrefs = [link.get_attribute("href") for link in links]
+    assert Counter(hrefs) == Counter([*PAGES, "#contact"]), f"{route} header links: {hrefs}"
+    expect(header.locator("a.brand:visible")).to_have_attribute("href", "/")
+    expect(header.locator('a[aria-current="page"]:visible')).to_have_attribute("href", route)
+
+    rows = Counter()
+    for link, href in zip(links, hrefs):
+        box = link.bounding_box()
+        assert box and box["height"] >= 44, f"{route} small touch target: {href}"
+        if href not in ("/", "#contact"):
+            rows[round(box["y"])] += 1
+    assert 1 not in rows.values(), f"{route} isolated section link: {rows}"
+
+    target = page.url + "#contact"
+    header.locator('a[href="#contact"]:visible').click()
+    expect(page).to_have_url(target)
+    expect(page.locator("footer#contact")).to_be_in_viewport()
+
+
 def review(browser, args, device, width, height):
     page = browser.new_page(viewport={"width": width, "height": height},
                             is_mobile=device == "mobile", has_touch=device == "mobile")
@@ -84,6 +107,7 @@ def review(browser, args, device, width, height):
         page.screenshot(path=output, full_page=args.full_page)
         if route == "/Publications/":
             check_filters(page)
+        check_header(page, route)
         assert not errors, f"{route} JavaScript: {errors}"
         print(f"OK {route} → {output.name}")
     page.close()

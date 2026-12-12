@@ -1,7 +1,7 @@
 # jikim-lab.github.io
 Official website of the Jae-Ick Kim Lab at UNIST.
 
-[공식 주소](https://jikim-lab.github.io/) · [기존 홈페이지](https://jikimlab.imweb.me/) · [Draft PR #1](https://github.com/jikim-lab/jikim-lab.github.io/pull/1) · [작업 원칙](AGENTS.md) · [첫 디자인 평가와 화면 비교](_docs/design-review.md)
+[공식 주소](https://jikim-lab.github.io/) · [기존 홈페이지](https://jikimlab.imweb.me/) · [Draft PR #1](https://github.com/jikim-lab/jikim-lab.github.io/pull/1) · [작업 원칙](AGENTS.md) · [첫 디자인 평가](_docs/design-review.md) · [헤더 변경 전후](_docs/navigation/README.md)
 
 ## 로컬 개발
 
@@ -39,7 +39,7 @@ Jekyll 서버를 켜 둔 채 같은 저장소의 다른 터미널에서 실행�
 python3 _scripts/review.py
 ```
 
-- 다섯 페이지에서 콘텐츠 수와 이미지 로드, 가로 넘침, 스크립트 오류를 검사한다. 논문 검색과 연도 필터를 조합하고 결과가 없을 때와 초기화 후의 건수도 확인한다.
+- 다섯 페이지에서 콘텐츠 수와 이미지 로드, 가로 넘침, 스크립트 오류를 검사한다. 메뉴와 현재 페이지 표시, 터치 영역, Contact의 도착 위치를 확인한다. 논문 검색과 연도 필터를 조합하고 결과가 없을 때와 초기화 후의 건수도 확인한다.
 - 데스크톱 1440×900과 모바일 390×844의 첫 화면 10장을 `_screenshots/`에 저장한다. 전체 길이는 `--full-page`, 다른 포트는 `--port 4000`처럼 지정한다. 같은 파일명을 덮어쓰므로 전후 비교 시 이전 결과를 별도로 보관한다.
 - 출력에서 Newsreader와 Geist 로드를 확인한다. Chromium이 네트워크의 인증서를 인식하지 못할 때는 `--system-ca`로 Google Fonts만 Python의 시스템 인증서를 사용해 가져올 수 있다. 실제 브라우저에서도 화면과 조작을 확인한다.
 

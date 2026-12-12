@@ -11,16 +11,31 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="shell header">
-<a class="brand" href="{{ '/' | relative_url }}" aria-label="Jae-Ick Kim Lab home"><span>JAE-ICK KIM<span class="brand-light"> LAB</span></span><small>UNIST · Neuroscience</small></a>
-<nav aria-label="Main navigation">
-{% assign paths = '/Research/,/People/,/Publications/,/LifeintheLab/' | split: ',' %}
-{% assign labels = 'Research,People,Publications,Lab life' | split: ',' %}
-{% for p in paths %}<a href="{{ p | relative_url }}" {% if page.url == p %}aria-current="page"{% endif %}>{{ labels[forloop.index0] }}</a>{% endfor %}
-<a href="{{ '/#contact' | relative_url }}">Contact</a>
-</nav>
+  {% capture contact %}
+    Contact
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M8 1.5v12m-5.5-5.5L8 13.5 13.5 8" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+  {% endcapture %}
+  <nav aria-label="Main navigation">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Jae-Ick Kim Lab home"{% if page.url == '/' %} aria-current="page"{% endif %}>
+      <span>JAE-ICK KIM<span class="brand-light"> LAB</span></span>
+      <small>UNIST · Neuroscience</small>
+    </a>
+    {% comment %}Show just one Contact link, in the tab order of the visible layout.{% endcomment %}
+    <a class="contact-link contact-compact" href="#contact">{{ contact }}</a>
+    <div class="section-links">
+      {% assign paths = '/Research/,/People/,/Publications/,/LifeintheLab/' | split: ',' %}
+      {% assign labels = 'Research,People,Publications,Lab life' | split: ',' %}
+      {% for path in paths %}
+        <a href="{{ path | relative_url }}"{% if page.url == path %} aria-current="page"{% endif %}>{{ labels[forloop.index0] }}</a>
+      {% endfor %}
+      <a class="contact-link contact-wide" href="#contact">{{ contact }}</a>
+    </div>
+  </nav>
 </header>
-<main id="main" class="shell">{{ content }}</main>
-<footer id="contact" class="shell footer">
+<main id="main" class="shell" tabindex="-1">{{ content }}</main>
+<footer id="contact" class="shell footer" tabindex="-1">
 <div><h2>Contact</h2></div>
 <div><strong>{{ site.data.lab.lab.name }}</strong><p>{{ site.data.lab.lab.university }}<br>{{ site.data.lab.lab.office }}</p><a href="mailto:{{ site.data.lab.lab.email }}">{{ site.data.lab.lab.email }}</a><br><a href="tel:+82522172458">{{ site.data.lab.lab.telephone }}</a></div>
 </footer>
