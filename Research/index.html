@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Research
-asset_version: research-6
+asset_version: research-7
 ---
 {% assign research = site.data.lab.research %}
 {% assign paths = site.static_files | map: 'path' %}
@@ -27,14 +27,6 @@ asset_version: research-6
         </section>
       {% endfor %}
     </div>
-    {% if source %}
-      {% capture anatomy_credit %}
-        Anatomy adapted from <a href="{{ source.atlas | escape }}" target="_blank" rel="noopener">Allen Institute for Brain Science, CCFv3</a>
-        (<a href="{{ source.data | escape }}" target="_blank" rel="noopener">25 µm</a>) ·
-        <a href="{{ source.publication | escape }}" target="_blank" rel="noopener">Wang et al., 2020</a>
-      {% endcapture %}
-      <div class="plate-credit">{{ anatomy_credit }}</div>
-    {% endif %}
   </div>
 </div>
 
@@ -47,10 +39,6 @@ asset_version: research-6
   <aside class="brain-note" hidden>
     <strong>Basal ganglia motor loop</strong> · Direct pathway via the substantia nigra pars reticulata (SNr).
   </aside>
-  <div class="plate-credit brain-sources" hidden>
-    {{ anatomy_credit }}<br>
-    Circuit from <a href="{{ source.circuit | escape }}" target="_blank" rel="noopener">Kreitzer &amp; Malenka, 2008 · Fig.&nbsp;1A</a>
-  </div>
 </dialog>
 <script src="{{ '/assets/interests.js' | relative_url }}?v={{ page.asset_version }}" defer></script>
 
@@ -78,3 +66,13 @@ asset_version: research-6
     {% endfor %}
   </div>
 </section>
+
+{% if source %}
+  <aside class="plate-credit" aria-label="Figure sources">
+    <span>Basal ganglia diagram</span>
+    <span><a href="{{ source.atlas | escape }}" target="_blank" rel="noopener">Allen Institute for Brain Science, CCFv3</a>
+      (<a href="{{ source.data | escape }}" target="_blank" rel="noopener">25&nbsp;µm</a>)</span>
+    <a href="{{ source.publication | escape }}" target="_blank" rel="noopener">Wang et al., 2020</a>
+    <a href="{{ source.circuit | escape }}" target="_blank" rel="noopener">Kreitzer &amp; Malenka, 2008 (Fig.&nbsp;1A)</a>
+  </aside>
+{% endif %}
