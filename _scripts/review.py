@@ -115,10 +115,14 @@ def check_research(page, device):
     research = LAB["research"]
     assert not re.search(r"\bAI\b", page.locator("main").inner_text(), re.I)
     expect(page.locator(".interests .plate-credit, .plate-view .plate-credit")).to_have_count(0)
-    credits = page.locator("#our-approach + .plate-credit a:visible")
-    links = credits.evaluate_all("els => els.map(e => e.href)")
-    expected = [url for theme in research["themes"] for url in theme.get("credit", {}).values()]
-    assert Counter(links) == Counter(expected), "Check Research source links below Our approach"
+    credit = page.locator("#our-approach + .plate-credit")
+    source = next(theme["credit"] for theme in research["themes"] if theme.get("credit"))
+    expect(credit).to_have_text("Allen Institute for Brain Science, CCFv3 (25 µm)", use_inner_text=True)
+    links = credit.locator("a")
+    expect(links).to_have_count(2)
+    expect(links.first).to_have_attribute("href", source["atlas"])
+    expect(links.first).to_have_accessible_description(re.compile(re.escape(source["publication"])))
+    expect(links.last).to_have_attribute("href", source["data"])
     sections = page.locator(".interest-grid section, .approach")
     items = research["themes"] + research["methods"]
     expect(sections).to_have_count(len(items))
