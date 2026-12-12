@@ -11,7 +11,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="shell header">
-<a class="brand" href="{{ '/' | relative_url }}" aria-label="Jae-Ick Kim Lab home"><span>JAE-ICK KIM<span class="brand-light"> LAB</span></span><small>UNIST / Neuroscience</small></a>
+<a class="brand" href="{{ '/' | relative_url }}" aria-label="Jae-Ick Kim Lab home"><span>JAE-ICK KIM<span class="brand-light"> LAB</span></span><small>UNIST · Neuroscience</small></a>
 <nav aria-label="Main navigation">
 {% assign paths = '/Research/,/People/,/Publications/,/LifeintheLab/' | split: ',' %}
 {% assign labels = 'Research,People,Publications,Lab life' | split: ',' %}
@@ -21,7 +21,7 @@
 </header>
 <main id="main" class="shell">{{ content }}</main>
 <footer id="contact" class="shell footer">
-<div><span class="meta">Contact / UNIST</span><h2>Get in touch.</h2></div>
+<div><h2>Contact</h2></div>
 <div><strong>{{ site.data.lab.lab.name }}</strong><p>{{ site.data.lab.lab.university }}<br>{{ site.data.lab.lab.office }}</p><a href="mailto:{{ site.data.lab.lab.email }}">{{ site.data.lab.lab.email }}</a><br><a href="tel:+82522172458">{{ site.data.lab.lab.telephone }}</a></div>
 </footer>
 </body>
