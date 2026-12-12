@@ -2,7 +2,7 @@
 layout: default
 title: Publications
 ---
-<div class="page-intro"><span class="meta">Publications</span><h1>Published work.</h1><p>Research articles and reviews.</p></div>
+<div class="page-intro"><h1>Published work.</h1><p>Research articles and reviews.</p></div>
 <div class="filters"><label>Search papers<input id="query" type="search" placeholder="Title, author, journal"></label><label>Year<select id="year"><option value="">All years</option>{% assign years = site.data.lab.publications | map: 'year' | uniq %}{% for y in years %}<option>{{ y }}</option>{% endfor %}</select></label><span id="count" role="status">{{ site.data.lab.publications.size }} publications</span></div>
 <div class="paper-archive">{% for p in site.data.lab.publications %}{% include paper.html %}{% endfor %}</div>
 <script>const q=document.getElementById('query'),y=document.getElementById('year'),ps=[...document.querySelectorAll('.paper')];function filter(){let n=0;for(const p of ps){p.hidden=!(p.textContent.toLowerCase().includes(q.value.trim().toLowerCase())&&(!y.value||p.dataset.year===y.value));if(!p.hidden)n++}document.getElementById('count').textContent=n+' publication'+(n===1?'':'s')}q.addEventListener('input',filter);y.addEventListener('change',filter);</script>
