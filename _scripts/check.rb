@@ -81,6 +81,10 @@ end
 
 people = [lab.fetch("pi"), *lab.fetch("members"), *lab.fetch("alumni")]
 profiles = pages.fetch("/People/index.html")
+career = profiles.css(".pi-career li").map do |entry|
+  entry.css("span").map { |part| part.text.strip }.join(" · ")
+end
+errors << "Check PI career order and text" unless career == lab.fetch("pi").fetch("career")
 portraits = profiles.css(".portrait")
 placeholders = profiles.css('img[src="/assets/profile-placeholder.webp"]')
 errors << "Check portrait count" unless portraits.size == people.size
