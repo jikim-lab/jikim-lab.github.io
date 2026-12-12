@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Research
-asset_version: research-7
+asset_version: research-8
 ---
 {% assign research = site.data.lab.research %}
 {% assign paths = site.static_files | map: 'path' %}
@@ -68,11 +68,9 @@ asset_version: research-7
 </section>
 
 {% if source %}
-  <aside class="plate-credit" aria-label="Figure sources">
-    <span>Basal ganglia diagram</span>
-    <span><a href="{{ source.atlas | escape }}" target="_blank" rel="noopener">Allen Institute for Brain Science, CCFv3</a>
-      (<a href="{{ source.data | escape }}" target="_blank" rel="noopener">25&nbsp;µm</a>)</span>
-    <a href="{{ source.publication | escape }}" target="_blank" rel="noopener">Wang et al., 2020</a>
-    <a href="{{ source.circuit | escape }}" target="_blank" rel="noopener">Kreitzer &amp; Malenka, 2008 (Fig.&nbsp;1A)</a>
+  <aside class="plate-credit" aria-label="Atlas source for the basal ganglia diagram">
+    <a href="{{ source.atlas | escape }}" target="_blank" rel="noopener" aria-describedby="atlas-citation">Allen Institute for Brain Science, CCFv3</a>
+    (<a href="{{ source.data | escape }}" target="_blank" rel="noopener">25&nbsp;µm</a>)
+    <span id="atlas-citation" hidden>Wang et al. (2020), {{ source.publication | escape }}</span>
   </aside>
 {% endif %}
