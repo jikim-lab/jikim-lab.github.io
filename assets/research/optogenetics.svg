@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none" stroke="#354955" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><style>text{font-size:22px}@media (max-width:480px){text{font-size:26px}}</style>
+<defs>
+  <linearGradient id="protein"><stop stop-color="#548984"/><stop offset=".38" stop-color="#DCEAE7"/><stop offset="1" stop-color="#80A9A2"/></linearGradient>
+  <linearGradient id="face"><stop stop-color="#DCEAE7"/><stop offset=".46" stop-color="#86AFA9"/><stop offset="1" stop-color="#548984"/></linearGradient>
+  <linearGradient id="beam" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#DDE5E9" stop-opacity=".2"/><stop offset="1" stop-color="#859BA8" stop-opacity=".65"/></linearGradient>
+  <g id="lipid" stroke="#859BA8" stroke-width="1.4">
+    <path d="M-3 6V18L-5 24V36 M3 6V20L4 25V36"/>
+    <circle r="6.5" fill="#DDE5E9"/>
+  </g>
+  <g id="ligand" stroke="#B85844" fill="#B85844" stroke-width="1.4">
+    <path d="M-15 4L-4 -10L8 -8L16 5L4 13Z" fill="none" stroke-width="4"/>
+    <circle cx="-15" cy="4" r="5"/><circle cx="-4" cy="-10" r="5"/><circle cx="8" cy="-8" r="4"/><circle cx="16" cy="5" r="5"/><circle cx="4" cy="13" r="4"/>
+  </g>
+</defs>
+<g transform="translate(218 241)">
+<use href="#lipid" transform="translate(-80 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(-80 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(-96 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(-96 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(-112 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(-112 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(-128 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(-128 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(-144 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(-144 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(-160 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(-160 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(80 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(80 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(96 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(96 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(112 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(112 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(128 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(128 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(144 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(144 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(160 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(160 40) scale(1 -1)"/>
+</g>
+<g transform="translate(582 241)">
+<use href="#lipid" transform="translate(-80 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(-80 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(-96 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(-96 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(-112 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(-112 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(-128 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(-128 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(-144 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(-144 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(-160 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(-160 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(80 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(80 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(96 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(96 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(112 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(112 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(128 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(128 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(144 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(144 40) scale(1 -1)"/>
+<use href="#lipid" transform="translate(160 -40) scale(1 1)"/>
+<use href="#lipid" transform="translate(160 40) scale(1 -1)"/>
+</g>
+<g transform="translate(218 241)">
+  <path d="M-127 -172L-82 -199L-13 -87L-38 -72Z" fill="url(#beam)" stroke="none"/>
+  <path d="M-127 -172L-38 -72 M-82 -199L-13 -87" stroke="#859BA8" stroke-width="1.4"/>
+  <path d="M-102 -183Q-96 -191 -93 -177T-84 -166T-75 -155T-66 -144T-57 -133T-48 -122T-39 -111L-32 -102" stroke-width="2.2"/>
+  <path d="M-41 -104L-29 -98L-32 -111" fill="#354955" stroke-width="1.4"/>
+<g transform="scale(1 1)">
+<path d="M-68 -48Q-72 -67 -57 -72Q-48 -75 -38 -63M-59 50Q-47 78 -30 63" stroke-width="2.2"/>
+  <path d="M-66 -61Q-51 -67 -46 -48L-47 39Q-47 58 -62 57Q-76 54 -74 37L-78 -47Q-78 -57 -66 -61Z" fill="url(#face)"/>
+  <path d="M-53 -77C-68 -66 -58 -49 -53 -35C-47 -14 -45 13 -56 37Q-65 65 -42 67Q-26 67 -20 43C-13 27 -15 1 -12 -16Q-6 -52 -22 -66Q-36 -86 -53 -77Z" fill="url(#protein)"/>
+  <path d="M-17 -73C-5 -66 -12 -51 -18 -39Q-29 -20 -20 -6Q-9 11 -13 31L-8 59Q-6 76 -22 76C-42 76 -32 51 -38 29C-44 10 -49 -10 -46 -30C-43 -53 -39 -86 -17 -73Z" fill="url(#face)"/>
+  <path d="M-42 -78Q-44 -94 -31 -93Q-15 -92 -20 -74" stroke-width="2.1"/></g>
+<g transform="scale(-1 1)">
+<path d="M-68 -48Q-72 -67 -57 -72Q-48 -75 -38 -63M-59 50Q-47 78 -30 63" stroke-width="2.2"/>
+  <path d="M-66 -61Q-51 -67 -46 -48L-47 39Q-47 58 -62 57Q-76 54 -74 37L-78 -47Q-78 -57 -66 -61Z" fill="url(#face)"/>
+  <path d="M-53 -77C-68 -66 -58 -49 -53 -35C-47 -14 -45 13 -56 37Q-65 65 -42 67Q-26 67 -20 43C-13 27 -15 1 -12 -16Q-6 -52 -22 -66Q-36 -86 -53 -77Z" fill="url(#protein)"/>
+  <path d="M-17 -73C-5 -66 -12 -51 -18 -39Q-29 -20 -20 -6Q-9 11 -13 31L-8 59Q-6 76 -22 76C-42 76 -32 51 -38 29C-44 10 -49 -10 -46 -30C-43 -53 -39 -86 -17 -73Z" fill="url(#face)"/>
+  <path d="M-42 -78Q-44 -94 -31 -93Q-15 -92 -20 -74" stroke-width="2.1"/></g>
+<g fill="#859BA8" stroke-width="1.4">
+    <circle cx="0" cy="-108" r="5.5"/><circle cx="4" cy="-46" r="5.5"/>
+    <circle cx="-1" cy="7" r="5.5"/><circle cx="0" cy="51" r="5.5"/><circle cx="7" cy="89" r="5.5"/>
+  </g>
+</g>
+<g transform="translate(582 241)">
+ <use href="#ligand" transform="translate(34 -161) rotate(17)"/>
+ <use href="#ligand" transform="translate(-65 -140) rotate(-18)"/>
+ <path stroke-width="2.2" d="M-65 -48Q-66 -88 -96 -86T-112 -100 M-60 47Q-50 86 -24 54 M-38 -42Q-35 -104 -14 -64 M-24 49Q-21 70 -10 66Q1 61 3 47 M11 -47Q3 -74 28 -79Q49 -81 39 -59 M26 54C29 74 48 87 51 55 M56 -48C52 -91 78 -88 70 -44 M64 51Q62 92 93 83Q112 77 116 90"/>
+
+<g transform="translate(-55 1) rotate(-5)"><rect x="-14" y="-58.0" width="28" height="116" rx="13" fill="url(#face)"/><path d="M-11 -51.0Q0 -44.0 11 -51.0" stroke-width="1.4"/></g>
+<g transform="translate(-32 -1) rotate(7)"><rect x="-14" y="-60.5" width="28" height="121" rx="13" fill="url(#protein)"/><path d="M-11 -53.5Q0 -46.5 11 -53.5" stroke-width="1.4"/></g>
+<g transform="translate(0 4) rotate(2)"><rect x="-14" y="-47.5" width="28" height="95" rx="13" fill="url(#face)"/><path d="M-11 -40.5Q0 -33.5 11 -40.5" stroke-width="1.4"/></g>
+<g transform="translate(36 1) rotate(-6)"><rect x="-14" y="-62.5" width="28" height="125" rx="13" fill="url(#protein)"/><path d="M-11 -55.5Q0 -48.5 11 -55.5" stroke-width="1.4"/></g>
+<g transform="translate(58 4) rotate(6)"><rect x="-14" y="-58.0" width="28" height="116" rx="13" fill="url(#face)"/><path d="M-11 -51.0Q0 -44.0 11 -51.0" stroke-width="1.4"/></g>
+<g transform="translate(-16 13) rotate(6)"><rect x="-14" y="-49.5" width="28" height="99" rx="13" fill="url(#protein)"/><path d="M-11 -42.5Q0 -35.5 11 -42.5" stroke-width="1.4"/></g>
+<g transform="translate(18 12) rotate(-7)"><rect x="-14" y="-49.0" width="28" height="98" rx="13" fill="url(#face)"/><path d="M-11 -42.0Q0 -35.0 11 -42.0" stroke-width="1.4"/></g>
+<use href="#ligand" transform="translate(-1 -64) rotate(5)"/>
+</g>
+<path d="M197 323V362 M600 321V362" stroke-width="1.4"/>
+<g stroke="none" fill="#354955" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle">
+  <text x="218" y="391">Light-gated channel</text>
+  <text x="582" y="391">Ligand-activated receptor</text>
+</g></svg>

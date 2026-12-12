@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" stroke-linecap="round" stroke-linejoin="round"><style>text{font-size:22px}@media (max-width:480px){text{font-size:26px}}</style>
+<title>Whole-cell recording schematic</title>
+<defs><linearGradient id="cell" x1="0" y1="0.1" x2="0.35" y2="1"><stop stop-color="#F4F8F7"/><stop offset="1" stop-color="#B9D4CF"/></linearGradient><linearGradient id="mem" x1="0" y1="0" x2="0.3" y2="1"><stop stop-color="#C8DCD7"/><stop offset="1" stop-color="#F4F8F7"/></linearGradient><linearGradient id="tissue" x1="0" y1="0.05" x2="0.25" y2="1"><stop stop-color="#F7F9FA"/><stop offset="1" stop-color="#D3DFE3"/></linearGradient><linearGradient id="neuron" x1="0" y1="0" x2="0.5" y2="0.95"><stop stop-color="#ECF5F1"/><stop offset="1" stop-color="#9BC2BC"/></linearGradient><linearGradient id="nucleus" x1="0" y1="0" x2="0.45" y2="1"><stop stop-color="#FAFCFB"/><stop offset="1" stop-color="#CEDBDF"/></linearGradient><linearGradient id="glia" x1="0" y1="0" x2="0.6" y2="1"><stop stop-color="#FFEBD4"/><stop offset="1" stop-color="#E0A18E"/></linearGradient></defs>
+<path d="M338 192C311 183 293 180 294 155C295 125 334 124 354 96C330 117 300 114 290 132C292 107 322 79 312 42C311 86 276 93 277 153C277 177 271 182 254 176C235 168 212 133 210 102C206 124 215 152 228 171C206 157 183 148 162 150Q104 158 73 128Q110 165 164 157C197 155 233 183 249 202C256 213 234 214 210 209C151 197 142 250 84 230Q111 244 139 234Q120 261 65 276Q114 271 145 239Q175 208 205 219C241 234 274 211 247 253Q223 287 190 287C151 285 130 299 109 329C157 274 200 315 238 281Q205 323 211 386C216 315 267 262 280 267C316 283 272 352 319 405C280 332 333 323 313 273C317 270 326 275 336 289C355 316 400 320 433 374C406 310 358 315 343 277C363 298 418 268 449 265C487 264 513 255 537 234C506 253 484 259 442 258C418 258 397 275 371 260Q349 249 350 217" fill="url(#cell)" stroke="#354955" stroke-width="1.95" />
+<path d="M152 156Q129 140 129 124M113 151Q85 146 60 157M175 214Q155 215 141 196M115 235Q79 231 66 208M219 323Q174 343 164 381M174 291Q142 282 135 271M307 337Q322 358 349 374M408 344Q439 351 474 347M371 316Q386 362 376 389M439 261Q473 242 474 218M454 261Q501 260 526 280M316 119Q360 121 378 137M296 94Q284 73 257 58M281 133Q259 123 251 101M474 258Q486 249 503 222M293 344Q263 376 268 400M188 341Q154 351 141 346M216 141Q204 122 188 116" fill="none" stroke="#548984" stroke-width="1.8" />
+<path d="M276 249C297 261 320 255 332 232C324 261 303 268 276 249Z" fill="#A7C8C4" stroke="none" stroke-width="0" />
+<ellipse cx="303" cy="224" rx="26" ry="23" fill="url(#nucleus)" stroke="#306D6B" stroke-width="1.9" transform="rotate(-21 303 224)"/>
+<ellipse cx="296" cy="225" rx="6" ry="7" fill="#548984" stroke="none" stroke-width="0" transform="rotate(-20 296 225)"/>
+<path d="M289 185Q269 194 267 214M256 235Q256 246 246 262M340 254Q349 265 366 269" fill="none" stroke="#8EB4B2" stroke-width="1.8" />
+<g transform="translate(344 205) rotate(-17)">
+<path fill="#DDE5E9" stroke="#354955" stroke-width="2" d="M0 -14C90 -17 199 -55 258 -55H381V55H258C199 55 90 17 0 14"/>
+<path fill="#DCEAE7" stroke="#859BA8" stroke-width="1.4" d="M0 -9C107 -12 195 -44 260 -44H381V44H260C195 44 107 12 0 9"/>
+<path fill="#859BA8" d="M0 11C107 14 192 47 260 47H380V53H259C199 53 107 15 0 11Z"/>
+<path fill="#FFFFFF" d="M69 -20Q237 -46 251 -46H380V-49H258Q214 -49 69 -20Z"/>
+<path fill="#859BA8" stroke="#354955" stroke-width="1.5" d="M381 -4H196Q191 -2 191 2L197 4H381"/>
+<path fill="none" stroke="#FFFFFF" stroke-width="1.5" d="M384 -2H200"/>
+<path fill="none" stroke="#B85844" stroke-width="4" d="M-7 -17Q-3 -13 7 -14M-4 17Q-3 13 7 14"/>
+</g><text x="145" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#354955">Neuron</text><path d="M145 99L177 130L270 221" fill="none" stroke="#354955" stroke-width="1.4" />
+<ellipse cx="270" cy="221" rx="2.5" ry="2.5" fill="#354955" stroke="none" stroke-width="0" transform="rotate(0 270 221)"/>
+<text x="515" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#354955">Patch pipette</text><path d="M515 76V113" fill="none" stroke="#354955" stroke-width="1.4" />
+<ellipse cx="515" cy="113" rx="2.5" ry="2.5" fill="#354955" stroke="none" stroke-width="0" transform="rotate(0 515 113)"/>
+</svg>
