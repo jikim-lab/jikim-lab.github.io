@@ -60,19 +60,20 @@ end
 end
 
 methods = lab.fetch("research").fetch("methods")
-approaches = pages.fetch("/Research/index.html").css(".approach")
+research = pages.fetch("/Research/index.html")
+errors << "Unexpected Research AI label" if research.at_css("main").text.match?(/\bAI\b/i)
+approaches = research.css(".approach")
 errors << "Check research method count" unless approaches.size == methods.size
 methods.each_with_index do |method, i|
   item = approaches[i]
   next unless item
   img = item.at_css("img")
   alt = method["alt"].to_s
-  notice = item.at_css(".image-note")&.text.to_s.match?(/\bAI\b/i)
   ai_alt = img&.[]("alt").to_s.match?(/AI-generated/i)
-  unless notice == method["illustration"] && ai_alt == method["illustration"]
-    errors << "Check research.methods[#{i}] AI notice"
+  unless ai_alt == method["illustration"]
+    errors << "Check research.methods[#{i}] illustration alt text"
   end
-  unless item.at_css("h3")&.text&.strip == method["title"] && img && img["src"] == method["image"] &&
+  unless item.at_css("h3")&.text&.strip == method["title"] && img && img["src"].to_s.partition("?").first == method["image"] &&
          !alt.strip.empty? && img["alt"].to_s.include?(alt)
     errors << "Check research.methods[#{i}] title, image and alt text"
   end

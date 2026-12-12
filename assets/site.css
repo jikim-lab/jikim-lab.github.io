@@ -281,10 +281,9 @@ main { flex: 1; overflow-wrap: anywhere; }
 .plate-zoom:hover { color: var(--ink); }
 .plate-credit {
   margin-top: 18px;
-  font-size: .9375rem;
+  font-size: .8125rem;
   color: var(--muted);
   line-height: 1.5;
-  text-align: right;
 }
 html:has(.plate-view[open]) { overflow: hidden; }
 .plate-view {
@@ -340,16 +339,7 @@ html:has(.plate-view[open]) { overflow: hidden; }
   .interest-grid .plate img[data-detail] { transform: scale(1.22); pointer-events: none; }
   .interest-grid img[data-detail] + .plate-zoom { inset: 0 -11%; width: 122%; padding-inline-end: 9%; }
 }
-.line-credit {
-  display: flex;
-  gap: 6px 18px;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  text-align: left;
-}
-.line-credit .ccf { font-size: .8125rem; }
-.ccf a, .brain-sources a {
+.plate-credit a {
   color: inherit;
   text-decoration: underline;
   text-decoration-color: #899da4;
@@ -362,7 +352,7 @@ html:has(.plate-view[open]) { overflow: hidden; }
   margin: 18px auto;
 }
 .plate-view.brain img { object-fit: contain; }
-.plate-view.brain .plate-credit { font-size: .8125rem; line-height: 1.55; text-wrap: balance; }
+.plate-view.brain .plate-credit { line-height: 1.55; text-wrap: balance; }
 .brain-note {
   padding-top: 12px;
   text-align: center;
@@ -374,8 +364,6 @@ html:has(.plate-view[open]) { overflow: hidden; }
   .plate-view.brain { padding: 16px 12px; }
   .plate-view.brain .plate { margin: 14px auto 20px; }
   .brain-note { font-size: .93rem; }
-  .line-credit { gap: 7px; }
-  .line-credit .ccf { order: 2; }
 }
 @media (max-height: 595px) {
   .plate-view.brain .plate { width: min(75dvh, 100%); }
@@ -403,19 +391,10 @@ html:has(.plate-view[open]) { overflow: hidden; }
   box-shadow: inset 0 0 0 1px #dce4e6;
 }
 .approach-image[data-illustration] img {
-  padding: 1px 4px 19px;
+  padding: 4px;
   object-fit: contain;
 }
-@media (max-width: 490px) {
-  .approach-image[data-illustration] img { padding: 0 0 20px; }
-}
 .approach-image .plate-zoom { padding: 10px; }
-.approach-image .image-note {
-  background: transparent;
-  padding: 0 0 5px 10px;
-  color: #657476;
-  font-size: .8125rem;
-}
 .plate-view.wide { width: min(990px, 94vw); }
 .plate-view.wide .plate {
   aspect-ratio: 16/9;
@@ -481,6 +460,8 @@ html:has(.plate-view[open]) { overflow: hidden; }
   .interest-grid p { grid-column: 1 / -1; font-size: 1.0625rem; }
   .approach-grid { grid-template-columns: 1fr; gap: 36px; }
   .approach h3 { margin-top: 14px; }
+  .plate-view.wide { width: calc(100vw - 12px); padding-inline: 4px; }
+  .plate-view.wide form { margin-inline: 12px; }
 }
 
 /* People */

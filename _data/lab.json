@@ -38,7 +38,7 @@
       {
         "title": "Neurodegenerative disease",
         "image": "/assets/research/degeneration.svg",
-        "alt": "Fine branches of a microglial cell contact a synapse on a dendrite.",
+        "alt": "A microglial cell extends a process toward a synapse on a dendrite.",
         "illustration": true,
         "description": "Cellular and molecular processes in Alzheimer’s and Parkinson’s diseases, including glial function and aging."
       }
@@ -47,7 +47,7 @@
       {
         "title": "Whole-cell patch clamp",
         "image": "/assets/research/patch-clamp.svg",
-        "alt": "A glass patch pipette joins a branching neuron, with the pipette interior open to the cell.",
+        "alt": "A glass patch pipette meets the cell body of a neuron with a few broad processes.",
         "illustration": true,
         "width": 800,
         "height": 450
@@ -71,7 +71,7 @@
       {
         "title": "In vivo and in vitro two-photon microscopy",
         "image": "/assets/research/two-photon.svg",
-        "alt": "Light from the objective converges at a small excitation volume within neural tissue.",
+        "alt": "The objective focuses light onto one cell within a translucent tissue section.",
         "illustration": true,
         "width": 800,
         "height": 450
@@ -89,13 +89,13 @@
         "image": "/assets/research/tracing.svg",
         "width": 800,
         "height": 450,
-        "alt": "A projection neuron and its axon are highlighted in teal, with terminals next to two other neurons.",
+        "alt": "A highlighted axon divides to reach two other neurons, with two terminals marked in rust.",
         "illustration": true
       },
       {
         "title": "Mouse genetics and behavioral assays",
         "image": "/assets/research/behavior.svg",
-        "alt": "A laboratory mouse and a DNA helix beside a square open-field arena with a central zone and an illustrative movement path.",
+        "alt": "A simple mouse silhouette below a DNA helix beside a square open-field arena with an illustrative path.",
         "illustration": true,
         "width": 800,
         "height": 450
@@ -103,7 +103,7 @@
       {
         "title": "Computational image analysis",
         "image": "/assets/research/analysis.svg",
-        "alt": "The same neurites are shown as filled contours and as a network of centerlines with marked branch points.",
+        "alt": "A neurite tree and its matching centerlines with marked junctions.",
         "illustration": true,
         "width": 800,
         "height": 450

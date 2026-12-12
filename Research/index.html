@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Research
+asset_version: research-2
 ---
 {% assign research = site.data.lab.research %}
 {% assign paths = site.static_files | map: 'path' %}
@@ -8,29 +9,14 @@ title: Research
   <h1>Our interests</h1>
   <p class="overview">{{ research.overview | escape }}</p>
   <div class="interest-plates">
-    {% assign illustrations = 0 %}
-    {% for theme in research.themes %}
-      {% if theme.illustration and paths contains theme.image %}
-        {% assign illustrations = illustrations | plus: 1 %}
-        {% if theme.credit %}
-          {% assign source = theme.credit %}
-          {% capture anatomy_credit %}
-            <span class="ccf">
-              Anatomy adapted from <a href="{{ source.atlas | escape }}" target="_blank" rel="noopener">Allen Institute for Brain Science, CCFv3</a>
-              (<a href="{{ source.data | escape }}" target="_blank" rel="noopener">25 µm</a>) ·
-              <a href="{{ source.publication | escape }}" target="_blank" rel="noopener">Wang et al., 2020</a>
-            </span>
-          {% endcapture %}
-        {% endif %}
-      {% endif %}
-    {% endfor %}
     <div class="interest-grid">
       {% for theme in research.themes %}
         <section id="theme-{{ forloop.index }}">
           {% if paths contains theme.image %}
-            <div class="plate"{% if theme.illustration %} data-illustration{% endif %}>
-              <img src="{{ theme.image | relative_url | escape }}" width="520" height="520"
-                   {% if theme.detailImage and paths contains theme.detailImage %}data-detail="{{ theme.detailImage | relative_url | escape }}"{% endif %}
+            {% if theme.credit %}{% assign source = theme.credit %}{% endif %}
+            <div class="plate">
+              <img src="{{ theme.image | relative_url | escape }}?v={{ page.asset_version }}" width="520" height="520"
+                   {% if theme.detailImage and paths contains theme.detailImage %}data-detail="{{ theme.detailImage | relative_url | escape }}?v={{ page.asset_version }}"{% endif %}
                    style="object-position: {{ theme.imagePosition | default: 'center' | escape }}"
                    alt="{% if theme.illustration %}AI-generated illustration. {% endif %}{{ theme.alt | escape }}">
               {% include plate-zoom.html title=theme.title %}
@@ -38,17 +24,16 @@ title: Research
           {% endif %}
           <h2>{{ theme.title | escape }}</h2>
           <p>{{ theme.description | escape }}</p>
-          {% if theme.illustration and paths contains theme.image and illustrations != research.themes.size %}
-            <div class="plate-credit">AI illustration</div>
-          {% endif %}
         </section>
       {% endfor %}
     </div>
-    {% if illustrations > 0 %}
-      <div class="plate-credit line-credit">
-        {{ anatomy_credit }}
-        {% if illustrations == research.themes.size %}<span>AI illustrations</span>{% endif %}
-      </div>
+    {% if source %}
+      {% capture anatomy_credit %}
+        Anatomy adapted from <a href="{{ source.atlas | escape }}" target="_blank" rel="noopener">Allen Institute for Brain Science, CCFv3</a>
+        (<a href="{{ source.data | escape }}" target="_blank" rel="noopener">25 µm</a>) ·
+        <a href="{{ source.publication | escape }}" target="_blank" rel="noopener">Wang et al., 2020</a>
+      {% endcapture %}
+      <div class="plate-credit">{{ anatomy_credit }}</div>
     {% endif %}
   </div>
 </div>
@@ -62,13 +47,12 @@ title: Research
   <aside class="brain-note" hidden>
     <strong>Basal ganglia motor loop</strong> · Direct pathway via the substantia nigra pars reticulata (SNr).
   </aside>
-  <div class="plate-credit">
-    AI illustration<span class="brain-sources" hidden><br>{{ anatomy_credit }}<br>
-      Circuit from <a href="{{ source.circuit | escape }}" target="_blank" rel="noopener">Kreitzer &amp; Malenka, 2008 · Fig.&nbsp;1A</a>
-    </span>
+  <div class="plate-credit brain-sources" hidden>
+    {{ anatomy_credit }}<br>
+    Circuit from <a href="{{ source.circuit | escape }}" target="_blank" rel="noopener">Kreitzer &amp; Malenka, 2008 · Fig.&nbsp;1A</a>
   </div>
 </dialog>
-<script src="{{ '/assets/interests.js' | relative_url }}?v=research-1" defer></script>
+<script src="{{ '/assets/interests.js' | relative_url }}?v={{ page.asset_version }}" defer></script>
 
 <section class="approaches">
   <h2>Our approach</h2>
@@ -77,11 +61,10 @@ title: Research
       <article class="approach">
         {% if paths contains method.image %}
           <div class="approach-image"{% if method.illustration %} data-illustration{% endif %}>
-            <img src="{{ method.image | relative_url | escape }}" width="{{ method.width | default: 832 }}"
+            <img src="{{ method.image | relative_url | escape }}?v={{ page.asset_version }}" width="{{ method.width | default: 832 }}"
                  height="{{ method.height | default: 468 }}" loading="lazy"{% unless method.illustration %} class="method-photo"{% endunless %}
                  alt="{% if method.illustration %}AI-generated illustration. {% endif %}{{ method.alt | escape }}">
             {% if method.illustration %}
-              <span class="image-note">AI illustration</span>
               {% include plate-zoom.html title=method.title %}
             {% else %}
               <a class="approach-original" href="{{ method.image | relative_url | escape }}" target="_blank" rel="noopener"

@@ -15,7 +15,6 @@ if (typeof viewer.showModal === "function") {
       viewer.querySelector(".brain-sources").hidden = !hasDetail;
       viewer.classList.toggle("wide", section.classList.contains("approach"));
       viewer.querySelector(".plate").replaceChildren(enlarged);
-      viewer.querySelector(".plate-credit").hidden = !button.parentElement.hasAttribute("data-illustration");
       viewer.showModal();
     });
     button.hidden = false;
