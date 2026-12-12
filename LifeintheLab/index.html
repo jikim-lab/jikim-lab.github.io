@@ -1,0 +1,6 @@
+---
+layout: default
+title: Lab life
+---
+<div class="page-intro"><span class="meta">Lab life</span><h1>Beyond the bench.</h1><p>Conferences, milestones and life together.</p></div>
+{% for e in site.data.lab.events %}<article class="event"><span class="meta">{{ e.date }}</span><h3>{{ e.title }}</h3>{% if e.images.size > 0 %}<div class="photos">{% for im in e.images %}<img src="{{ im | relative_url }}" alt="{{ e.title | escape }}" loading="lazy">{% endfor %}</div>{% endif %}</article>{% endfor %}
