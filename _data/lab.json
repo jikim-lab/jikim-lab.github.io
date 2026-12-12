@@ -1980,6 +1980,66 @@
       ]
     },
     {
+      "date": "2021",
+      "title": "Outings in Ulsan and Busan",
+      "images": [
+        {
+          "src": "/assets/lab-life/undated-outings-in-ulsan-and-busan/01.webp",
+          "width": 810,
+          "height": 1440,
+          "alt": "A small group stands under a leafy tree beside a white wall."
+        },
+        {
+          "src": "/assets/lab-life/undated-outings-in-ulsan-and-busan/02.webp",
+          "width": 1280,
+          "height": 961,
+          "alt": "People in winter coats gather at a railing overlooking the open sea."
+        },
+        {
+          "src": "/assets/lab-life/undated-outings-in-ulsan-and-busan/03.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Four diners lean toward the camera around a wooden table set with bread."
+        },
+        {
+          "src": "/assets/lab-life/undated-outings-in-ulsan-and-busan/04.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "A group takes a selfie around a table beside tall, sunlit windows."
+        },
+        {
+          "src": "/assets/lab-life/undated-outings-in-ulsan-and-busan/05.webp",
+          "width": 1280,
+          "height": 961,
+          "alt": "People pose on a wooden deck overlooking blue water and a rocky coastline."
+        }
+      ]
+    },
+    {
+      "date": "2020",
+      "title": "Happy Teachers’ Day!",
+      "images": [
+        {
+          "src": "/assets/lab-life/undated-happy-teachers-day/01.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "A group poses with a cake, oversized paper flowers and a portrait cutout."
+        },
+        {
+          "src": "/assets/lab-life/undated-happy-teachers-day/02.webp",
+          "width": 978,
+          "height": 558,
+          "alt": "A collage shows a flower-framed portrait, a cake with lit candles and a close-up."
+        },
+        {
+          "src": "/assets/lab-life/undated-happy-teachers-day/03.webp",
+          "width": 1280,
+          "height": 961,
+          "alt": "A man holds a cushion printed with a portrait and red carnations during a selfie."
+        }
+      ]
+    },
+    {
       "date": "2020",
       "title": "Spring cherry blossoms",
       "images": [
@@ -2036,66 +2096,6 @@
           "width": 960,
           "height": 960,
           "alt": "Four people stand beneath a large banner for the IBRO World Congress of Neuroscience."
-        }
-      ]
-    },
-    {
-      "date": "",
-      "title": "Outings in Ulsan and Busan",
-      "images": [
-        {
-          "src": "/assets/lab-life/undated-outings-in-ulsan-and-busan/01.webp",
-          "width": 810,
-          "height": 1440,
-          "alt": "A small group stands under a leafy tree beside a white wall."
-        },
-        {
-          "src": "/assets/lab-life/undated-outings-in-ulsan-and-busan/02.webp",
-          "width": 1280,
-          "height": 961,
-          "alt": "People in winter coats gather at a railing overlooking the open sea."
-        },
-        {
-          "src": "/assets/lab-life/undated-outings-in-ulsan-and-busan/03.webp",
-          "width": 1280,
-          "height": 960,
-          "alt": "Four diners lean toward the camera around a wooden table set with bread."
-        },
-        {
-          "src": "/assets/lab-life/undated-outings-in-ulsan-and-busan/04.webp",
-          "width": 1280,
-          "height": 960,
-          "alt": "A group takes a selfie around a table beside tall, sunlit windows."
-        },
-        {
-          "src": "/assets/lab-life/undated-outings-in-ulsan-and-busan/05.webp",
-          "width": 1280,
-          "height": 961,
-          "alt": "People pose on a wooden deck overlooking blue water and a rocky coastline."
-        }
-      ]
-    },
-    {
-      "date": "",
-      "title": "Happy Teachers’ Day!",
-      "images": [
-        {
-          "src": "/assets/lab-life/undated-happy-teachers-day/01.webp",
-          "width": 960,
-          "height": 720,
-          "alt": "A group poses with a cake, oversized paper flowers and a portrait cutout."
-        },
-        {
-          "src": "/assets/lab-life/undated-happy-teachers-day/02.webp",
-          "width": 978,
-          "height": 558,
-          "alt": "A collage shows a flower-framed portrait, a cake with lit candles and a close-up."
-        },
-        {
-          "src": "/assets/lab-life/undated-happy-teachers-day/03.webp",
-          "width": 1280,
-          "height": 961,
-          "alt": "A man holds a cushion printed with a portrait and red carnations during a selfie."
         }
       ]
     }
