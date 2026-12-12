@@ -9,7 +9,7 @@ if (typeof viewer.showModal === "function") {
       const enlarged = image.cloneNode();
       enlarged.loading = "eager";
       const hasDetail = !!image.dataset.detail;
-      if (hasDetail) enlarged.src = image.dataset.detail;
+      enlarged.src = image.dataset.detail || image.src.replace(/#thumbnail$/, "");
       viewer.classList.toggle("brain", hasDetail);
       viewer.querySelector(".brain-note").hidden = !hasDetail;
       viewer.querySelector(".brain-sources").hidden = !hasDetail;

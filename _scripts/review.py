@@ -131,7 +131,11 @@ def check_research(page, device):
         if not item.get("image"):
             continue
         image = section.locator("img")
-        assert urlsplit(image.get_attribute("src")).path == item["image"]
+        src = urlsplit(image.get_attribute("src"))
+        assert src.path == item["image"]
+        method_illustration = i >= len(research["themes"]) and item["illustration"]
+        if method_illustration:
+            assert src.fragment == "thumbnail", f"Expected unlabelled thumbnail for {item['title']}"
         prefix = "AI-generated illustration. " if item["illustration"] else ""
         expect(image).to_have_attribute("alt", prefix + item["alt"])
         position = {"left": "0% 50%", "center": "50% 50%", "right": "100% 50%"}[item.get("imagePosition", "center")]
@@ -147,7 +151,10 @@ def check_research(page, device):
         expect(viewer).to_be_visible()
         expect(viewer.locator("h2")).to_have_text(item["title"])
         zoom = viewer.locator("img")
-        assert urlsplit(zoom.get_attribute("src")).path == item.get("detailImage", item["image"])
+        zoom_src = urlsplit(zoom.get_attribute("src"))
+        assert zoom_src.path == item.get("detailImage", item["image"])
+        if method_illustration:
+            assert not zoom_src.fragment and zoom_src.query == src.query, f"Check labels for {item['title']}"
         zoom.evaluate("img => img.decode()")
         expect(zoom).to_have_attribute("alt", prefix + item["alt"])
         expect(zoom).to_have_css("object-position", position)

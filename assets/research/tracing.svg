@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" stroke-linecap="round" stroke-linejoin="round"><style>text{font-size:22px}@media (max-width:480px){text{font-size:26px}}</style>
+<svg id="thumbnail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" stroke-linecap="round" stroke-linejoin="round">
+<style>
+  text { font-size: 22px; }
+  @media (max-width: 480px) { text { font-size: 26px; } }
+  #thumbnail:target .labels { display: none; }
+</style>
 <title>Labeled neural projection</title>
 <defs><linearGradient id="cell" x1="0" y1="0.1" x2="0.35" y2="1"><stop stop-color="#F4F8F7"/><stop offset="1" stop-color="#B9D4CF"/></linearGradient><linearGradient id="mem" x1="0" y1="0" x2="0.3" y2="1"><stop stop-color="#C8DCD7"/><stop offset="1" stop-color="#F4F8F7"/></linearGradient><linearGradient id="tissue" x1="0" y1="0.05" x2="0.25" y2="1"><stop stop-color="#F7F9FA"/><stop offset="1" stop-color="#D3DFE3"/></linearGradient><linearGradient id="neuron" x1="0" y1="0" x2="0.5" y2="0.95"><stop stop-color="#ECF5F1"/><stop offset="1" stop-color="#9BC2BC"/></linearGradient><linearGradient id="nucleus" x1="0" y1="0" x2="0.45" y2="1"><stop stop-color="#FAFCFB"/><stop offset="1" stop-color="#CEDBDF"/></linearGradient><linearGradient id="glia" x1="0" y1="0" x2="0.6" y2="1"><stop stop-color="#FFEBD4"/><stop offset="1" stop-color="#E0A18E"/></linearGradient></defs>
 <g transform="translate(628 143) scale(1 1)">
@@ -14,9 +19,11 @@
 <ellipse cx="565" cy="310" rx="10" ry="8.5" fill="#bd6651" stroke="#a34e3d" stroke-width="1.4"/>
 <path d="M247 218C220 213 205 187 205 159C204 127 180 108 173 77Q170 68 164 75C163 110 190 128 184 172C179 200 147 187 124 166C104 147 82 139 62 140C57 140 55 147 62 149C98 156 105 174 130 195C158 218 162 236 133 255C104 275 81 269 61 290C56 296 61 301 68 297C89 283 117 287 152 266C186 246 188 277 177 306C167 332 178 358 162 381C157 387 163 392 169 387C198 363 184 330 207 286C221 260 231 239 247 234C258 231 262 221 247 218Z" fill="url(#neuron)" stroke="#447e79" stroke-width="2.35"/>
 <ellipse cx="197" cy="225" rx="23" ry="21" fill="#edf7f5" stroke="#447e79" stroke-width="1.8"/>
-<text x="332" y="68" text-anchor="middle" font-family="Arial, sans-serif" fill="#354955" font-size="22">Projection neuron</text>
-<path d="M300 82L266 103L212 207" fill="none" stroke="#354955" stroke-width="1.4"/>
-<ellipse cx="212" cy="207" rx="2.5" ry="2.5" fill="#354955" stroke="none" stroke-width="1.8"/>
-<text x="440" y="377" text-anchor="middle" font-family="Arial, sans-serif" fill="#354955" font-size="22">Axon terminals</text>
-<path d="M455 350V338L553 313" fill="none" stroke="#354955" stroke-width="1.4"/>
+<g class="labels">
+  <text x="332" y="68" text-anchor="middle" font-family="Arial, sans-serif" fill="#354955" font-size="22">Projection neuron</text>
+  <path d="M300 82L266 103L212 207" fill="none" stroke="#354955" stroke-width="1.4"/>
+  <ellipse cx="212" cy="207" rx="2.5" ry="2.5" fill="#354955" stroke="none" stroke-width="1.8"/>
+  <text x="440" y="377" text-anchor="middle" font-family="Arial, sans-serif" fill="#354955" font-size="22">Axon terminals</text>
+  <path d="M455 350V338L553 313" fill="none" stroke="#354955" stroke-width="1.4"/>
+</g>
 </svg>
