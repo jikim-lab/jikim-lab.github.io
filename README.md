@@ -47,7 +47,7 @@ GitHub에 푸시하려면 해당 컴퓨터에서 쓰기 권한이 있는 계정�
 
 - 홈에는 [뉴런 파노라마 A안](_docs/panorama/README.md)을 적용했다. Research에는 [원형 세밀화 B안](_docs/research/README.md)을 적용했다. 그림을 선택하면 크게 볼 수 있다.
 - People의 연구책임자, 구성원, 졸업생 사진은 [기존 홈페이지의 People 페이지](https://jikimlab.imweb.me/People)에서 가져왔다. 연구·행사 삽화는 AI 임시 이미지다. [이미지 관리](#이미지-관리)를 참고한다.
-- [논문별 근거](_docs/editorial/authorship.md)에 †로 표시한 세 편은 출판사 원문의 저자 기여 주석을 추가로 확인해야 한다.
+- [논문별 저자 역할과 근거](_docs/editorial/authorship.md)에 연구실에서 확인한 저자 역할과 출판사 원문을 직접 대조한 범위를 기록했다.
 
 ## Ruby로 직접 실행하기
 
