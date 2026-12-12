@@ -1,0 +1,617 @@
+{
+  "lab": {
+    "name": "Jae-Ick Kim Lab",
+    "fullName": "Neural Circuit and Neurodegenerative Disease Lab",
+    "university": "UNIST · Department of Biological Sciences",
+    "tagline": "Understanding modulatory signaling in the healthy and diseased brain.",
+    "email": "jikim220@unist.ac.kr",
+    "telephone": "+82 52-217-2458",
+    "office": "Building 110, Room 601-5 · UNIST · Ulsan, Republic of Korea",
+    "heroImage": ""
+  },
+  "research": {
+    "overview": "We investigate how diffuse neuromodulatory systems and their synapses shape neural circuit function and behavior, and how dysfunction contributes to neurodegenerative disease. We aim to connect molecular and synaptic mechanisms with circuit-level and behavioral outcomes.",
+    "themes": [
+      {
+        "title": "Neuromodulatory systems",
+        "description": "Mechanisms of dopamine, serotonin and norepinephrine signaling, with an emphasis on synaptic transmission and circuit function."
+      },
+      {
+        "title": "Neural circuits and behavior",
+        "description": "Basal ganglia microcircuits, motor circuits, and the relationship between neuromodulation and behavior."
+      },
+      {
+        "title": "Neurodegenerative disease",
+        "description": "Cellular and molecular processes in Alzheimer’s and Parkinson’s diseases, including glial function and aging."
+      }
+    ],
+    "methods": [
+      "Whole-cell patch clamp",
+      "Fast-scan cyclic voltammetry (FSCV)",
+      "Super-resolution and confocal imaging",
+      "In vivo and in vitro two-photon microscopy",
+      "Optogenetics and chemogenetics",
+      "Viral tracing",
+      "Mouse genetics and behavioral assays",
+      "Computational image analysis"
+    ]
+  },
+  "pi": {
+    "name": "Jae-Ick Kim",
+    "role": "Professor · Department of Biological Sciences, UNIST",
+    "image": "",
+    "career": [
+      "2026–present · Professor, UNIST",
+      "2021–2026 · Associate Professor, UNIST",
+      "2016–2020 · Assistant Professor, UNIST",
+      "2013–2016 · Postdoctoral fellow, Stanford University",
+      "2012–2013 · Postdoctoral fellow, Seoul National University",
+      "2012 · PhD, Neurobiology, Seoul National University",
+      "2005 · BS, Electrical Engineering and Biological Sciences, Seoul National University"
+    ]
+  },
+  "members": [
+    {
+      "name": "Ha-Eun Lee",
+      "role": "Postdoctoral Researcher",
+      "interests": [
+        "Raphe neurotransmitter co-transmission",
+        "Molecular mechanisms of Alzheimer’s disease"
+      ],
+      "image": ""
+    },
+    {
+      "name": "Jieun Lee",
+      "role": "Combined Master’s–Doctoral Student",
+      "interests": [
+        "Microglial dopamine signaling",
+        "Molecular machinery of dopamine synapses"
+      ],
+      "image": ""
+    },
+    {
+      "name": "Yeon Joo Kim",
+      "role": "Combined Master’s–Doctoral Student",
+      "interests": [
+        "O-GlcNAcylation in neurons and glia",
+        "Dopamine–microglia interactions",
+        "Norepinephrine system"
+      ],
+      "image": ""
+    },
+    {
+      "name": "Eun Jeong Cho",
+      "role": "Combined Master’s–Doctoral Student",
+      "interests": [
+        "ER–endolysosome interactions in Alzheimer’s disease",
+        "Next-generation neural probes"
+      ],
+      "image": ""
+    },
+    {
+      "name": "Minseok Jeong",
+      "role": "Combined Master’s–Doctoral Student",
+      "interests": [
+        "Neurotransmitter co-transmission and cognition",
+        "Cortical dopamine signaling"
+      ],
+      "image": ""
+    },
+    {
+      "name": "Yemin Kim",
+      "role": "Combined Master’s–Doctoral Student",
+      "interests": [
+        "Dopamine–microglia interactions",
+        "Brain–metabolism interactions"
+      ],
+      "image": ""
+    },
+    {
+      "name": "Inho Baek",
+      "role": "Combined Master’s–Doctoral Student",
+      "interests": [
+        "Cortical dopamine signaling"
+      ],
+      "image": ""
+    }
+  ],
+  "alumni": [
+    {
+      "name": "Jiwon Park",
+      "degree": "MS",
+      "affiliation": "Graduate school, Korea University",
+      "image": ""
+    },
+    {
+      "name": "Soyeon Lee",
+      "degree": "PhD",
+      "affiliation": "Samsung Biologics",
+      "image": ""
+    },
+    {
+      "name": "Hye Yun Kim",
+      "degree": "PhD",
+      "affiliation": "iN Therapeutics (Daewoong Pharmaceutical)",
+      "image": ""
+    },
+    {
+      "name": "Byeong Eun Lee",
+      "degree": "PhD",
+      "affiliation": "ABL Bio",
+      "image": ""
+    },
+    {
+      "name": "Jae Wook Jeong",
+      "degree": "MS",
+      "affiliation": "Korea Conformity Laboratories (KCL)",
+      "image": ""
+    },
+    {
+      "name": "Youngeun Lee",
+      "degree": "PhD",
+      "affiliation": "MIT · Postdoctoral researcher",
+      "image": ""
+    },
+    {
+      "name": "Hyun-Jin Kim",
+      "degree": "PhD",
+      "affiliation": "University of Colorado · Postdoctoral researcher",
+      "image": ""
+    }
+  ],
+  "publications": [
+    {
+      "year": 2026,
+      "journal": "Nature",
+      "authors": "Se Young Lee et al.",
+      "title": "Aberrant excitatory neuronal ERBB4 promotes Alzheimer’s disease pathology",
+      "doi": "10.1038/s41586-026-10964-z"
+    },
+    {
+      "year": 2026,
+      "journal": "Nature Communications",
+      "authors": "Youngeun Lina Lee et al.",
+      "title": "Distinct modes of dopamine modulation on striatopallidal synaptic transmission",
+      "doi": "10.1038/s41467-026-71426-8"
+    },
+    {
+      "year": 2026,
+      "journal": "Nature Communications",
+      "authors": "Young-Jin Choi et al.",
+      "title": "Motor learning and dopamine-dependent striatal synaptic plasticity are controlled by astrocytic MEGF10",
+      "doi": "10.1038/s41467-026-69129-1"
+    },
+    {
+      "year": 2025,
+      "journal": "Experimental & Molecular Medicine",
+      "authors": "Sukwoon Song et al.",
+      "title": "Role of phospholipase Cη1 in lateral habenula astrocytes in depressive-like behavior in mice",
+      "doi": "10.1038/s12276-025-01432-1"
+    },
+    {
+      "year": 2025,
+      "journal": "Advanced Materials",
+      "authors": "Jeongmo Kim et al.",
+      "title": "Unlocking Multimodal Nonlinear Microscopy for Deep-Tissue Imaging under Continuous-Wave Excitation with Tunable Upconverting Nanoparticles",
+      "doi": "10.1002/adma.202502739"
+    },
+    {
+      "year": 2024,
+      "journal": "eLife",
+      "authors": "Heungjin Ryu et al.",
+      "title": "The sperm hook as a functional adaptation for migration and self-organized behavior",
+      "doi": "10.7554/eLife.96582"
+    },
+    {
+      "year": 2024,
+      "journal": "Journal of Neuroinflammation",
+      "authors": "Sehyun Chae et al.",
+      "title": "The dopamine analogue CA140 alleviates AD pathology, neuroinflammation, and rescues synaptic/cognitive functions by modulating DRD1 signaling or directly binding to Abeta",
+      "doi": "10.1186/s12974-024-03180-x"
+    },
+    {
+      "year": 2023,
+      "journal": "Cell Reports",
+      "authors": "Hyun-Jin Kim et al.",
+      "title": "GABAergic-like dopamine synapses in the brain",
+      "doi": "10.1016/j.celrep.2023.113239"
+    },
+    {
+      "year": 2023,
+      "journal": "Experimental & Molecular Medicine",
+      "authors": "Hye Yun Kim et al.",
+      "title": "PLCγ1 in dopamine neurons critically regulates striatal dopamine release via VMAT2 and synapsin III",
+      "doi": "10.1038/s12276-023-01104-y"
+    },
+    {
+      "year": 2022,
+      "journal": "International Journal of Molecular Sciences",
+      "authors": "Jieun Kim et al.",
+      "title": "L-Type Ca2+ Channel Inhibition Rescues the LPS-Induced Neuroinflammatory Response and Impairments in Spatial Memory and Dendritic Spine Formation",
+      "doi": "10.3390/ijms232113606"
+    },
+    {
+      "year": 2022,
+      "journal": "Aging Cell",
+      "authors": "Kujin Kwon et al.",
+      "title": "Adaptive cellular response of the substantia nigra dopaminergic neurons upon age-dependent iron accumulation",
+      "doi": "10.1111/acel.13694"
+    },
+    {
+      "year": 2022,
+      "journal": "Journal of Neuroscience",
+      "authors": "Guodong Huang et al.",
+      "title": "Motor Impairments and Dopaminergic Defects Caused by Loss of Leucine-Rich Repeat Kinase Function in Mice",
+      "doi": "10.1523/JNEUROSCI.0140-22.2022"
+    },
+    {
+      "year": 2022,
+      "journal": "BMC Biology",
+      "authors": "Soyeon Lee et al.",
+      "title": "mtIF3 is locally translated in axons and regulates mitochondrial translation for axonal growth",
+      "doi": "10.1186/s12915-021-01215-w"
+    },
+    {
+      "year": 2021,
+      "journal": "Experimental & Molecular Medicine",
+      "authors": "Byeong Eun Lee et al.",
+      "title": "O-GlcNAcylation in health and neurodegenerative diseases",
+      "doi": "10.1038/s12276-021-00709-5"
+    },
+    {
+      "year": 2021,
+      "journal": "International Journal of Molecular Sciences",
+      "authors": "Hye Yun Kim et al.",
+      "title": "The role of phospholipase C in GABAergic inhibition and its relevance to epilepsy",
+      "doi": "10.3390/ijms22063149"
+    },
+    {
+      "year": 2020,
+      "journal": "Brain",
+      "authors": "Byeong Eun Lee et al.",
+      "title": "O-GlcNAcylation regulates dopamine neuron function, survival, and degeneration in Parkinson disease",
+      "doi": "10.1093/brain/awaa320"
+    },
+    {
+      "year": 2020,
+      "journal": "Free Radical Biology and Medicine",
+      "authors": "Hyun-Ju Lee et al.",
+      "title": "The novel DYRK1A inhibitor KVN93 regulates cognitive function, amyloid-beta pathology, and neuroinflammation",
+      "doi": "10.1016/j.freeradbiomed.2020.08.030"
+    },
+    {
+      "year": 2020,
+      "journal": "eLife",
+      "authors": "Hyunah Lee et al.",
+      "title": "Sequentially induced motor neurons from human fibroblasts facilitate locomotor recovery in a rodent spinal cord injury model",
+      "doi": "10.7554/eLife.52069"
+    },
+    {
+      "year": 2020,
+      "journal": "Additive Manufacturing",
+      "authors": "Sujin Noh et al.",
+      "title": "Direct-write printing for producing biomimetic patterns with self-aligned neurites",
+      "doi": "10.1016/j.addma.2020.101072"
+    },
+    {
+      "year": 2019,
+      "journal": "Scientific Reports",
+      "authors": "Hye Yun Kim et al.",
+      "title": "Deletion of PLCγ1 in GABAergic neurons increases seizure susceptibility in aged mice",
+      "doi": "10.1038/s41598-019-54477-4"
+    },
+    {
+      "year": 2018,
+      "journal": "Cell",
+      "authors": "Celine I. Maeder et al.",
+      "title": "The THO Complex Coordinates Transcripts for Synapse Development and Dopamine Neuron Survival",
+      "doi": "10.1016/j.cell.2018.07.046"
+    },
+    {
+      "year": 2016,
+      "journal": "Cell Reports",
+      "authors": "Sarah X. Luo et al.",
+      "title": "TGF-β Signaling in Dopaminergic Neurons Regulates Dendritic Growth, Excitatory-Inhibitory Synaptic Balance, and Reversal Learning",
+      "doi": "10.1016/j.celrep.2016.11.068"
+    },
+    {
+      "year": 2016,
+      "journal": "Journal of Neuroscience",
+      "authors": "Su-Eon Sim et al.",
+      "title": "The Brain-Enriched MicroRNA miR-9-3p Regulates Synaptic Plasticity and Memory",
+      "doi": "10.1523/JNEUROSCI.0630-16.2016"
+    },
+    {
+      "year": 2015,
+      "journal": "Science",
+      "authors": "Jae-Ick Kim et al.",
+      "title": "Aldehyde dehydrogenase 1a1 mediates a GABA synthesis pathway in midbrain dopaminergic neurons",
+      "doi": "10.1126/science.aac4690"
+    },
+    {
+      "year": 2015,
+      "journal": "Nature Neuroscience",
+      "authors": "Lili Guo et al.",
+      "title": "Dynamic rewiring of neural circuits in the motor cortex in mouse models of Parkinson’s disease",
+      "doi": "10.1038/nn.4082"
+    },
+    {
+      "year": 2015,
+      "journal": "Cell Reports",
+      "authors": "Yu-Wei Wu et al.",
+      "title": "Input- and cell-type-specific endocannabinoid-dependent LTD in the striatum",
+      "doi": "10.1016/j.celrep.2014.12.005"
+    },
+    {
+      "year": 2012,
+      "journal": "Nature",
+      "authors": "Hyejung Won et al.",
+      "title": "Autistic-like social behaviour in Shank2-mutant mice improved by restoring NMDA receptor function",
+      "doi": "10.1038/nature11208"
+    },
+    {
+      "year": 2011,
+      "journal": "Nature Neuroscience",
+      "authors": "Jae-Ick Kim et al.",
+      "title": "PI3Kγ is required for NMDA receptor-dependent long-term depression and behavioral flexibility",
+      "doi": "10.1038/nn.2937"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-09",
+      "title": "KSBNS annual meeting · Daejeon",
+      "images": []
+    },
+    {
+      "date": "2026-08",
+      "title": "Lab happy hour",
+      "images": []
+    },
+    {
+      "date": "2026-06",
+      "title": "Ha-Eun Lee’s PhD defense",
+      "images": []
+    },
+    {
+      "date": "2026-04",
+      "title": "Farewell lunch for Hyun-Jin",
+      "images": []
+    },
+    {
+      "date": "2026-02",
+      "title": "Farewell lunch for Young-Eun",
+      "images": []
+    },
+    {
+      "date": "2026-02",
+      "title": "Graduation celebration · Young-Eun and Inho",
+      "images": []
+    },
+    {
+      "date": "2025-12",
+      "title": "Young-Eun’s PhD defense",
+      "images": []
+    },
+    {
+      "date": "2025-08",
+      "title": "KSBNS annual meeting · Incheon",
+      "images": []
+    },
+    {
+      "date": "2025-02",
+      "title": "Graduation celebration · Byeong Eun and Jae Wook",
+      "images": []
+    },
+    {
+      "date": "2025-02",
+      "title": "UNIST Best Research Award · Byeong Eun Lee",
+      "images": []
+    },
+    {
+      "date": "2025-01",
+      "title": "KSBNS synapse symposium",
+      "images": []
+    },
+    {
+      "date": "2024-12",
+      "title": "Year-end gathering",
+      "images": []
+    },
+    {
+      "date": "2024-10",
+      "title": "KSBNS annual meeting · Gyeongju",
+      "images": []
+    },
+    {
+      "date": "2024-10",
+      "title": "San-Da-Hwa",
+      "images": []
+    },
+    {
+      "date": "2024-08",
+      "title": "Farewell dinner for Jae Wook",
+      "images": []
+    },
+    {
+      "date": "2024-06",
+      "title": "Byeong Eun’s PhD defense",
+      "images": []
+    },
+    {
+      "date": "2024-05",
+      "title": "KSBMB international conference · Busan",
+      "images": []
+    },
+    {
+      "date": "2024-05",
+      "title": "Jae Wook’s master’s defense",
+      "images": []
+    },
+    {
+      "date": "2024-05",
+      "title": "Teachers’ Day",
+      "images": []
+    },
+    {
+      "date": "2024-02",
+      "title": "Hello Pop Art · Hyundai Arts Center",
+      "images": []
+    },
+    {
+      "date": "2024-02",
+      "title": "Graduation celebration · Hye Yun, Hyun-Jin and Yemin",
+      "images": []
+    },
+    {
+      "date": "2024-01",
+      "title": "Farewell lunch for Hye Yun",
+      "images": []
+    },
+    {
+      "date": "2024-01",
+      "title": "KSBNS synapse symposium",
+      "images": []
+    },
+    {
+      "date": "2023-12",
+      "title": "Young Bio Research Award · Hyun-Jin",
+      "images": []
+    },
+    {
+      "date": "2023-12",
+      "title": "Year-end gathering",
+      "images": []
+    },
+    {
+      "date": "2023-12",
+      "title": "Hye Yun’s PhD defense",
+      "images": []
+    },
+    {
+      "date": "2023-12",
+      "title": "Hyun-Jin’s PhD defense",
+      "images": []
+    },
+    {
+      "date": "2023-11",
+      "title": "Lab retreat",
+      "images": []
+    },
+    {
+      "date": "2023-11",
+      "title": "KSMCB international conference · Jeju",
+      "images": []
+    },
+    {
+      "date": "2023-10",
+      "title": "Nong-Do",
+      "images": []
+    },
+    {
+      "date": "2023-09",
+      "title": "KSBNS annual meeting · Busan",
+      "images": []
+    },
+    {
+      "date": "2023-05",
+      "title": "Teachers’ Day",
+      "images": []
+    },
+    {
+      "date": "2023-04",
+      "title": "KSBMB meeting",
+      "images": []
+    },
+    {
+      "date": "2023-03",
+      "title": "Spring outing and billiards",
+      "images": []
+    },
+    {
+      "date": "2023-02",
+      "title": "Kun-Hee Lee collection · Ulsan Art Museum",
+      "images": []
+    },
+    {
+      "date": "2023-02",
+      "title": "Graduation celebration · Jae Wook and Minseok",
+      "images": []
+    },
+    {
+      "date": "2023-01",
+      "title": "KSBNS synapse symposium",
+      "images": []
+    },
+    {
+      "date": "2022-12",
+      "title": "Movie and sushi outing",
+      "images": []
+    },
+    {
+      "date": "2022-11",
+      "title": "Society for Neuroscience meeting · San Diego",
+      "images": []
+    },
+    {
+      "date": "2022-09",
+      "title": "KSND annual conference",
+      "images": []
+    },
+    {
+      "date": "2022-09",
+      "title": "Nong-Do",
+      "images": []
+    },
+    {
+      "date": "2022-05",
+      "title": "KSBNS annual meeting · Incheon",
+      "images": []
+    },
+    {
+      "date": "2022-05",
+      "title": "Teachers’ Day",
+      "images": []
+    },
+    {
+      "date": "2022-04",
+      "title": "Gyeongju amusement park",
+      "images": []
+    },
+    {
+      "date": "2022-04",
+      "title": "Cherry blossom outing",
+      "images": []
+    },
+    {
+      "date": "2022-02",
+      "title": "Soyeon’s commencement",
+      "images": []
+    },
+    {
+      "date": "2021-12",
+      "title": "Soyeon’s PhD defense",
+      "images": []
+    },
+    {
+      "date": "2021-11",
+      "title": "Tongdosa and Jasujeong cave theme park",
+      "images": []
+    },
+    {
+      "date": "2020",
+      "title": "Spring cherry blossoms",
+      "images": []
+    },
+    {
+      "date": "2019–2020",
+      "title": "Nong-Do",
+      "images": []
+    },
+    {
+      "date": "2019",
+      "title": "IBRO meeting · Daegu",
+      "images": []
+    }
+  ]
+}
