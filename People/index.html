@@ -2,7 +2,14 @@
 layout: default
 title: People
 ---
-<div class="page-intro"><h1>Meet the lab.</h1></div>
-<section class="section"><div class="section-head"><h2>{{ site.data.lab.pi.name }}</h2><p>Principal investigator</p></div><div class="section-body">{% if site.data.lab.pi.image != '' %}<img class="portrait" src="{{ site.data.lab.pi.image | relative_url }}" alt="{{ site.data.lab.pi.name }}">{% endif %}<p>{{ site.data.lab.pi.role }}</p><a href="mailto:{{ site.data.lab.lab.email }}">{{ site.data.lab.lab.email }}</a><ul class="method-list">{% for c in site.data.lab.pi.career %}<li>{{ c }}</li>{% endfor %}</ul></div></section>
-<section class="section"><div class="section-head"><h2>Current members</h2></div><div class="section-body people">{% for p in site.data.lab.members %}<article class="person">{% if p.image != '' %}<img class="portrait" src="{{ p.image | relative_url }}" alt="{{ p.name }}">{% endif %}<h3>{{ p.name }}</h3><p class="meta">{{ p.role }}</p><ul>{% for i in p.interests %}<li>{{ i }}</li>{% endfor %}</ul></article>{% endfor %}</div></section>
-<section class="section"><div class="section-head"><h2>Alumni</h2></div><div class="section-body">{% for p in site.data.lab.alumni %}<article class="event"><h3>{{ p.name }} <span class="meta">{{ p.degree }}</span></h3><p>{{ p.affiliation }}</p></article>{% endfor %}</div></section>
+{% assign placeholder = site.static_files | where: 'path', '/assets/profile-placeholder.webp' | first %}
+{% assign missing_portraits = false %}
+{% assign all_people = site.data.lab.members | concat: site.data.lab.alumni %}
+{% if site.data.lab.pi.image == '' or site.data.lab.pi.image == nil %}{% assign missing_portraits = true %}{% endif %}
+{% for person in all_people %}{% if person.image == '' or person.image == nil %}{% assign missing_portraits = true %}{% endif %}{% endfor %}
+<div class="page-intro"><h1>Meet the lab.</h1>{% if placeholder and missing_portraits %}<p class="preview-note">Design preview — repeated portraits are AI-generated placeholders, not actual lab members.</p>{% endif %}</div>
+<section class="section"><div class="section-head"><h2>{{ site.data.lab.pi.name }}</h2><p>Principal investigator</p></div><div class="section-body pi-profile">
+{% include portrait.html person=site.data.lab.pi placeholder=placeholder %}
+<div><p>{{ site.data.lab.pi.role }}</p><a href="mailto:{{ site.data.lab.lab.email }}">{{ site.data.lab.lab.email }}</a><ul class="method-list">{% for c in site.data.lab.pi.career %}<li>{{ c }}</li>{% endfor %}</ul></div></div></section>
+<section class="section"><div class="section-head"><h2>Current members</h2></div><div class="section-body people">{% for p in site.data.lab.members %}<article class="person">{% include portrait.html person=p placeholder=placeholder %}<h3>{{ p.name }}</h3><p class="meta">{{ p.role }}</p><ul>{% for i in p.interests %}<li>{{ i }}</li>{% endfor %}</ul></article>{% endfor %}</div></section>
+<section class="section"><div class="section-head"><h2>Alumni</h2></div><div class="section-body people alumni">{% for p in site.data.lab.alumni %}<article class="person">{% include portrait.html person=p placeholder=placeholder %}<h3>{{ p.name }}</h3><p>{{ p.degree }} · {{ p.affiliation }}</p></article>{% endfor %}</div></section>
