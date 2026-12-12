@@ -1,4 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none" stroke="#354955" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><style>text{font-size:22px}@media (max-width:480px){text{font-size:26px}}</style>
+<svg id="thumbnail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none" stroke="#354955" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<style>
+  text { font-size: 22px; }
+  @media (max-width: 480px) { text { font-size: 26px; } }
+  #thumbnail:target .labels { display: none; }
+  #thumbnail:target .diagram { transform: translateY(27px); }
+</style>
 <defs>
   <linearGradient id="protein"><stop stop-color="#548984"/><stop offset=".38" stop-color="#DCEAE7"/><stop offset="1" stop-color="#80A9A2"/></linearGradient>
   <linearGradient id="face"><stop stop-color="#DCEAE7"/><stop offset=".46" stop-color="#86AFA9"/><stop offset="1" stop-color="#548984"/></linearGradient>
@@ -12,6 +18,7 @@
     <circle cx="-15" cy="4" r="5"/><circle cx="-4" cy="-10" r="5"/><circle cx="8" cy="-8" r="4"/><circle cx="16" cy="5" r="5"/><circle cx="4" cy="13" r="4"/>
   </g>
 </defs>
+<g class="diagram">
 <g transform="translate(218 241)">
 <use href="#lipid" transform="translate(-80 -40) scale(1 1)"/>
 <use href="#lipid" transform="translate(-80 40) scale(1 -1)"/>
@@ -100,8 +107,12 @@
 <g transform="translate(18 12) rotate(-7)"><rect x="-14" y="-49.0" width="28" height="98" rx="13" fill="url(#face)"/><path d="M-11 -42.0Q0 -35.0 11 -42.0" stroke-width="1.4"/></g>
 <use href="#ligand" transform="translate(-1 -64) rotate(5)"/>
 </g>
-<path d="M197 323V362 M600 321V362" stroke-width="1.4"/>
-<g stroke="none" fill="#354955" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle">
-  <text x="218" y="391">Light-gated channel</text>
-  <text x="582" y="391">Ligand-activated receptor</text>
-</g></svg>
+</g>
+<g class="labels">
+  <path d="M197 323V362 M600 321V362" stroke-width="1.4"/>
+  <g stroke="none" fill="#354955" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle">
+    <text x="218" y="391">Light-gated channel</text>
+    <text x="582" y="391">Ligand-activated receptor</text>
+  </g>
+</g>
+</svg>

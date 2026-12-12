@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Research
-asset_version: research-5
+asset_version: research-6
 ---
 {% assign research = site.data.lab.research %}
 {% assign paths = site.static_files | map: 'path' %}
@@ -61,7 +61,8 @@ asset_version: research-5
       <article class="approach">
         {% if paths contains method.image %}
           <div class="approach-image"{% if method.illustration %} data-illustration{% endif %}>
-            <img src="{{ method.image | relative_url | escape }}?v={{ page.asset_version }}" width="{{ method.width | default: 832 }}"
+            <img src="{{ method.image | relative_url | escape }}?v={{ page.asset_version }}{% if method.illustration %}#thumbnail{% endif %}"
+                 width="{{ method.width | default: 832 }}"
                  height="{{ method.height | default: 468 }}" loading="lazy"{% unless method.illustration %} class="method-photo"{% endunless %}
                  alt="{% if method.illustration %}AI-generated illustration. {% endif %}{{ method.alt | escape }}">
             {% if method.illustration %}

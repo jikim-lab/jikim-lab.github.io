@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450"
+<svg id="thumbnail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450"
      fill="none" stroke="#354955" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
   <title>In vivo fiber photometry</title>
   <desc>An optical fiber above the mouse’s head and an illustrative fluorescence trace over time.</desc>
   <style>
     text { font: 22px Arial, sans-serif; }
     @media (max-width: 480px) { text { font-size: 26px; } }
+    #thumbnail:target .labels { display: none; }
   </style>
 
   <!-- Mouse in profile -->
@@ -32,8 +33,6 @@
   <path d="M298 235H324" stroke-width="3"/>
   <path d="M311 238V257" stroke="#548984" stroke-width="5"/>
   <circle cx="311" cy="263" r="7" fill="#B85844" stroke="white" stroke-width="2"/>
-  <path d="M203 80V127" stroke-width="1.4"/>
-  <circle cx="203" cy="127" r="2.8" fill="#354955" stroke="none"/>
 
   <!-- Schematic signal, without measured values -->
   <path d="M455 144V333H754M451 152L455 143L459 152M746 329L755 333L746 337"/>
@@ -43,10 +42,14 @@
            C649 271 648 232 658 228C671 225 667 277 692 282
            C701 286 706 278 713 283S723 281 730 284Q737 287 743 282"
         stroke="#447E79" stroke-width="4"/>
-  <g fill="#354955" stroke="none" text-anchor="middle">
-    <text x="203" y="64">Optical fiber</text>
-    <text x="604" y="64">Fluorescence</text>
-    <text x="455" y="124">ΔF/F</text>
-    <text x="604" y="377">Time</text>
+  <g class="labels">
+    <path d="M203 80V127" stroke-width="1.4"/>
+    <circle cx="203" cy="127" r="2.8" fill="#354955" stroke="none"/>
+    <g fill="#354955" stroke="none" text-anchor="middle">
+      <text x="203" y="64">Optical fiber</text>
+      <text x="604" y="64">Fluorescence</text>
+      <text x="455" y="124">ΔF/F</text>
+      <text x="604" y="377">Time</text>
+    </g>
   </g>
 </svg>

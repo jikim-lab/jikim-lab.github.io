@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" stroke-linecap="round" stroke-linejoin="round"><style>text{font-size:22px}@media (max-width:480px){text{font-size:26px}}</style>
+<svg id="thumbnail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" stroke-linecap="round" stroke-linejoin="round">
+<style>
+  text { font-size: 22px; }
+  @media (max-width: 480px) { text { font-size: 26px; } }
+  #thumbnail:target .labels { display: none; }
+</style>
 <defs><linearGradient id="glass">
 <stop offset="0" stop-color="#DDE5E9"/>
 <stop offset="0.38" stop-color="#F6FAFC"/>
@@ -114,12 +119,14 @@
 <rect x="713" y="221" width="15" height="10" rx="1" fill="#DDE5E9" stroke="#859BA8" stroke-width="1"/>
 <rect x="713" y="244" width="15" height="10" rx="1" fill="#DDE5E9" stroke="#859BA8" stroke-width="1"/>
 <rect x="713" y="267" width="15" height="10" rx="1" fill="#DDE5E9" stroke="#859BA8" stroke-width="1"/>
-<path d="M571 57H608V180L582 215" fill="none" stroke="#FFFFFF" stroke-width="4.5"/>
-<path d="M571 57H608V180L582 215" fill="none" stroke="#354955" stroke-width="1.35"/>
-<circle cx="582" cy="215" r="2.8" fill="#354955"/>
-<text x="566" text-anchor="end" y="64" font-family="Arial, sans-serif" font-size="22" fill="#354955">Pinhole</text>
-<path d="M469 372V307L455 298" fill="none" stroke="#FFFFFF" stroke-width="4.5"/>
-<path d="M469 372V307L455 298" fill="none" stroke="#354955" stroke-width="1.35"/>
-<circle cx="455" cy="298" r="2.8" fill="#354955"/>
-<text x="454" text-anchor="middle" y="397" font-family="Arial, sans-serif" font-size="22" fill="#354955">Out-of-focus light</text>
+<g class="labels">
+  <path d="M571 57H608V180L582 215" fill="none" stroke="#FFFFFF" stroke-width="4.5"/>
+  <path d="M571 57H608V180L582 215" fill="none" stroke="#354955" stroke-width="1.35"/>
+  <circle cx="582" cy="215" r="2.8" fill="#354955"/>
+  <text x="566" text-anchor="end" y="64" font-family="Arial, sans-serif" font-size="22" fill="#354955">Pinhole</text>
+  <path d="M469 372V307L455 298" fill="none" stroke="#FFFFFF" stroke-width="4.5"/>
+  <path d="M469 372V307L455 298" fill="none" stroke="#354955" stroke-width="1.35"/>
+  <circle cx="455" cy="298" r="2.8" fill="#354955"/>
+  <text x="454" text-anchor="middle" y="397" font-family="Arial, sans-serif" font-size="22" fill="#354955">Out-of-focus light</text>
+</g>
 </svg>
