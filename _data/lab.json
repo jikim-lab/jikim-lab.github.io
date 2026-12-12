@@ -16,25 +16,29 @@
     "themes": [
       {
         "title": "Neuromodulatory systems",
-        "image": "/assets/interests/ink.webp",
-        "imagePosition": "left",
-        "alt": "Vesicles in a nerve terminal and tiny dots crossing the synaptic gap.",
+        "image": "/assets/research/signaling.svg",
+        "alt": "A nerve terminal releases neurotransmitter near a neighboring cell, with some molecules diffusing farther away.",
         "illustration": true,
         "description": "Mechanisms of dopamine, serotonin and norepinephrine signaling, with an emphasis on synaptic transmission and circuit function."
       },
       {
         "title": "Neural circuits and behavior",
-        "image": "/assets/interests/ink.webp",
-        "imagePosition": "center",
-        "alt": "Six neurons with fine branches interwoven across a circular field.",
+        "image": "/assets/research/circuits.svg",
+        "alt": "A sagittal mouse brain schematic shows a basal ganglia motor loop. Motor cortex excites the dorsal striatum, which inhibits the substantia nigra pars reticulata (SNr). SNr inhibits the motor thalamus, which excites motor cortex.",
         "illustration": true,
-        "description": "Basal ganglia microcircuits, motor circuits, and the relationship between neuromodulation and behavior."
+        "description": "Basal ganglia microcircuits, motor circuits, and the relationship between neuromodulation and behavior.",
+        "detailImage": "/assets/research/circuits-detail.svg",
+        "credit": {
+          "atlas": "https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/",
+          "publication": "https://doi.org/10.1016/j.cell.2020.04.007",
+          "circuit": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2724179/#F1",
+          "data": "https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/annotation_25.nrrd"
+        }
       },
       {
         "title": "Neurodegenerative disease",
-        "image": "/assets/interests/ink.webp",
-        "imagePosition": "right",
-        "alt": "A large neuron beside a smaller cell, its outer branches dissolving into dots.",
+        "image": "/assets/research/degeneration.svg",
+        "alt": "Fine branches of a microglial cell contact a synapse on a dendrite.",
         "illustration": true,
         "description": "Cellular and molecular processes in Alzheimer’s and Parkinson’s diseases, including glial function and aging."
       }
@@ -42,55 +46,67 @@
     "methods": [
       {
         "title": "Whole-cell patch clamp",
-        "image": "/assets/approaches/patch-clamp.webp",
-        "alt": "A glass micropipette and translucent spheres",
-        "illustration": true
+        "image": "/assets/research/patch-clamp.svg",
+        "alt": "A glass patch pipette joins a branching neuron, with the pipette interior open to the cell.",
+        "illustration": true,
+        "width": 800,
+        "height": 450
       },
       {
         "title": "Fast-scan cyclic voltammetry (FSCV)",
-        "image": "/assets/approaches/voltammetry.webp",
-        "alt": "A fine electrode over a reflective liquid surface",
-        "illustration": true
+        "image": "/assets/research/voltammetry.svg",
+        "alt": "A carbon fiber extends from a glass sheath beside a schematic cyclic voltammogram.",
+        "illustration": true,
+        "width": 800,
+        "height": 450
       },
       {
         "title": "Super-resolution and confocal imaging",
-        "image": "/assets/approaches/confocal.png",
-        "width": 1000,
-        "height": 1000,
-        "alt": "Red and magenta branches surrounded by small green clusters. The scale bar at lower left represents 8 μm.",
-        "illustration": false
+        "image": "/assets/research/confocal.svg",
+        "width": 800,
+        "height": 450,
+        "alt": "A lens directs in-focus light through a pinhole while out-of-focus rays meet the aperture stop.",
+        "illustration": true
       },
       {
         "title": "In vivo and in vitro two-photon microscopy",
-        "image": "/assets/approaches/two-photon.webp",
-        "alt": "A beam of light passing through optical elements",
-        "illustration": true
+        "image": "/assets/research/two-photon.svg",
+        "alt": "Light from the objective converges at a small excitation volume within neural tissue.",
+        "illustration": true,
+        "width": 800,
+        "height": 450
       },
       {
         "title": "Optogenetics and chemogenetics",
-        "image": "/assets/approaches/optogenetics.webp",
-        "alt": "A bundle of glowing optical fibers",
-        "illustration": true
+        "image": "/assets/research/optogenetics.svg",
+        "alt": "Light reaches an ion channel on the left. A small molecule binds a membrane receptor on the right.",
+        "illustration": true,
+        "width": 800,
+        "height": 450
       },
       {
         "title": "Viral tracing",
-        "image": "/assets/approaches/tracing.jpg",
-        "width": 512,
-        "height": 512,
-        "alt": "Three bright green shapes with fine extensions stand out against a band of red fluorescence.",
-        "illustration": false
+        "image": "/assets/research/tracing.svg",
+        "width": 800,
+        "height": 450,
+        "alt": "A projection neuron and its axon are highlighted in teal, with terminals next to two other neurons.",
+        "illustration": true
       },
       {
         "title": "Mouse genetics and behavioral assays",
-        "image": "/assets/approaches/behavior.webp",
-        "alt": "A white mouse in profile",
-        "illustration": true
+        "image": "/assets/research/behavior.svg",
+        "alt": "A laboratory mouse and a DNA helix beside a square open-field arena with a central zone and an illustrative movement path.",
+        "illustration": true,
+        "width": 800,
+        "height": 450
       },
       {
         "title": "Computational image analysis",
-        "image": "/assets/approaches/analysis.webp",
-        "alt": "A digital reconstruction of branching neurons on a screen",
-        "illustration": true
+        "image": "/assets/research/analysis.svg",
+        "alt": "The same neurites are shown as filled contours and as a network of centerlines with marked branch points.",
+        "illustration": true,
+        "width": 800,
+        "height": 450
       }
     ]
   },

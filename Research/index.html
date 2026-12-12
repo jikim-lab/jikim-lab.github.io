@@ -12,6 +12,16 @@ title: Research
     {% for theme in research.themes %}
       {% if theme.illustration and paths contains theme.image %}
         {% assign illustrations = illustrations | plus: 1 %}
+        {% if theme.credit %}
+          {% assign source = theme.credit %}
+          {% capture anatomy_credit %}
+            <span class="ccf">
+              Anatomy adapted from <a href="{{ source.atlas | escape }}" target="_blank" rel="noopener">Allen Institute for Brain Science, CCFv3</a>
+              (<a href="{{ source.data | escape }}" target="_blank" rel="noopener">25 µm</a>) ·
+              <a href="{{ source.publication | escape }}" target="_blank" rel="noopener">Wang et al., 2020</a>
+            </span>
+          {% endcapture %}
+        {% endif %}
       {% endif %}
     {% endfor %}
     <div class="interest-grid">
@@ -19,14 +29,11 @@ title: Research
         <section id="theme-{{ forloop.index }}">
           {% if paths contains theme.image %}
             <div class="plate"{% if theme.illustration %} data-illustration{% endif %}>
-              <img src="{{ theme.image | relative_url | escape }}" width="724" height="724"
+              <img src="{{ theme.image | relative_url | escape }}" width="520" height="520"
+                   {% if theme.detailImage and paths contains theme.detailImage %}data-detail="{{ theme.detailImage | relative_url | escape }}"{% endif %}
                    style="object-position: {{ theme.imagePosition | default: 'center' | escape }}"
                    alt="{% if theme.illustration %}AI-generated illustration. {% endif %}{{ theme.alt | escape }}">
-              <button type="button" aria-haspopup="dialog" aria-label="Enlarge image for {{ theme.title | escape }}" hidden>
-                <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <circle cx="10" cy="10" r="6.75"/><path d="M15 15l6 6M6.5 10h7M10 6.5v7"/>
-                </svg>
-              </button>
+              {% include plate-zoom.html title=theme.title %}
             </div>
           {% endif %}
           <h2>{{ theme.title | escape }}</h2>
@@ -37,7 +44,12 @@ title: Research
         </section>
       {% endfor %}
     </div>
-    {% if illustrations > 0 and illustrations == research.themes.size %}<div class="plate-credit">AI illustrations</div>{% endif %}
+    {% if illustrations > 0 %}
+      <div class="plate-credit line-credit">
+        {{ anatomy_credit }}
+        {% if illustrations == research.themes.size %}<span>AI illustrations</span>{% endif %}
+      </div>
+    {% endif %}
   </div>
 </div>
 
@@ -47,9 +59,16 @@ title: Research
     <button autofocus>Close <span aria-hidden="true">×</span></button>
   </form>
   <div class="plate"></div>
-  <div class="plate-credit">AI illustration</div>
+  <aside class="brain-note" hidden>
+    <strong>Basal ganglia motor loop</strong> · Direct pathway via the substantia nigra pars reticulata (SNr).
+  </aside>
+  <div class="plate-credit">
+    AI illustration<span class="brain-sources" hidden><br>{{ anatomy_credit }}<br>
+      Circuit from <a href="{{ source.circuit | escape }}" target="_blank" rel="noopener">Kreitzer &amp; Malenka, 2008 · Fig.&nbsp;1A</a>
+    </span>
+  </div>
 </dialog>
-<script src="{{ '/assets/interests.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/interests.js' | relative_url }}?v=research-1" defer></script>
 
 <section class="approaches">
   <h2>Our approach</h2>
@@ -57,12 +76,13 @@ title: Research
     {% for method in research.methods %}
       <article class="approach">
         {% if paths contains method.image %}
-          <div class="approach-image">
+          <div class="approach-image"{% if method.illustration %} data-illustration{% endif %}>
             <img src="{{ method.image | relative_url | escape }}" width="{{ method.width | default: 832 }}"
                  height="{{ method.height | default: 468 }}" loading="lazy"{% unless method.illustration %} class="method-photo"{% endunless %}
                  alt="{% if method.illustration %}AI-generated illustration. {% endif %}{{ method.alt | escape }}">
             {% if method.illustration %}
               <span class="image-note">AI illustration</span>
+              {% include plate-zoom.html title=method.title %}
             {% else %}
               <a class="approach-original" href="{{ method.image | relative_url | escape }}" target="_blank" rel="noopener"
                  aria-label="Open full-size image for {{ method.title | escape }} in a new tab">{% include arrow.html %}</a>

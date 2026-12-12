@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" stroke-linecap="round" stroke-linejoin="round"><style>text{font-size:22px}@media (max-width:480px){text{font-size:26px}}</style>
+<g transform="translate(321 340) rotate(-122)">
+<path fill="#DDE5E9" stroke="#354955" stroke-width="2" d="M92 -5Q111 -9 143 -17Q175 -27 219 -36H309V36H219Q175 27 143 17Q111 9 92 5Z"/>
+<path fill="#FFFFFF" stroke="#859BA8" stroke-width="1.4" d="M121 -4Q184 -19 219 -23H308V23H219Q184 19 121 4Z"/>
+<path fill="#859BA8" d="M110 9Q170 22 219 25H308V34H219Q170 24 110 9Z"/>
+<path fill="none" stroke="#354955" stroke-width="5.6" d="M0 0H312"/>
+<path fill="none" stroke="#FFFFFF" stroke-width="3" d="M174 -20L218 -30H308"/>
+</g>
+<path fill="#DCEAE7" stroke="#548984" stroke-width="1.5" d="M96 292a4 4 0 1 1 8 0a4 4 0 1 1 -8 0"/>
+<path fill="#DCEAE7" stroke="#548984" stroke-width="1.5" d="M128 227a4 4 0 1 1 8 0a4 4 0 1 1 -8 0"/>
+<path fill="#DCEAE7" stroke="#548984" stroke-width="1.5" d="M143 279a6 6 0 1 1 12 0a6 6 0 1 1 -12 0"/>
+<path fill="#DCEAE7" stroke="#548984" stroke-width="1.5" d="M282 228a5 5 0 1 1 10 0a5 5 0 1 1 -10 0"/>
+<path fill="#DCEAE7" stroke="#548984" stroke-width="1.5" d="M182 288a7 7 0 1 1 14 0a7 7 0 1 1 -14 0"/>
+<path fill="#DCEAE7" stroke="#548984" stroke-width="1.5" d="M341 298a5 5 0 1 1 10 0a5 5 0 1 1 -10 0"/>
+<path fill="#DCEAE7" stroke="#548984" stroke-width="1.5" d="M276 368a6 6 0 1 1 12 0a6 6 0 1 1 -12 0"/>
+<path fill="#DCEAE7" stroke="#548984" stroke-width="1.5" d="M350 355a4 4 0 1 1 8 0a4 4 0 1 1 -8 0"/>
+<path fill="#DCEAE7" stroke="#548984" stroke-width="1.5" d="M379 261a4 4 0 1 1 8 0a4 4 0 1 1 -8 0"/>
+<path fill="#DCEAE7" stroke="#548984" stroke-width="1.5" d="M232 377a4 4 0 1 1 8 0a4 4 0 1 1 -8 0"/>
+<path fill="#DCEAE7" stroke="#548984" stroke-width="1.5" d="M134 321a4 4 0 1 1 8 0a4 4 0 1 1 -8 0"/>
+<path fill="#DCEAE7" stroke="#548984" stroke-width="1.5" d="M393 321a6 6 0 1 1 12 0a6 6 0 1 1 -12 0"/>
+<path fill="#DCEAE7" stroke="#548984" stroke-width="1.5" d="M244 370a4 4 0 1 1 8 0a4 4 0 1 1 -8 0"/>
+<path fill="#DCEAE7" stroke="#548984" stroke-width="1.5" d="M274 308a4 4 0 1 1 8 0a4 4 0 1 1 -8 0"/>
+<path fill="#DCEAE7" stroke="#548984" stroke-width="1.5" d="M179 245a4 4 0 1 1 8 0a4 4 0 1 1 -8 0"/>
+<path fill="#DCEAE7" stroke="#548984" stroke-width="1.5" d="M328 385a4 4 0 1 1 8 0a4 4 0 1 1 -8 0"/>
+<circle fill="#B85844" cx="251" cy="294" r="4.8"/>
+<circle fill="#B85844" cx="304" cy="292" r="4.8"/>
+<circle fill="#B85844" cx="302" cy="345" r="4.8"/>
+<circle fill="#B85844" cx="343" cy="328" r="4.8"/>
+<circle fill="#B85844" cx="319" cy="362" r="4.8"/>
+<circle fill="#B85844" cx="233" cy="307" r="4.8"/>
+<path fill="none" stroke="#354955" stroke-width="1.7" d="M470 367V94M470 227H736M467 99L470 93L473 99M729 224L736 227L729 230"/>
+<path fill="none" stroke="#B85844" stroke-width="3.3" d="M480 227C501 219 537 224 566 214C604 201 601 118 635 118C663 118 645 175 720 189C694 210 642 207 601 234C575 251 573 325 548 325C516 325 521 253 480 227Z"/>
+<path fill="none" stroke="#B85844" stroke-width="1.8" d="M548 207Q567 205 576 190M568 194L577 188L575 199 M637 237Q619 242 604 256M606 246L603 257L615 255"/>
+<text x="165" y="393" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#354955">Carbon fiber</text>
+<path fill="none" stroke="#354955" stroke-width="1.4" d="M167 365V335L295 299"/>
+<circle fill="#354955" cx="295" cy="299" r="3"/>
+<text x="597" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#354955">Cyclic voltammogram</text>
+<path fill="none" stroke="#354955" stroke-width="1.4" d="M610 82V148"/>
+<circle fill="#354955" cx="610" cy="148" r="2.8"/>
+</svg>
