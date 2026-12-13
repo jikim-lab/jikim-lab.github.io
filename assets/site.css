@@ -25,12 +25,24 @@
 }
 .header .brand {
   justify-self: start;
-  font-size: 1.5rem;
+  font-size: calc(var(--brand-size, 1.5rem) * .975);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -.045em;
+  line-height: 1;
+  letter-spacing: -.051em;
+  white-space: nowrap;
 }
-.brand-light { font-weight: 400; }
+.brand-light { font-weight: 435; }
+/* The action potential takes the place of the hyphen in JAE-ICK. */
+.brand-wave {
+  flex: none;
+  width: auto;
+  height: .98em;
+  margin-inline: .051em .06em;
+  position: relative;
+  top: -.0626em;
+  color: #116c67;
+  overflow: visible;
+}
 .section-links {
   display: flex;
   align-items: center;
@@ -49,6 +61,12 @@
 .header .contact-compact { display: none; }
 
 /* Let the menu reflow when text grows, even if the viewport stays the same. */
+@container masthead (max-width: 60rem) {
+  .header .brand { --brand-size: 1.39rem; }
+}
+@container masthead (max-width: 49rem) {
+  .header .brand { --brand-size: 1.23rem; }
+}
 @container masthead (max-width: 44rem) {
   .header nav {
     grid-template-columns: 1fr auto;
@@ -56,7 +74,7 @@
     padding: 8px 0 4px;
     font-size: 1.0625rem;
   }
-  .header .brand { font-size: 1.3125rem; }
+  .header .brand { --brand-size: 1.3125rem; }
   .header .contact-compact { display: flex; }
   .header .contact-wide { display: none; }
   .section-links {
@@ -65,10 +83,14 @@
     gap: 0 10px;
   }
 }
+@container masthead (max-width: 21.25rem) {
+  .header .brand { --brand-size: 1.19rem; }
+}
 @container masthead (max-width: 20.75rem) {
   .header nav { font-size: 1rem; }
 }
 @container masthead (max-width: 19.25rem) {
+  .header .brand { --brand-size: 1.075rem; }
   .section-links {
     display: grid;
     grid-template-columns: 1fr 1fr;

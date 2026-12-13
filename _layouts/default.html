@@ -5,8 +5,8 @@
 <title>{{ page.title | escape }} — Jae-Ick Kim Lab</title>
 <meta name="description" content="{{ site.data.lab.lab.tagline | escape }}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}{% if page.asset_version %}?v={{ page.asset_version }}{% endif %}">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=header-1{% if page.asset_version %}-{{ page.asset_version }}{% endif %}">
 {% if page.url == '/People/' or page.url == '/LifeintheLab/' %}
 <link rel="preload" href="{{ '/assets/fonts/lora/latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/lora.css' | relative_url }}">
@@ -23,7 +23,11 @@
   {% endcapture %}
   <nav aria-label="Main navigation">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="Jae-Ick Kim Lab home"{% if page.url == '/' %} aria-current="page"{% endif %}>
-      <span>JAE-ICK KIM<span class="brand-light"> LAB</span></span>
+      <span>JAE<span class="visually-hidden">-</span></span><svg class="brand-wave" aria-hidden="true"
+        viewBox="0 0 40 34" width="40" height="34" fill="none" stroke="currentColor"
+        stroke-width="2.95571" stroke-linecap="round" stroke-linejoin="round"><path
+        d="M1.6 23.4H6.1C9.75 23.4 11 21.85 11.65 18.8C12.55 14.6 12.54 2.2 13.92 2.2C15.75 2.2 15.55 14.75 18.75 22.55C20.24 26.18 22.05 28.3 24.9 28.3C29.15 28.3 30.65 23.4 36.42 23.4H38.4"
+      /></svg><span>ICK KIM <span class="brand-light">LAB</span></span>
     </a>
     {% comment %}Show just one Contact link, in the tab order of the visible layout.{% endcomment %}
     <a class="contact-link contact-compact" href="#contact">{{ contact }}</a>

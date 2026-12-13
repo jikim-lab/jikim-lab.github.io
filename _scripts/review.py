@@ -223,8 +223,11 @@ def check_header(page, route):
     links = header.locator("a:visible").all()
     hrefs = [link.get_attribute("href") for link in links]
     assert Counter(hrefs) == Counter([*PAGES, "#contact"]), f"{route} header links: {hrefs}"
-    expect(header.locator("a.brand:visible")).to_have_attribute("href", "/")
-    expect(header.locator("a.brand:visible")).to_have_text("JAE-ICK KIM LAB")
+    brand = header.locator("a.brand:visible")
+    expect(brand).to_have_attribute("href", "/")
+    expect(brand).to_have_accessible_name("Jae-Ick Kim Lab home")
+    expect(brand).to_have_text("JAE-ICK KIM LAB")
+    expect(brand.locator('svg.brand-wave[aria-hidden="true"]')).to_be_visible()
     expect(header.locator('a[aria-current="page"]:visible')).to_have_attribute("href", route)
 
     rows = Counter()
