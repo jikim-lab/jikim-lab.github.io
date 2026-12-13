@@ -15,6 +15,11 @@ pages.each do |path, doc|
   doc.css("a[href], link[href], img[src], script[src]").each do |node|
     ref = node["href"] || node["src"]
     url = URI.join("http://localhost#{path}", URI::DEFAULT_PARSER.escape(ref, /[^[:ascii:]]| /))
+    if node.name == "a" && url.is_a?(URI::HTTP) && url.host != "localhost"
+      unless node["target"] == "_blank" && node["rel"].to_s.split.include?("noopener")
+        errors << "#{path} → external link must open in a new tab with noopener: #{ref}"
+      end
+    end
     next unless url.host == "localhost"
 
     target = URI::DEFAULT_PARSER.unescape(url.path)

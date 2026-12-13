@@ -5,7 +5,8 @@
   <div class="paper-meta"><span>{{ p.year }}</span> <span>{{ p.journal | escape }}</span></div>
   <div class="paper-body">
     {% if page.url == '/' %}<h3>{% else %}<h2>{% endif %}
-      <a href="https://doi.org/{{ p.doi | escape }}">{{ p.title | escape }}&nbsp;{% include arrow.html %}</a>
+      <a href="https://doi.org/{{ p.doi | escape }}" target="_blank" rel="noopener"
+         aria-description="Opens in a new tab">{{ p.title | escape }}&nbsp;{% include arrow.html %}</a>
     {% if page.url == '/' %}</h3>{% else %}</h2>{% endif %}
     <p class="authors">
       {% for author in p.authors %}
