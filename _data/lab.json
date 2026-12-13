@@ -20,7 +20,7 @@
         "image": "/assets/research/signaling.svg",
         "alt": "A nerve terminal releases neurotransmitter near a neighboring cell, with some molecules diffusing farther away.",
         "illustration": true,
-        "description": "How do neurons release dopamine, and how do other neurons detect it? We also study how serotonin and norepinephrine influence communication between brain cells.",
+        "description": "How do neuromodulators shape communication in the brain? We study how neurons release these chemical messengers and how target cells detect them.",
         "selected_work": [
           { "doi": "10.1016/j.celrep.2023.113239", "label": "GABAergic-like dopamine synapses" },
           { "doi": "10.1038/s12276-023-01104-y", "label": "PLCγ1 and striatal dopamine release" }
@@ -49,7 +49,7 @@
         "image": "/assets/research/degeneration.svg",
         "alt": "A microglial cell extends a process toward a synapse on a dendrite.",
         "illustration": true,
-        "description": "What makes dopamine neurons vulnerable in Parkinson’s disease? We also study how interactions between the endoplasmic reticulum and endolysosomes change in Alzheimer’s disease.",
+        "description": "What makes neurons vulnerable to degeneration? We study the cellular and molecular mechanisms underlying neuronal loss in Parkinson’s and Alzheimer’s diseases.",
         "selected_work": [
           { "doi": "10.1186/s12974-024-03180-x", "label": "Neuroinflammation in Alzheimer’s disease" },
           { "doi": "10.1093/brain/awaa320", "label": "O-GlcNAcylation in Parkinson’s disease" }
