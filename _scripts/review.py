@@ -199,7 +199,6 @@ def check_albums(page, device):
     assert actual == expected, "Check event photos, their order, alt text and dimensions"
 
     viewer = page.locator(".album-view")
-    back = page.get_by_role("link", name="Back to top")
     for multiple in (True, False):
         index = next((i for i, e in enumerate(events)
                       if e["images"] and (len(e["images"]) > 1) == multiple), None)
@@ -212,7 +211,7 @@ def check_albums(page, device):
         else:
             link.press("Enter")
         expect(viewer).to_be_visible()
-        expect(page.locator(".life-back")).to_be_hidden()
+        expect(page.locator(".back-to-top")).to_be_hidden()
         expect(viewer.locator("h2")).to_have_text(event["title"])
         expect(viewer.locator("img")).to_have_attribute("src", event["images"][0]["src"])
         assert viewer.locator(".album-controls").is_visible() == multiple
@@ -225,8 +224,19 @@ def check_albums(page, device):
         expect(viewer).to_be_hidden()
         expect(link).to_be_focused()
 
+
+def check_back_to_top(page, route, device):
+    back = page.get_by_role("link", name="Back to top", exact=True)
+    if route not in ("/People/", "/Publications/", "/LifeintheLab/"):
+        expect(back).to_have_count(0)
+        return
+    expect(back).to_have_attribute("href", "#top")
+    expect(back).to_be_in_viewport(ratio=1)
     start = back.bounding_box()
-    page.locator(".life-years a").last.click()
+    if route == "/LifeintheLab/":
+        page.locator(".life-years a").last.click()
+    else:
+        page.evaluate("scrollTo(0, document.documentElement.scrollHeight / 2)")
     assert page.evaluate("scrollY > 0")
     assert start == back.bounding_box(), "Back to top should stay fixed"
     if device == "mobile":
@@ -309,6 +319,7 @@ def review(browser, args, device, width, height):
             check_research(page, device)
         if route == "/LifeintheLab/":
             check_albums(page, device)
+        check_back_to_top(page, route, device)
         check_header(page, route)
         assert not errors, f"{route} JavaScript: {errors}"
         print(f"OK {route} → {output.name}")
