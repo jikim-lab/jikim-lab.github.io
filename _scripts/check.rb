@@ -46,6 +46,8 @@ end
 dois.map(&:downcase).tally.each do |doi, count|
   errors << "Repeated DOI: #{doi}" if count > 1
 end
+people = [lab.fetch("pi"), *lab.fetch("members"), *lab.fetch("alumni")]
+lab_names = people.flat_map { |person| person.values_at("name", "author_alias") }.compact
 {"/Publications/index.html" => papers, "/index.html" => papers.first(3)}.each do |path, expected|
   rows = pages.fetch(path).css(".paper")
   errors << "#{path} → check publication count" unless rows.size == expected.size
@@ -56,11 +58,28 @@ end
     errors << "#{path} → check DOI #{doi}" unless row.at_css("a")&.[]("href") == "https://doi.org/#{doi}"
     names = row.at_css(".authors")&.text&.split&.join(" ")
     errors << "#{path} → check authors for #{doi}" unless names == Array(paper["authors"]).join(", ")
+    highlighted = row.css(".authors b").map(&:text)
+    expected_names = Array(paper["authors"]).select { |author| lab_names.include?(author) }
+    errors << "#{path} → check highlighted authors for #{doi}" unless highlighted == expected_names
   end
 end
 
 methods = lab.fetch("research").fetch("methods")
 research = pages.fetch("/Research/index.html")
+lab.fetch("research").fetch("themes").each_with_index do |theme, i|
+  selected = theme.fetch("selected_work", [])
+  links = research.css("#theme-#{i + 1} .selected-work a")
+  errors << "Check selected work count for #{theme['title']}" unless links.size == selected.size
+  selected.each_with_index do |work, j|
+    doi = work.fetch("doi")
+    paper = papers.find { |p| p["doi"] == doi }
+    link = links[j]
+    unless paper && link && link["href"] == "https://doi.org/#{doi}" && link["title"] == paper["title"] &&
+           !work["label"].to_s.empty? && link.text.include?(work["label"]) && link.text.include?(paper["journal"])
+      errors << "Check selected work for #{theme['title']}: #{doi}"
+    end
+  end
+end
 errors << "Unexpected Research AI label" if research.at_css("main").text.match?(/\bAI\b/i)
 approaches = research.css(".approach")
 errors << "Check research method count" unless approaches.size == methods.size
@@ -79,7 +98,6 @@ methods.each_with_index do |method, i|
   end
 end
 
-people = [lab.fetch("pi"), *lab.fetch("members"), *lab.fetch("alumni")]
 profiles = pages.fetch("/People/index.html")
 career = profiles.css(".pi-career li").map do |entry|
   entry.css("span").map { |part| part.text.strip }.join(" · ")

@@ -2,8 +2,9 @@
   "lab": {
     "name": "Jae-Ick Kim Lab",
     "fullName": "Neural Circuit and Neurodegenerative Disease Lab",
-    "university": "UNIST · Department of Biological Sciences",
-    "tagline": "Understanding modulatory signaling in the healthy and diseased brain.",
+    "university": "UNIST",
+    "department": "Biological Sciences",
+    "tagline": "We study how neurons and glia shape brain function in health and disease.",
     "email": "jikim220@unist.ac.kr",
     "telephone": "+82 52-217-2458",
     "office": "Building 110, Room 601-5 · UNIST · Ulsan, Republic of Korea",
@@ -12,21 +13,29 @@
     "heroIllustration": false
   },
   "research": {
-    "overview": "We investigate how diffuse neuromodulatory systems and their synapses shape neural circuit function and behavior, and how dysfunction contributes to neurodegenerative disease. We aim to connect molecular and synaptic mechanisms with circuit-level and behavioral outcomes.",
+    "overview": "We investigate how chemical signals shape synapses and the circuits that guide behavior. We also study how neurons and glia change with age and how interactions between organelles contribute to neurodegenerative disease.",
     "themes": [
       {
         "title": "Neuromodulatory systems",
         "image": "/assets/research/signaling.svg",
         "alt": "A nerve terminal releases neurotransmitter near a neighboring cell, with some molecules diffusing farther away.",
         "illustration": true,
-        "description": "Mechanisms of dopamine, serotonin and norepinephrine signaling, with an emphasis on synaptic transmission and circuit function."
+        "description": "How do neurons release dopamine, and how do microglia respond to it? We also study how serotonin and norepinephrine influence communication between brain cells.",
+        "selected_work": [
+          { "doi": "10.1016/j.celrep.2023.113239", "label": "GABAergic-like dopamine synapses" },
+          { "doi": "10.1038/s12276-023-01104-y", "label": "PLCγ1 and striatal dopamine release" }
+        ]
       },
       {
         "title": "Neural circuits and behavior",
         "image": "/assets/research/circuits.svg",
         "alt": "A sagittal mouse brain schematic shows a basal ganglia motor loop. Motor cortex excites the dorsal striatum, which inhibits the substantia nigra pars reticulata (SNr). SNr inhibits the motor thalamus, which excites motor cortex.",
         "illustration": true,
-        "description": "Basal ganglia microcircuits, motor circuits, and the relationship between neuromodulation and behavior.",
+        "description": "How does practice change the circuits that control movement? We study how dopamine and astrocytes shape synaptic plasticity in the striatum, part of the basal ganglia.",
+        "selected_work": [
+          { "doi": "10.1038/s41467-026-71426-8", "label": "Dopamine at striatopallidal synapses" },
+          { "doi": "10.1038/s41467-026-69129-1", "label": "Astrocytic MEGF10 and motor learning" }
+        ],
         "detailImage": "/assets/research/circuits-detail.svg",
         "credit": {
           "atlas": "https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/",
@@ -40,7 +49,11 @@
         "image": "/assets/research/degeneration.svg",
         "alt": "A microglial cell extends a process toward a synapse on a dendrite.",
         "illustration": true,
-        "description": "Cellular and molecular processes in Alzheimer’s and Parkinson’s diseases, including glial function and aging."
+        "description": "How do interactions between the endoplasmic reticulum and endolysosomes change in Alzheimer’s disease? We also ask what makes dopamine neurons vulnerable in Parkinson’s disease.",
+        "selected_work": [
+          { "doi": "10.1186/s12974-024-03180-x", "label": "Neuroinflammation in Alzheimer’s disease" },
+          { "doi": "10.1093/brain/awaa320", "label": "O-GlcNAcylation in Parkinson’s disease" }
+        ]
       }
     ],
     "methods": [
@@ -155,6 +168,7 @@
     },
     {
       "name": "Eun Jeong Cho",
+      "author_alias": "Eunjeong Cho",
       "role": "Combined Master’s–Doctoral Student",
       "interests": [
         "ER–endolysosome interactions in Alzheimer’s disease",
@@ -216,12 +230,14 @@
     },
     {
       "name": "Jae Wook Jeong",
+      "author_alias": "Jaewook Jeong",
       "degree": "MS",
       "affiliation": "Korea Conformity Laboratories (KCL)",
       "image": "/assets/people/jae-wook-jeong.jpg"
     },
     {
       "name": "Youngeun Lee",
+      "author_alias": "Youngeun Lina Lee",
       "degree": "PhD",
       "affiliation": "MIT · Postdoctoral researcher",
       "image": "/assets/people/youngeun-lee.jpg"

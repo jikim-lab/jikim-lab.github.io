@@ -136,7 +136,13 @@ def check_research(page, device):
             expect(title).to_be_in_viewport(ratio=1)
     for i, item in enumerate(items):
         section = sections.nth(i)
-        expect(section.locator("h2, h3")).to_have_text(item["title"])
+        expect(section.locator(":scope > :is(h2, h3)")).to_have_text(item["title"])
+        if "selected_work" in item:
+            expect(section.locator(".selected-work h3")).to_have_text("Selected work")
+            links = section.locator(".selected-work a:visible")
+            expect(links).to_have_count(len(item["selected_work"]))
+            for j, work in enumerate(item["selected_work"]):
+                expect(links.nth(j)).to_have_attribute("href", f"https://doi.org/{work['doi']}")
         if not item.get("image"):
             continue
         image = section.locator("img")
@@ -193,6 +199,7 @@ def check_albums(page, device):
     assert actual == expected, "Check event photos, their order, alt text and dimensions"
 
     viewer = page.locator(".album-view")
+    back = page.get_by_role("link", name="Back to top")
     for multiple in (True, False):
         index = next((i for i, e in enumerate(events)
                       if e["images"] and (len(e["images"]) > 1) == multiple), None)
@@ -205,6 +212,7 @@ def check_albums(page, device):
         else:
             link.press("Enter")
         expect(viewer).to_be_visible()
+        expect(page.locator(".life-back")).to_be_hidden()
         expect(viewer.locator("h2")).to_have_text(event["title"])
         expect(viewer.locator("img")).to_have_attribute("src", event["images"][0]["src"])
         assert viewer.locator(".album-controls").is_visible() == multiple
@@ -217,6 +225,16 @@ def check_albums(page, device):
         expect(viewer).to_be_hidden()
         expect(link).to_be_focused()
 
+    start = back.bounding_box()
+    page.locator(".life-years a").last.click()
+    assert page.evaluate("scrollY > 0")
+    assert start == back.bounding_box(), "Back to top should stay fixed"
+    if device == "mobile":
+        back.tap()
+    else:
+        back.press("Enter")
+    assert page.evaluate("scrollY === 0")
+
 
 def check_header(page, route):
     header = page.locator(".header")
@@ -225,8 +243,11 @@ def check_header(page, route):
     assert Counter(hrefs) == Counter([*PAGES, "#contact"]), f"{route} header links: {hrefs}"
     brand = header.locator("a.brand:visible")
     expect(brand).to_have_attribute("href", "/")
-    expect(brand).to_have_accessible_name("Jae-Ick Kim Lab home")
-    expect(brand).to_have_text("JAE-ICK KIM LAB")
+    lab = LAB["lab"]
+    expect(brand).to_have_accessible_name(f"{lab['name']} home, {lab['university']} {lab['department']}")
+    expect(brand.locator(".brand-name")).to_have_text("JAE-ICK KIM LAB")
+    expect(brand.locator(".brand-affiliation")).to_have_text(lab["department"])
+    expect(brand.get_by_alt_text(lab["university"])).to_be_visible()
     expect(brand.locator('svg.brand-wave[aria-hidden="true"]')).to_be_visible()
     expect(header.locator('a[aria-current="page"]:visible')).to_have_attribute("href", route)
 
@@ -238,7 +259,7 @@ def check_header(page, route):
             rows[round(box["y"])] += 1
     assert 1 not in rows.values(), f"{route} isolated section link: {rows}"
 
-    target = page.url + "#contact"
+    target = page.url.split("#")[0] + "#contact"
     header.locator('a[href="#contact"]:visible').click()
     expect(page).to_have_url(target)
     expect(page.locator("footer#contact")).to_be_in_viewport()
