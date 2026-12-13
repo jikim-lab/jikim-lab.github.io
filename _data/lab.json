@@ -22,7 +22,11 @@
         "illustration": true,
         "description": "How do neuromodulators shape communication in the brain? We study how neurons release these chemical messengers and how target cells detect them.",
         "selected_work": [
-          { "doi": "10.1016/j.celrep.2023.113239", "label": "GABAergic-like dopamine synapses" },
+          {
+            "doi": "10.1016/j.celrep.2023.113239",
+            "label": "GABAergic-like dopamine synapses",
+            "home_finding": "Dopamine synapses vary across brain regions, yet they share key structural and functional features with GABA synapses."
+          },
           { "doi": "10.1038/s12276-023-01104-y", "label": "PLCγ1 and striatal dopamine release" }
         ]
       },
@@ -33,7 +37,11 @@
         "illustration": true,
         "description": "How does practice change the circuits that control movement? We study how dopamine shapes synaptic plasticity in the striatum, part of the basal ganglia.",
         "selected_work": [
-          { "doi": "10.1038/s41467-026-71426-8", "label": "Dopamine at striatopallidal synapses" },
+          {
+            "doi": "10.1038/s41467-026-71426-8",
+            "label": "Dopamine at striatopallidal synapses",
+            "home_finding": "In the external globus pallidus, presynaptic and postsynaptic dopamine modulation follow a distinct pinwheel-like spatial pattern."
+          },
           { "doi": "10.1038/s41467-026-69129-1", "label": "Astrocytic MEGF10 and motor learning" }
         ],
         "detailImage": "/assets/research/circuits-detail.svg",
@@ -52,7 +60,11 @@
         "description": "What makes neurons vulnerable to degeneration? We study the cellular and molecular mechanisms underlying neuronal loss in Parkinson’s and Alzheimer’s diseases.",
         "selected_work": [
           { "doi": "10.1186/s12974-024-03180-x", "label": "Neuroinflammation in Alzheimer’s disease" },
-          { "doi": "10.1093/brain/awaa320", "label": "O-GlcNAcylation in Parkinson’s disease" }
+          {
+            "doi": "10.1093/brain/awaa320",
+            "label": "O-GlcNAcylation in Parkinson’s disease",
+            "home_finding": "A protein modification called O‑GlcNAcylation helped protect dopamine neurons in an animal model of Parkinson’s disease."
+          }
         ]
       }
     ],

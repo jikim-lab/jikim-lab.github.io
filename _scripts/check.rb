@@ -71,8 +71,24 @@ end
 
 methods = lab.fetch("research").fetch("methods")
 research = pages.fetch("/Research/index.html")
-lab.fetch("research").fetch("themes").each_with_index do |theme, i|
+themes = lab.fetch("research").fetch("themes")
+findings = pages.fetch("/index.html").css(".findings article")
+errors << "Check home finding count" unless findings.size == themes.size
+themes.each_with_index do |theme, i|
   selected = theme.fetch("selected_work", [])
+  featured = selected.select { |work| work.key?("home_finding") }
+  finding = findings[i]
+  if featured.size == 1 && finding && !featured.first["home_finding"].to_s.strip.empty?
+    work = featured.first
+    topic = finding.at_css("h3 a")
+    citation = finding.at_css(".finding-citation")
+    unless topic && topic["href"] == "/Research/#theme-#{i + 1}" && topic.text.strip == theme["title"] &&
+           finding.at_css("p")&.text == work["home_finding"] && citation && citation["href"] == "https://doi.org/#{work['doi']}"
+      errors << "Check home finding and links for #{theme['title']}"
+    end
+  else
+    errors << "Expected one home finding for #{theme['title']}"
+  end
   links = research.css("#theme-#{i + 1} .selected-work a")
   errors << "Check selected work count for #{theme['title']}" unless links.size == selected.size
   selected.each_with_index do |work, j|
