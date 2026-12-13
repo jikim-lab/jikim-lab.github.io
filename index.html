@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Home
+asset_version: findings-1
 ---
 {% assign lab = site.data.lab.lab %}
 {% assign hero = site.static_files | where: 'path', lab.heroImage | first %}
@@ -19,17 +20,21 @@ title: Home
   </div>
 </section>
 
-<section class="section shell">
-  <div class="section-head"><h2>From synapses<br>to behavior.</h2></div>
-  <div class="section-body">
-    <p class="lead">{{ site.data.lab.research.overview | escape }}</p>
-    <div class="themes">
-      {% for theme in site.data.lab.research.themes %}
-        <a href="{{ '/Research/' | relative_url }}#theme-{{ forloop.index }}">
-          <h3>{{ theme.title | escape }}</h3>{% include arrow.html %}
+<section class="findings shell">
+  <h2>Selected findings</h2>
+  <div class="findings-grid">
+    {% for theme in site.data.lab.research.themes %}
+      {% assign work = theme.selected_work | where_exp: "work", "work.home_finding" | first %}
+      {% assign paper = site.data.lab.publications | where: 'doi', work.doi | first %}
+      <article>
+        <h3><a href="{{ '/Research/' | relative_url }}#theme-{{ forloop.index }}">{{ theme.title | escape }}{% include arrow.html %}</a></h3>
+        <p>{{ work.home_finding | escape }}</p>
+        <a class="finding-citation" href="https://doi.org/{{ paper.doi | escape }}" title="{{ paper.title | escape }}"
+           target="_blank" rel="noopener" aria-description="{{ paper.title | escape }} (opens in a new tab)">
+          {{ paper.authors.first | split: ' ' | last | escape }} et al. · {{ paper.journal | escape }}, {{ paper.year }}&nbsp;{% include arrow.html %}
         </a>
-      {% endfor %}
-    </div>
+      </article>
+    {% endfor %}
   </div>
 </section>
 

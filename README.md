@@ -97,7 +97,7 @@ python3 _scripts/review.py
 | 항목 | 데이터 키 | 업데이트 시 확인할 내용 |
 | --- | --- | --- |
 | 연구실·연락처 | `lab` | `university`와 `department`는 상단 소속과 하단 연락처에 함께 쓰인다. `email`과 국가번호가 있는 `telephone`으로 연락처 링크를 만든다. |
-| 연구 | `research.overview`, `research.themes`, `research.methods` | 홈의 주제 링크와 Research의 번호 앵커는 배열 순서로 연결된다. 주제별 `selected_work`에는 `publications`에 있는 DOI와 짧은 설명 `label`을 넣는다. 저자·학술지·연도는 논문 데이터에서 가져온다. |
+| 연구 | `research.overview`, `research.themes`, `research.methods` | 홈의 주제 링크와 Research의 번호 앵커는 배열 순서로 연결된다. 주제별 `selected_work`에는 `publications`에 있는 DOI와 짧은 설명 `label`을 넣는다. 주제마다 한 편을 골라 `home_finding` 필드에 연구 결과를 한 문장으로 적는다. 홈의 Selected findings에 이 문장과 논문 링크가 표시된다. 저자·학술지·연도는 논문 데이터에서 가져온다. |
 | 연구책임자·구성원·졸업생 | `pi`, `members`, `alumni` | 이름, 경력·관심사 또는 학위·소속을 확인한다. 인물별 사진은 `image`에서 지정한다. |
 | 논문 | `publications` | 연도는 숫자, DOI는 `10.`으로 시작하는 식별자로 쓴다. 홈에는 배열 앞 3편이 표시된다. |
 | 행사 | `events` | 홈에는 앞 3건이 표시된다. 날짜는 확인한 정밀도 그대로 두고 연도별로 최신순으로 묶는다. 날짜가 없는 행사는 `date`를 빈 문자열로 두고 맨 뒤에 넣으면 **Undated**로 표시된다. |
