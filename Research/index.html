@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Research
-asset_version: research-8
+asset_version: research-9
 ---
 {% assign research = site.data.lab.research %}
 {% assign paths = site.static_files | map: 'path' %}
@@ -24,6 +24,18 @@ asset_version: research-8
           {% endif %}
           <h2>{{ theme.title | escape }}</h2>
           <p>{{ theme.description | escape }}</p>
+          {% if theme.selected_work.size > 0 %}
+            <div class="selected-work">
+              <h3>Selected work</h3>
+              {% for work in theme.selected_work %}
+                {% assign paper = site.data.lab.publications | where: 'doi', work.doi | first %}
+                <a href="https://doi.org/{{ paper.doi | escape }}" title="{{ paper.title | escape }}">
+                  <span>{{ work.label | escape }}&nbsp;{% include arrow.html %}</span>
+                  <small>{{ paper.authors.first | split: ' ' | last | escape }} et al. · {{ paper.journal | escape }}, {{ paper.year }}</small>
+                </a>
+              {% endfor %}
+            </div>
+          {% endif %}
         </section>
       {% endfor %}
     </div>

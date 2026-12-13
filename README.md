@@ -96,8 +96,8 @@ python3 _scripts/review.py
 
 | 항목 | 데이터 키 | 업데이트 시 확인할 내용 |
 | --- | --- | --- |
-| 연구실·연락처 | `lab` | `email`과 `telephone`으로 연락처 링크를 만든다. 전화번호에는 국가번호를 포함한다. |
-| 연구 | `research.overview`, `research.themes`, `research.methods` | 홈의 주제 링크와 Research의 번호 앵커는 배열 순서로 연결된다. |
+| 연구실·연락처 | `lab` | `university`와 `department`는 상단 소속과 하단 연락처에 함께 쓰인다. `email`과 국가번호가 있는 `telephone`으로 연락처 링크를 만든다. |
+| 연구 | `research.overview`, `research.themes`, `research.methods` | 홈의 주제 링크와 Research의 번호 앵커는 배열 순서로 연결된다. 주제별 `selected_work`에는 `publications`에 있는 DOI와 짧은 설명 `label`을 넣는다. 저자·학술지·연도는 논문 데이터에서 가져온다. |
 | 연구책임자·구성원·졸업생 | `pi`, `members`, `alumni` | 이름, 경력·관심사 또는 학위·소속을 확인한다. 인물별 사진은 `image`에서 지정한다. |
 | 논문 | `publications` | 연도는 숫자, DOI는 `10.`으로 시작하는 식별자로 쓴다. 홈에는 배열 앞 3편이 표시된다. |
 | 행사 | `events` | 홈에는 앞 3건이 표시된다. 날짜는 확인한 정밀도 그대로 두고 연도별로 최신순으로 묶는다. 날짜가 없는 행사는 `date`를 빈 문자열로 두고 맨 뒤에 넣으면 **Undated**로 표시된다. |
@@ -105,11 +105,13 @@ python3 _scripts/review.py
 ### 논문 추가
 
 - `authors`는 논문에 실린 순서대로 모든 저자명을 배열에 넣는다. `type`은 원저일 때 `article`, 리뷰일 때 `review`다.
+- 홈과 Publications에서 연구책임자·구성원·졸업생의 `name` 또는 확인된 논문 표기 `author_alias`와 정확히 일치하는 저자명을 굵게 표시한다. 동명이인과 공백 차이를 확인한다. [Youngeun Lina Lee와 Eunjeong Cho](https://www.nature.com/articles/s41467-026-71426-8), [Jaewook Jeong](https://www.nature.com/articles/s12276-023-01104-y)은 논문 표기를 별도로 등록했다. 이 강조는 저자 역할 필터와 독립적이다.
 - `lab_leads`에는 연구실의 제1·공동제1·교신저자 이름을 `authors`와 같은 표기로 넣는다. 한 명 이상이면 **Lead author**, 해당 역할이 없는 논문은 `[]`로 두면 **Co-author**로 표시한다. 저자 순서와 기여 주석, 교신 표시를 대조하고 불분명한 경우 [논문별 근거](_docs/editorial/authorship.md)에 기록한다.
 - 연도·논문 유형·저자 역할을 함께 고를 수 있다. 같은 버튼을 다시 누르면 해당 조건이 해제된다. `Reset`은 세 조건을 모두 해제한다. [필터 동작](assets/publications.js)은 DOM의 `data-year`, `data-type`, `data-role`을 사용한다.
 
 ## 이미지 관리
 
+- 상단의 [UNIST 워드마크](assets/unist.png)는 [UNIST 공식 웹사이트의 남색 원본](https://www.unist.ac.kr/_res/unist/unist/img/common/img-logo-new-b.png)이다. [UNIST UI 안내](https://www.unist.ac.kr/unist/introduction/ui.do)에 맞춰 원래 비율과 색상을 유지한다.
 - Research의 주제별 그림은 `research.themes`, 방법별 그림은 `research.methods`에 설정한다. `assets/research/`에 기본 SVG 11개를 두고 각각 `image`, `alt`, `illustration`을 지정했다. 주제 그림의 비율은 1:1이며, 방법 그림은 16:9다. 그림 속 파형과 경로는 설명용 도식이다. Research에서는 그림 옆과 확대창의 AI 문구를 생략하고 대체 텍스트에 생성 여부를 표시한다. 출처 링크는 유지한다. 그림이나 스타일을 변경하면 `Research/index.html`의 `asset_version`을 갱신한다.
 - Our approach의 순서는 `research.methods` 배열을 따른다. 연구 방법 SVG의 루트에 `id="thumbnail"`을 지정하고, 설명 글씨와 지시선은 `<g class="labels">`로 묶는다. 목록에서는 파일 주소에 `#thumbnail`을 붙여 `#thumbnail:target .labels { display: none; }`을 적용한다. 확대창은 같은 파일에서 `#thumbnail`을 뺀 주소로 설명을 표시한다. 그래프 축과 신호선은 설명 그룹 밖에 둔다.
 - 기저핵 운동 회로는 기본 그림 외에 영역 이름과 범례가 있는 [확대용 SVG](assets/research/circuits-detail.svg)를 `detailImage`로 지정한다. 해부학적 구조는 Allen Institute for Brain Science의 [CCFv3 2017, 25 µm](https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/annotation_25.nrrd)와 [Wang 외, 2020](https://doi.org/10.1016/j.cell.2020.04.007)을 참고해 단순화했다. 직접경로를 포함한 운동 회로는 [Kreitzer와 Malenka, 2008 그림 1A](https://pmc.ncbi.nlm.nih.gov/articles/PMC2724179/#F1)를 참고했다. Research 하단에는 [Allen Institute 인용 지침](https://alleninstitute.org/legal/citation-policy)을 참고해 CCFv3와 25 µm 원본 데이터 링크만 표시한다. CCFv3 링크의 접근성 설명에는 Wang 외(2020)의 DOI를 포함한다. 두 논문의 출처는 해당 주제의 `credit`과 SVG 설명에 보관한다.
