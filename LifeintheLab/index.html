@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Lab life
+asset_version: life-1
 ---
 {% assign events = site.data.lab.events %}
 <header class="life-intro">
@@ -39,11 +40,7 @@ title: Lab life
     {% assign previous = year %}
   {% endfor %}
 </div>
-<a class="life-back" href="#top" aria-label="Back to top" title="Back to top">
-  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none">
-    <path d="m3 16 9-9 9 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>
-</a>
+{% include back-to-top.html %}
 
 <dialog class="album-view" aria-labelledby="album-title">
   <form method="dialog">

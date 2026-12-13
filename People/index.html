@@ -1,7 +1,7 @@
 ---
 layout: default
 title: People
-asset_version: people-1
+asset_version: people-2
 ---
 {% assign lab = site.data.lab %}
 {% assign placeholder = site.static_files | where: 'path', '/assets/profile-placeholder.webp' | first %}
@@ -55,3 +55,4 @@ asset_version: people-1
     {% endfor %}
   </div>
 </section>
+{% include back-to-top.html %}
