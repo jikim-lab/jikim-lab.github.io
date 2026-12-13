@@ -69,6 +69,12 @@ bundle exec jekyll serve --port 3000
 
 `check.rb`는 빌드된 HTML의 내부 링크·앵커·이미지 경로와 alt 속성, DOI 형식·중복과 논문 링크, 전체 저자와 본저자 데이터, 연구 방법별 이미지와 대체 텍스트, AI 초상 안내, 지정한 인물·홈 이미지의 반영 여부를 확인한다. 외부 논문 원문이나 사람의 신원은 검증하지 않는다.
 
+### 검색 정보와 도메인
+
+- 각 페이지의 `index.html` 상단에 있는 `description`으로 검색 결과와 링크 미리보기에 쓸 설명을 작성한다. [공통 검색 정보](_includes/seo.html)에서 페이지별 제목과 대표 주소를 만들고, 홈에는 연구실 및 연구책임자의 한글 이름을 포함한 JSON-LD를 추가한다.
+- GitHub Pages가 지원하는 `jekyll-sitemap`이 빌드할 때 `/sitemap.xml`을 만든다. [robots.txt](robots.txt)는 이 사이트맵을 안내한다. `check.rb`로 페이지별 제목·설명과 대표 주소, 홈 구조화 데이터, 사이트맵과 robots.txt의 주소를 검사한다.
+- 도메인을 이전할 때는 [GitHub Pages 사용자 지정 도메인 설정](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)과 DNS를 연결하고, [설정 파일](_config.yml)의 `url`을 새 HTTPS 주소로 변경한다. 루트에서 서비스하면 `baseurl`은 빈 문자열로 둔다. 이전 주소가 각 새 페이지로 연결되는지 확인한 뒤 Google Search Console과 네이버 서치어드바이저에서 새 주소의 소유권을 확인하고 새 사이트맵을 제출한다.
+
 ## 화면과 기능 확인
 
 브라우저 자동 점검에만 Python 3과 Playwright가 필요하다. 처음 설치할 때 아래 명령을 쓴다. 이미 사용 가능한 Playwright와 Chromium이 있으면 설치를 생략한다.

@@ -2,6 +2,8 @@ title: Jae-Ick Kim Lab
 url: https://jikim-lab.github.io
 baseurl: ''
 markdown: kramdown
+plugins:
+  - jekyll-sitemap
 exclude:
   - README.md
   - AGENTS.md
