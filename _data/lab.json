@@ -1,6 +1,7 @@
 {
   "lab": {
     "name": "Jae-Ick Kim Lab",
+    "nameKo": "김재익 연구실",
     "fullName": "Neural Circuit and Neurodegenerative Disease Lab",
     "university": "UNIST",
     "department": "Biological Sciences",
@@ -137,6 +138,7 @@
   },
   "pi": {
     "name": "Jae-Ick Kim",
+    "nameKo": "김재익",
     "role": "Professor · Department of Biological Sciences, UNIST",
     "image": "/assets/people/jae-ick-kim.jpg",
     "career": [

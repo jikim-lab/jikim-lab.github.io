@@ -2,6 +2,7 @@
 require "json"
 require "nokogiri"
 require "uri"
+require "yaml"
 
 Dir.chdir(File.expand_path("..", __dir__))
 lab = JSON.parse(File.read("_data/lab.json"))
@@ -11,7 +12,36 @@ pages = Dir.glob("_site/**/*.html").to_h do |file|
 end
 abort "Build the site first (bundle exec jekyll build)." unless pages.key?("/index.html")
 
+config = YAML.safe_load_file("_config.yml")
+base_url = config.fetch("url").delete_suffix("/") + config.fetch("baseurl", "").delete_suffix("/")
+canonical_urls = pages.keys.to_h { |path| [path, base_url + path.delete_suffix("index.html")] }
+sitemap = Nokogiri::XML(File.read("_site/sitemap.xml")) { |xml| xml.strict.nonet }
+urls = sitemap.xpath("/s:urlset/s:url/s:loc", "s" => "http://www.sitemaps.org/schemas/sitemap/0.9").map(&:text)
+errors << "Check sitemap URLs" unless urls.sort == canonical_urls.values.sort
+robots = File.readlines("_site/robots.txt", chomp: true)
+errors << "Check robots.txt sitemap" unless robots.include?("Sitemap: #{base_url}/sitemap.xml")
+
+json_ld = pages.fetch("/index.html").at_css('script[type="application/ld+json"]')
+website = json_ld && JSON.parse(json_ld.text)
+unless website && website["url"] == "#{base_url}/" && website["name"] == lab.dig("lab", "name") &&
+       website["alternateName"] == lab.dig("lab", "nameKo") &&
+       website.dig("publisher", "member", "alternateName") == lab.dig("pi", "nameKo")
+  errors << "Check homepage structured data"
+end
+
+titles, descriptions = [], []
 pages.each do |path, doc|
+  title = doc.at_css("title")&.text.to_s.strip
+  description = doc.at_css('meta[name="description"]')&.[]("content").to_s.strip
+  errors << "#{path} → missing or duplicate title" if title.empty? || titles.include?(title)
+  errors << "#{path} → missing or duplicate description" if description.empty? || descriptions.include?(description)
+  titles << title
+  descriptions << description
+  canonical = canonical_urls.fetch(path)
+  unless doc.css('link[rel="canonical"]').map { |link| link["href"] } == [canonical] &&
+         doc.at_css('meta[property="og:url"]')&.[]("content") == canonical
+    errors << "#{path} → check canonical and Open Graph URLs"
+  end
   doc.css("a[href], link[href], img[src], script[src]").each do |node|
     ref = node["href"] || node["src"]
     url = URI.join("http://localhost#{path}", URI::DEFAULT_PARSER.escape(ref, /[^[:ascii:]]| /))

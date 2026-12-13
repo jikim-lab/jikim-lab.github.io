@@ -1,0 +1,49 @@
+{% assign lab = site.data.lab.lab %}
+{% assign canonical = page.url | absolute_url %}
+{% if page.url == '/' %}
+  {% capture page_title %}{{ lab.name }} | {{ lab.university }} Neuroscience{% endcapture %}
+{% else %}
+  {% capture page_title %}{{ page.title }} — {{ lab.name }} | {{ lab.university }}{% endcapture %}
+{% endif %}
+<title>{{ page_title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="canonical" href="{{ canonical | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ lab.name | escape }}">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:url" content="{{ canonical | escape }}">
+{% if lab.heroImage != empty and lab.heroImage and lab.heroIllustration == false %}
+<meta property="og:image" content="{{ lab.heroImage | absolute_url | escape }}">
+<meta property="og:image:alt" content="{{ lab.heroAlt | escape }}">
+{% endif %}
+{% if page.url == '/' %}
+{% capture structured_data %}
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "url": {{ canonical | jsonify }},
+  "name": {{ lab.name | jsonify }},
+  "alternateName": {{ lab.nameKo | jsonify }},
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "ResearchOrganization",
+    "name": {{ lab.name | jsonify }},
+    "alternateName": [{{ lab.nameKo | jsonify }}, {{ lab.fullName | jsonify }}],
+    "url": {{ canonical | jsonify }},
+    "parentOrganization": {
+      "@type": "CollegeOrUniversity",
+      "name": {{ lab.university | jsonify }}
+    },
+    "member": {
+      "@type": "Person",
+      "name": {{ site.data.lab.pi.name | jsonify }},
+      "alternateName": {{ site.data.lab.pi.nameKo | jsonify }},
+      "jobTitle": "Principal investigator",
+      "url": {{ '/People/' | absolute_url | jsonify }}
+    }
+  }
+}
+{% endcapture %}
+<script type="application/ld+json">{{ structured_data | replace: '<', '\u003c' }}</script>
+{% endif %}
