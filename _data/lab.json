@@ -20,7 +20,7 @@
         "image": "/assets/research/signaling.svg",
         "alt": "A nerve terminal releases neurotransmitter near a neighboring cell, with some molecules diffusing farther away.",
         "illustration": true,
-        "description": "How do neurons release dopamine, and how do microglia respond to it? We also study how serotonin and norepinephrine influence communication between brain cells.",
+        "description": "How do neurons release dopamine, and how do other neurons detect it? We also study how serotonin and norepinephrine influence communication between brain cells.",
         "selected_work": [
           { "doi": "10.1016/j.celrep.2023.113239", "label": "GABAergic-like dopamine synapses" },
           { "doi": "10.1038/s12276-023-01104-y", "label": "PLCγ1 and striatal dopamine release" }
@@ -31,7 +31,7 @@
         "image": "/assets/research/circuits.svg",
         "alt": "A sagittal mouse brain schematic shows a basal ganglia motor loop. Motor cortex excites the dorsal striatum, which inhibits the substantia nigra pars reticulata (SNr). SNr inhibits the motor thalamus, which excites motor cortex.",
         "illustration": true,
-        "description": "How does practice change the circuits that control movement? We study how dopamine and astrocytes shape synaptic plasticity in the striatum, part of the basal ganglia.",
+        "description": "How does practice change the circuits that control movement? We study how dopamine shapes synaptic plasticity in the striatum, part of the basal ganglia.",
         "selected_work": [
           { "doi": "10.1038/s41467-026-71426-8", "label": "Dopamine at striatopallidal synapses" },
           { "doi": "10.1038/s41467-026-69129-1", "label": "Astrocytic MEGF10 and motor learning" }
@@ -49,7 +49,7 @@
         "image": "/assets/research/degeneration.svg",
         "alt": "A microglial cell extends a process toward a synapse on a dendrite.",
         "illustration": true,
-        "description": "How do interactions between the endoplasmic reticulum and endolysosomes change in Alzheimer’s disease? We also ask what makes dopamine neurons vulnerable in Parkinson’s disease.",
+        "description": "What makes dopamine neurons vulnerable in Parkinson’s disease? We also study how interactions between the endoplasmic reticulum and endolysosomes change in Alzheimer’s disease.",
         "selected_work": [
           { "doi": "10.1186/s12974-024-03180-x", "label": "Neuroinflammation in Alzheimer’s disease" },
           { "doi": "10.1093/brain/awaa320", "label": "O-GlcNAcylation in Parkinson’s disease" }
